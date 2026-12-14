@@ -5,10 +5,10 @@ import SiteFooter from "./site-footer";
 import SiteHeader from "./site-header";
 
 export const metadata: Metadata = {
-  title: { absolute: "Surplus Asset Disposition Software | Auctrail" },
-  description: "Auctrail is surplus asset disposition software that connects intake, review, sale preparation, payment, pickup, and completed history in one organized workflow.",
+  title: { absolute: "Surplus Property Tracking for Public Agencies | Auctrail" },
+  description: "Auctrail tracks surplus property from intake through council approval to its final disposition, with a permanent record of every step.",
   alternates: { canonical: "/" },
-  openGraph: { url: "/", title: "Surplus Asset Disposition Software | Auctrail", images: [{ url: "/auctrail-logo-mark.png", width: 512, height: 512, alt: "Auctrail" }] },
+  openGraph: { url: "/", title: "Surplus Property Tracking for Public Agencies | Auctrail", images: [{ url: "/auctrail-logo-mark.png", width: 512, height: 512, alt: "Auctrail" }] },
 };
 
 const structuredData = [
@@ -18,7 +18,7 @@ const structuredData = [
     name: "Auctrail",
     url: "https://www.auctrail.com/",
     logo: "https://www.auctrail.com/auctrail-logo-mark.png",
-    description: "Surplus asset disposition management software for public agencies, businesses, nonprofits, and institutions.",
+    description: "Surplus property tracking software for public agencies.",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "product information",
@@ -35,11 +35,10 @@ const structuredData = [
 ];
 
 const stages = [
-  ["01", "Intake", "Capture the property, ownership, condition, and supporting files."],
-  ["02", "Review", "Route approvals and make responsibility clear."],
-  ["03", "Prepare", "Build complete listing information without re-entering the work."],
-  ["04", "Sell", "Move clean information to your approved sales channel."],
-  ["05", "Close", "Document results, payment, pickup, and the permanent record."],
+  ["01", "Submitted", "Staff log the item with photos, condition, location and why it’s surplus. It gets a permanent ticket number."],
+  ["02", "Pending", "A manager adds it to an approval memo and sends it to council."],
+  ["03", "Approved", "Council says yes, and the memo stays attached to the item."],
+  ["04", "Closed", "The item is gone, and the record shows exactly how it left."],
 ];
 
 export default function HomePage() {
@@ -52,9 +51,9 @@ export default function HomePage() {
           <div className="site-shell hero-editorial-grid">
             <div className="hero-index" aria-hidden="true">01</div>
             <div className="hero-editorial-copy">
-              <p className="signal"><span /> Surplus asset disposition software</p>
+              <p className="signal"><span /> Surplus property tracking for public agencies</p>
               <h1>Surplus moves.<br /><em>Your records follow.</em></h1>
-              <p className="hero-lede">Auctrail keeps surplus property, supporting records, and every next step—from first intake to final pickup—on one clear, accountable trail.</p>
+              <p className="hero-lede">Auctrail keeps surplus property, approval memos, and every next step—from first intake to final sign-off—on one clear, accountable trail.</p>
               <div className="button-row">
                 <Link className="site-button" href="/contact">Contact Auctrail</Link>
                 <Link className="dark-text-link" href="/contact">Ask a product question <span aria-hidden="true">↗</span></Link>
@@ -63,7 +62,7 @@ export default function HomePage() {
             <div className="hero-product">
               <div className="product-stamp">Live product view</div>
               <div className="raw-screen">
-                <Image src="/product-screenshots/dashboard.webp" alt="Auctrail surplus asset disposition software dashboard" width={700} height={438} priority />
+                <Image src="/product-screenshots/dashboard.webp" alt="Auctrail surplus property dashboard" width={700} height={438} priority />
               </div>
             </div>
           </div>
@@ -85,8 +84,8 @@ export default function HomePage() {
         <div className="site-shell trail-grid" id="auction-workflow">
           <div className="trail-intro">
             <p className="signal green-signal"><span /> The Auctrail workflow</p>
-            <h2>One trail.<br />Five clear stages.</h2>
-            <p>Follow the complete surplus auction workflow without building a second process around the software.</p>
+            <h2>One trail.<br />Four clear stages.</h2>
+            <p>Every item carries the same ticket number from the day it’s logged to the day it leaves.</p>
           </div>
           <div className="stage-list">
             {stages.map(([number, title, copy]) => (
@@ -103,10 +102,10 @@ export default function HomePage() {
           <div className="band-copy">
             <p className="band-number">02 / WEB</p>
             <h2>See the work.<br />Move the work.</h2>
-            <p>Cases, assets, photos, documents, deadlines, reports, and completed history stay connected for the whole team.</p>
-            <ul><li>Shared case visibility</li><li>Complete supporting records</li><li>Reports, labels, and supported exports</li></ul>
+            <p>Items, photos, documents, approval memos, reports, and completed history stay connected for the whole team.</p>
+            <ul><li>Each department sees its own items</li><li>Council-ready approval memos</li><li>Reports, QR tags, and Excel import</li></ul>
           </div>
-          <div className="offset-screen"><Image src="/product-screenshots/cases.png" alt="Auctrail surplus property cases and workflow" width={560} height={350} /></div>
+          <div className="offset-screen"><Image src="/product-screenshots/cases.png" alt="Auctrail surplus property records" width={560} height={350} /></div>
         </div>
       </section>
 
@@ -116,7 +115,7 @@ export default function HomePage() {
           <div className="band-copy">
             <p className="band-number">03 / IPAD</p>
             <h2>Take the trail into the field.</h2>
-            <p>A wide, touch-friendly workspace brings cases, assets, and actions to the property—not the other way around.</p>
+            <p>A wide, touch-friendly workspace brings items and actions to the property—not the other way around.</p>
 
           </div>
         </div>
@@ -125,8 +124,8 @@ export default function HomePage() {
       <section className="who-section">
         <div className="site-shell who-grid">
           <p className="vertical-label">BUILT FOR</p>
-          <div className="who-list"><span>Public agencies</span><span>Businesses</span><span>Nonprofits</span><span>Schools & institutions</span></div>
-          <p>For organizations responsible for turning no-longer-needed property into a documented, completed outcome.</p>
+          <div className="who-list"><span>Cities</span><span>Counties</span><span>School districts</span><span>Public institutions</span></div>
+          <p>For agencies responsible for turning no-longer-needed property into a documented, approved outcome.</p>
         </div>
       </section>
 
