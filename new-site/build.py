@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"))
 os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
+VER = "20261213c"  # change when site.css changes so browsers fetch the new one
 DEMO = "mailto:info@auctrail.com?subject=Auctrail%20demo"
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
@@ -30,7 +31,7 @@ def page(path, title, desc, active, body):
 <meta property="og:description" content="{desc}">
 <meta name="theme-color" content="#071827">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v={VER}">
 </head>
 <body>
   <div class="devbar" role="status"><b>Under development</b> Auctrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
