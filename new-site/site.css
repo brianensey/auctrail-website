@@ -93,6 +93,22 @@ p{margin:0}
 .foot nav{display:flex;flex-wrap:wrap;gap:20px}
 .foot a{color:#A9B6C1;text-decoration:none}.foot a:hover{color:#FFFFFF}
 
+/* Under development banner */
+.devbar{background:#F5C542;color:#071827;text-align:center;font-size:14px;line-height:1.4;padding:10px 16px}
+.devbar b{display:inline-block;background:#071827;color:#F5C542;border-radius:999px;padding:2px 10px;margin-right:8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase}
+
+/* Pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.plan{background:#0D2234;border:1px solid #22415A;border-radius:14px;padding:26px}
+.plan.best{border-color:#009A5C;box-shadow:0 0 0 1px #009A5C}
+.plan h3{font-size:20px}
+.price{margin-top:12px;color:#A9B6C1}
+.price b{font-size:40px;font-weight:700;color:#FFFFFF;letter-spacing:-0.02em}
+.for{margin-top:6px;color:#A9B6C1;line-height:1.5;min-height:48px}
+.plan ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #1A3449;display:flex;flex-direction:column;gap:8px}
+.plan li::before,.feats li::before{content:"\2713";color:#009A5C;font-weight:700;margin-right:10px}
+.feats{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 32px;color:#C2CDD6;line-height:1.5}
+
 @media (max-width:640px){
   .top{justify-content:center}
   .cta{padding:32px}

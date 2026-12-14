@@ -11,7 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 DEMO = "mailto:info@auctrail.com?subject=Auctrail%20demo"
 
-NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Contact", "/contact/")]
+NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
 
 
 def page(path, title, desc, active, body):
@@ -33,6 +33,7 @@ def page(path, title, desc, active, body):
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
+  <div class="devbar" role="status"><b>Under development</b> Auctrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
   <header class="top">
     <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span></a>
     <nav class="pills" aria-label="Main">
@@ -44,7 +45,7 @@ def page(path, title, desc, active, body):
   <footer class="foot">
     <a class="logo small" href="/">auctrail<span>.</span></a>
     <nav aria-label="Footer">
-      <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+      <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
     </nav>
     <span>© 2026 Auctrail LLC</span>
   </footer>
@@ -155,6 +156,62 @@ page("security/index.html", "Security | Auctrail",
     <div><p class="mono green">04</p><h3>Excel import</h3><p>Bring your current spreadsheet in on day one, with nothing retyped.</p></div>
   </section>
 {CTA}""")
+
+# ---------- Pricing ----------
+PLANS = [
+    ("Starter", "19", "1 user", "5 GB photo storage", "A one-person surplus office."),
+    ("Basic", "39", "2 users", "10 GB photo storage", "A small office with a backup."),
+    ("Team", "79", "3 users", "25 GB photo storage", "Several people logging items."),
+    ("Department", "149", "10 users", "50 GB photo storage", "Larger agencies. Add users at $5 a month each."),
+]
+cards = "\n".join(
+    f'      <div class="plan{" best" if n == "Team" else ""}"><h3>{n}</h3><p class="price"><b>${pr}</b>/month</p>'
+    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>Every feature included</li></ul></div>'
+    for n, pr, u, st, fo in PLANS
+)
+page("pricing/index.html", "Pricing | Auctrail",
+     "Auctrail plans for public agencies: Starter $19, Basic $39, Team $79 and Department $149 a month. Every plan includes every feature.",
+     "Pricing", f"""
+  <section class="pagehead">
+    <h1>Simple monthly pricing. Every feature on every plan.</h1>
+    <p class="lede">Plans differ only in how many people sign in and how much photo storage you get. Billed monthly, cancel anytime.</p>
+  </section>
+
+  <section class="wrap plans">
+{cards}
+  </section>
+
+  <section class="wrap split">
+    <div>
+      <h2>Add-ons</h2>
+      <p class="sub">Grow without changing plans.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>25 GB storage pack · $5/month</h3><p>More room for photos, on any plan. Add as many as you need.</p></div>
+      <div class="card"><h3>Extra user · $5/month</h3><p>On the Department plan, beyond its 10 users.</p></div>
+      <div class="card"><h3>Your own server</h3><p>Need Auctrail on a dedicated server? <a href="/contact/">Contact us</a> for a quote.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What every account gets</h2>
+    <ul class="feats">
+      <li>Item intake with photos, condition and location</li>
+      <li>Permanent ticket numbers for every item</li>
+      <li>Submitted, Pending, Approved, Closed tracking</li>
+      <li>Your own approval rule: memo for every item, above a dollar amount, or direct</li>
+      <li>Council-ready PDF approval memos: email, print or save</li>
+      <li>QR asset tags that open the item record</li>
+      <li>Department walls: staff and managers see only their departments</li>
+      <li>Email alerts for managers and staff, grouped and easy to switch off</li>
+      <li>Closing records: how each item left, buyer, sale price and fees</li>
+      <li>Reports and a full audit trail of every step</li>
+      <li>Excel import of your current spreadsheet</li>
+      <li>Encrypted nightly backups, stored off-site</li>
+      <li>Email support</li>
+    </ul>
+  </section>
+{{CTA}}""".replace("{CTA}", CTA))
 
 # ---------- Contact ----------
 page("contact/index.html", "Contact | Auctrail",
