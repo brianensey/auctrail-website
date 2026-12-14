@@ -10,7 +10,7 @@ OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "
 os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 VER = "20261213e"  # change when site.css changes so browsers fetch the new one
-DEMO = "mailto:info@auctrail.com?subject=Auctrail%20demo"
+DEMO = "https://demo.auctrail.com"
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
 
@@ -40,7 +40,7 @@ def page(path, title, desc, active, body):
     <nav class="pills" id="mainnav" aria-label="Main">
       {links}
     </nav>
-    <a class="btn btn-green btn-pill" href="{DEMO}">Get a demo</a>
+    <a class="btn btn-green btn-pill" href="{DEMO}">Try the demo</a>
     <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
   </header>
 {body}
@@ -74,7 +74,7 @@ CTA = f"""
   <section class="wrap">
     <div class="cta">
       <h2>Ready to retire the surplus spreadsheet?</h2>
-      <a class="btn btn-ink" href="{DEMO}">Get a demo</a>
+      <a class="btn btn-ink" href="{DEMO}">Try the demo</a>
     </div>
   </section>
 """
@@ -88,7 +88,7 @@ page("index.html", "Auctrail | Surplus property tracking for public agencies",
     <h1>Surplus property, from first photo to final sign-off.</h1>
     <p class="lede">One place for your agency to log, approve and close out everything it no longer needs. Council-ready memos included.</p>
     <div class="row">
-      <a class="btn btn-green" href="{DEMO}">Get a demo</a>
+      <a class="btn btn-green" href="{DEMO}">Try the demo</a>
       <a class="btn btn-dark" href="/how-it-works/">See how it works</a>
     </div>
   </section>
@@ -118,7 +118,7 @@ page("index.html", "Auctrail | Surplus property tracking for public agencies",
     <div class="next">
       <a href="/how-it-works/"><h3>How it works</h3><p>Four stages, your approval rule, and council memos in one click.</p><span class="go">How it works →</span></a>
       <a href="/security/"><h3>Security</h3><p>Department walls, a full audit trail and encrypted nightly backups.</p><span class="go">Security →</span></a>
-      <a href="/contact/"><h3>Contact</h3><p>Ask a question or set up a demo for your agency.</p><span class="go">Contact →</span></a>
+      <a href="/contact/"><h3>Contact</h3><p>Ask a question about Auctrail for your agency.</p><span class="go">Contact →</span></a>
     </div>
   </section>
 {CTA}""")
@@ -231,11 +231,11 @@ page("contact/index.html", "Contact | Auctrail",
      "Contact", f"""
   <section class="pagehead">
     <h1>Let’s talk about your surplus process.</h1>
-    <p class="lede">Ask a question or set up a demo. Please don’t send confidential records by email.</p>
+    <p class="lede">Ask a question about Auctrail for your agency. Please don’t send confidential records by email.</p>
   </section>
 
   <section class="wrap contact">
-    <div class="card"><h3>Demo or questions</h3><p>Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> and say a little about your agency.</p><p><a class="btn btn-green" href="{DEMO}">Get a demo</a></p></div>
+    <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}">Try the demo</a></p></div>
     <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
     <div class="card"><h3>Office</h3><p>We’re a fully remote company and don’t host visitors or walk-ins at this address. Please reach out by email.</p></div>
   </section>
