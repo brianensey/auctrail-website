@@ -12,7 +12,7 @@ export default function SiteFooter() {
             </span>
             <span className="brand-word">Auctrail</span>
           </div>
-          <p>A clear path from surplus intake to completed sale.</p>
+          <p>A clear path from surplus intake to final sign-off.</p>
         </div>
         <nav aria-label="Footer navigation">
           {/* A native anchor guarantees the workflow hash loads from every route. */}
@@ -22,7 +22,6 @@ export default function SiteFooter() {
           <Link href="/faq">FAQ</Link>
           <Link href="/recommended-equipment">Recommended Equipment</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/demo">Request a demo</Link>
           <Link href="/about">About</Link>
           <Link href="/privacy">Privacy</Link>
         </nav>

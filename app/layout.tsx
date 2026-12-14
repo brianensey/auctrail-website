@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import "./site.css";
 
 const siteUrl = "https://www.auctrail.com";
-const googleAnalyticsId = "G-4S2HBHGXNV";
+
+// Google Analytics removed Dec 13, 2026 (kept off, as on the holding page).
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Surplus Asset Disposition Software | Auctrail",
+    default: "Surplus Property Tracking for Public Agencies | Auctrail",
     template: "%s | Auctrail",
   },
   description:
-    "Auctrail organizes surplus property from intake and review through sale preparation, payment, pickup, and completed history for public agencies, businesses, nonprofits, and institutions.",
+    "Auctrail tracks surplus property from intake through council approval to its final disposition, with a permanent record of every step.",
   applicationName: "Auctrail",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/auctrail-logo-mark.png", type: "image/png", sizes: "512x512" }],
   },
   openGraph: {
-    title: "Surplus Asset Disposition Software | Auctrail",
+    title: "Surplus Property Tracking for Public Agencies | Auctrail",
     description:
-      "One clear, accountable trail from surplus intake and sale preparation through payment, pickup, and completed history.",
+      "One clear, accountable trail for surplus property: submitted, pending, approved and closed.",
     url: siteUrl,
     siteName: "Auctrail",
     locale: "en_US",
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Surplus Asset Disposition Software | Auctrail",
-    description: "One clear, accountable trail from surplus intake through completed pickup.",
+    title: "Surplus Property Tracking for Public Agencies | Auctrail",
+    description: "One clear, accountable trail for surplus property, from intake to final disposition.",
     images: ["/auctrail-logo-mark.png"],
   },
 };
@@ -42,21 +42,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        {children}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${googleAnalyticsId}');
-          `}
-        </Script>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -49,7 +49,7 @@ export default function SiteHeader() {
               <Link className={pathname === href ? "active" : ""} href={href} key={href} onClick={() => setOpen(false)}>{label}</Link>
             ))}
           </nav>
-          <Link className="site-button nav-cta" href="/demo" onClick={() => setOpen(false)}>Request demo</Link>
+          <Link className="site-button nav-cta" href="/contact" onClick={() => setOpen(false)}>Get in touch</Link>
         </div>
       </div>
     </header>
