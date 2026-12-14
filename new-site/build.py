@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"))
 os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
-VER = "20261213e"  # change when site.css changes so browsers fetch the new one
+VER = "20261214a"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
@@ -40,7 +40,6 @@ def page(path, title, desc, active, body):
     <nav class="pills" id="mainnav" aria-label="Main">
       {links}
     </nav>
-    <a class="btn btn-green btn-pill" href="{DEMO}">Try the demo</a>
     <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
   </header>
 {body}
@@ -70,6 +69,12 @@ def page(path, title, desc, active, body):
         f.write(html)
 
 
+def shot(name, caption, alt):
+    """A screenshot from the live demo (made by shots.py into /img/)."""
+    return (f'<figure class="shot"><img src="/img/{name}.jpg?v={VER}" width="1440" height="900" loading="lazy" alt="{alt}">'
+            f'<figcaption>{caption}</figcaption></figure>')
+
+
 CTA = f"""
   <section class="wrap">
     <div class="cta">
@@ -94,24 +99,16 @@ page("index.html", "Auctrail | Surplus property tracking for public agencies",
   </section>
 
   <section class="wrap">
-    <div class="app">
-      <div class="side">
-        <span class="on">Home</span><span>Intake</span><span>Approvals</span><span>Assets</span><span>Reports</span>
-      </div>
-      <div class="main">
-        <div class="stats">
-          <div><p>Submitted</p><b>12</b></div>
-          <div><p>Pending</p><b>10</b></div>
-          <div><p>Approved</p><b>10</b></div>
-          <div><p>Closed</p><b>1</b></div>
-        </div>
-        <p class="label">Waiting on approval</p>
-        <div class="rowtbl"><span class="mono">26-00033</span><span>2015 Ford Taurus Police Interceptor</span><span class="dim">Police</span></div>
-        <div class="rowtbl"><span class="mono">26-00036</span><span>2006 Pierce Dash pumper engine</span><span class="dim">Fire</span></div>
-        <div class="rowtbl"><span class="mono">26-00050</span><span>Motorola APX 6000 portable radios</span><span class="dim">Police</span></div>
-      </div>
+    {shot("dashboard", "The home screen: every item by stage, and what’s waiting on approval. Sample city from the live demo.", "Auctrail home screen with item counts by stage")}
+  </section>
+
+  <section class="wrap">
+    <h2>See it in action</h2>
+    <p class="sub">Real screens from the demo. <a href="{DEMO}">Open it yourself</a>: the sample city is already filled in.</p>
+    <div class="shots2" style="margin-top:32px">
+      {shot("assets", "Assets: every item, filtered by stage, with ticket numbers and departments.", "Auctrail assets list")}
+      {shot("item", "An item’s page: details, approval, how it left and its full history.", "Auctrail item page with history")}
     </div>
-    <p class="note">Sample data shown.</p>
   </section>
 
   <section class="wrap">
@@ -150,6 +147,13 @@ page("how-it-works/index.html", "How it works | Auctrail",
       <div class="card"><h3>Alerts that don’t flood</h3><p>Managers hear about new items, staff hear when theirs move. Grouped every few minutes, and anyone can switch them off.</p></div>
     </div>
   </section>
+
+  <section class="wrap">
+    <div class="shots2">
+      {shot("intake", "Log an item in a minute: photos, condition, location and why it’s surplus.", "Auctrail new item form")}
+      {shot("dispositions", "Close it out: how each item left, who got it and what it brought in.", "Auctrail dispositions page")}
+    </div>
+  </section>
 {CTA}""")
 
 # ---------- Security ----------
@@ -166,6 +170,13 @@ page("security/index.html", "Security | Auctrail",
     <div><p class="mono green">02</p><h3>Full audit trail</h3><p>Every step saved with who and when, ready for audits and records requests.</p></div>
     <div><p class="mono green">03</p><h3>Encrypted nightly backups</h3><p>Off-site copies, checked every night.</p></div>
     <div><p class="mono green">04</p><h3>Excel import</h3><p>Bring your current spreadsheet in on day one, with nothing retyped.</p></div>
+  </section>
+
+  <section class="wrap">
+    <div class="shots2">
+      {shot("item", "Every item keeps its history: who entered, approved and closed it, and when.", "Auctrail item history")}
+      {shot("reports", "Reports for council, budget season and auditors, in Excel or PDF.", "Auctrail reports page")}
+    </div>
   </section>
 {CTA}""")
 
