@@ -12,7 +12,7 @@ p{margin:0}
 
 /* Header (Bento navigation) */
 .top{max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em;color:#FFFFFF;text-decoration:none}
+.logo{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:32px;letter-spacing:-0.02em;color:#FFFFFF;text-decoration:none}
 .logo span{color:#009A5C}
 .logo:hover{color:#FFFFFF}
 .logo.small{font-size:18px}

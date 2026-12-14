@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"))
 os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
-VER = "20261213d"  # change when site.css changes so browsers fetch the new one
+VER = "20261213e"  # change when site.css changes so browsers fetch the new one
 DEMO = "mailto:info@auctrail.com?subject=Auctrail%20demo"
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
@@ -278,9 +278,7 @@ page("404.html", "Page not found | Auctrail", "This page doesn't exist.", "", ""
 """)
 
 with open(os.path.join(OUT, "favicon.svg"), "w") as f:
-    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#071827"/>'
-            '<text x="27" y="47" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="44" fill="#FFFFFF">a</text>'
-            '<circle cx="48" cy="44" r="5" fill="#009A5C"/></svg>\n')
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#071827"/><path fill="#FFFFFF" d="M24.02 46.0Q20.92 46.0 18.65 45.0Q16.39 44.0 15.18 42.13Q13.97 40.26 13.97 37.68Q13.97 35.26 15.07 33.39Q16.18 31.52 18.47 30.26Q20.76 29.00 24.18 28.47L32.97 27.05V32.84L25.60 34.15Q23.92 34.47 23.02 35.23Q22.13 36.0 22.13 37.42Q22.13 38.73 23.13 39.47Q24.13 40.21 25.60 40.21Q27.55 40.21 29.02 39.36Q30.5 38.52 31.31 37.07Q32.13 35.63 32.13 33.89V26.42Q32.13 24.78 30.84 23.68Q29.55 22.57 27.34 22.57Q25.23 22.57 23.63 23.73Q22.02 24.89 21.28 26.78L14.97 23.78Q15.81 21.36 17.65 19.63Q19.5 17.89 22.07 16.94Q24.65 16.00 27.71 16.00Q31.34 16.00 34.13 17.31Q36.92 18.63 38.47 20.97Q40.02 23.31 40.02 26.42V45.36H32.65V40.73L34.44 40.42Q33.18 42.31 31.65 43.55Q30.13 44.78 28.23 45.39Q26.34 46.0 24.02 46.0Z"/><circle cx="47" cy="43" r="4.5" fill="#009A5C"/></svg>\n')
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
     f.write("User-agent: *\nAllow: /\n")
 print("built:", sorted(os.path.relpath(os.path.join(r, n), OUT) for r, _, fs in os.walk(OUT) for n in fs))
