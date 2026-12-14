@@ -79,7 +79,7 @@ CTA = f"""
   <section class="wrap">
     <div class="cta">
       <h2>Ready to retire the surplus spreadsheet?</h2>
-      <a class="btn btn-ink" href="{DEMO}">Try the demo</a>
+      <a class="btn btn-ink" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a>
     </div>
   </section>
 """
@@ -93,7 +93,7 @@ page("index.html", "Auctrail | Surplus property tracking for public agencies",
     <h1>Surplus property, from first photo to final sign-off.</h1>
     <p class="lede">One place for your agency to log, approve and close out everything it no longer needs. Council-ready memos included.</p>
     <div class="row">
-      <a class="btn btn-green" href="{DEMO}">Try the demo</a>
+      <a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a>
       <a class="btn btn-dark" href="/how-it-works/">See how it works</a>
     </div>
   </section>
@@ -104,7 +104,7 @@ page("index.html", "Auctrail | Surplus property tracking for public agencies",
 
   <section class="wrap">
     <h2>See it in action</h2>
-    <p class="sub">Real screens from the demo. <a href="{DEMO}">Open it yourself</a>: the sample city is already filled in.</p>
+    <p class="sub">Real screens from the demo. <a href="{DEMO}" target="_blank" rel="noopener">Open it yourself</a>: the sample city is already filled in.</p>
     <div class="shots2" style="margin-top:32px">
       {shot("assets", "Assets: every item, filtered by stage, with ticket numbers and departments.", "Auctrail assets list")}
       {shot("item", "An item’s page: details, approval, how it left and its full history.", "Auctrail item page with history")}
@@ -246,7 +246,7 @@ page("contact/index.html", "Contact | Auctrail",
   </section>
 
   <section class="wrap contact">
-    <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}">Try the demo</a></p></div>
+    <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}" target="_blank" rel="noopener">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a></p></div>
     <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
     <div class="card"><h3>Office</h3><p>We’re a fully remote company and don’t host visitors or walk-ins at this address. Please reach out by email.</p></div>
   </section>
