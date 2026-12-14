@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"))
 os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
-VER = "20261213c"  # change when site.css changes so browsers fetch the new one
+VER = "20261213d"  # change when site.css changes so browsers fetch the new one
 DEMO = "mailto:info@auctrail.com?subject=Auctrail%20demo"
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
@@ -37,10 +37,11 @@ def page(path, title, desc, active, body):
   <div class="devbar" role="status"><b>Under development</b> Auctrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
   <header class="top">
     <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span></a>
-    <nav class="pills" aria-label="Main">
+    <nav class="pills" id="mainnav" aria-label="Main">
       {links}
     </nav>
     <a class="btn btn-green btn-pill" href="{DEMO}">Get a demo</a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
   </header>
 {body}
   <footer class="foot">
@@ -50,6 +51,16 @@ def page(path, title, desc, active, body):
     </nav>
     <span>© 2026 Auctrail LLC</span>
   </footer>
+<script>
+  (function () {{
+    var b = document.querySelector(".menu"), h = document.querySelector(".top");
+    b.addEventListener("click", function () {{
+      var open = h.classList.toggle("open");
+      b.setAttribute("aria-expanded", open);
+      b.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }});
+  }})();
+</script>
 </body>
 </html>
 """
