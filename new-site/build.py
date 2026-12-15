@@ -11,7 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-VER = "20261215b"  # change when site.css changes so browsers fetch the new one
+VER = "20261215c"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Hardware", "/hardware/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
