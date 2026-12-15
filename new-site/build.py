@@ -9,7 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"))
 os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
-VER = "20261215a"  # change when site.css changes so browsers fetch the new one
+# Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
+shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
+VER = "20261215b"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Hardware", "/hardware/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
@@ -181,27 +183,13 @@ page("security/index.html", "Security | Auctrail",
 {CTA}""")
 
 # ---------- Hardware ----------
-IPAD_ART = """<svg class="hw-art" viewBox="0 0 320 200" role="img" aria-label="Drawing of an iPad scanning an asset tag">
-  <rect x="92" y="10" width="136" height="180" rx="14" fill="#10273A" stroke="#2F5878" stroke-width="2"/>
-  <rect x="102" y="22" width="116" height="156" rx="5" fill="#071827"/>
-  <path d="M122 62v-12h12M198 62v-12h-12M122 114v12h12M198 114v12h-12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="134" y="62" width="52" height="52" rx="3" fill="#FFFFFF"/>
-  <path fill="#071827" d="M139 67h15v15h-15zM166 67h15v15h-15zM139 94h15v15h-15zM160 88h6v6h-6zM170 92h11v5h-11zM164 101h6v8h-6zM175 103h6v6h-6zM158 70h4v8h-4z"/>
-  <path fill="#FFFFFF" d="M143 71h7v7h-7zM170 71h7v7h-7zM143 98h7v7h-7z"/>
-  <rect x="118" y="140" width="84" height="22" rx="6" fill="#009A5C"/>
-  <path d="M130 151h60" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-</svg>"""
-PRINTER_ART = """<svg class="hw-art" viewBox="0 0 320 200" role="img" aria-label="Drawing of a label printer printing an asset tag">
-  <rect x="86" y="30" width="148" height="104" rx="16" fill="#10273A" stroke="#2F5878" stroke-width="2"/>
-  <rect x="104" y="48" width="60" height="26" rx="4" fill="#071827" stroke="#2F5878"/>
-  <path d="M112 61h34" stroke="#7FE0B5" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="190" cy="61" r="6" fill="#009A5C"/><circle cx="212" cy="61" r="6" fill="#2F5878"/>
-  <rect x="100" y="112" width="120" height="8" rx="4" fill="#071827"/>
-  <rect x="108" y="116" width="104" height="62" rx="3" fill="#FFFFFF"/>
-  <path fill="#071827" d="M116 126h13v13h-13zM138 126h13v13h-13zM116 148h13v13h-13zM134 144h6v6h-6zM143 148h8v5h-8zM137 155h6v6h-6z"/>
-  <path fill="#FFFFFF" d="M120 130h5v5h-5zM142 130h5v5h-5zM120 152h5v5h-5z"/>
-  <path d="M162 131h40M162 143h30M162 155h36" stroke="#071827" stroke-width="4" stroke-linecap="round"/>
-</svg>"""
+def art(name, alt):
+    """A picture made for this site (new-site/img/). Not a photo of the real product."""
+    return f'<img class="hw-art" src="/img/{name}.jpg?v={VER}" width="1200" height="900" alt="{alt}">'
+
+
+IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Auctrail right after its tag was scanned")
+PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing an Auctrail asset tag, beside a roll of labels")
 page("hardware/index.html", "Recommended hardware | Auctrail",
      "The hardware we recommend for Auctrail: an Apple iPad and a Brother QL-820NWBc label printer, and why there is no Android version.",
      "Hardware", f"""
@@ -259,7 +247,7 @@ page("hardware/index.html", "Recommended hardware | Auctrail",
       <div><h3>We already have Android tablets.</h3><p>We don’t test or support Auctrail on Android. Use a computer, an iPad or an iPhone instead.</p></div>
       <div><h3>Where do we buy them?</h3><p>From the store or vendor your agency already uses. Auctrail doesn’t sell hardware.</p></div>
     </div>
-    <p class="tm">Apple, iPad, iPhone, Mac and AirPrint are trademarks of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Auctrail isn’t affiliated with or endorsed by these companies.</p>
+    <p class="tm">Pictures are illustrations; the actual products look different. Apple, iPad, iPhone, Mac and AirPrint are trademarks of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Auctrail isn’t affiliated with or endorsed by these companies.</p>
   </section>
 {CTA}""")
 
