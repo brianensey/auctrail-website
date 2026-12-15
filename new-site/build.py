@@ -11,7 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-VER = "20261215c"  # change when site.css changes so browsers fetch the new one
+VER = "20261215d"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Hardware", "/hardware/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
@@ -191,10 +191,10 @@ def art(name, alt):
 IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Auctrail right after its tag was scanned")
 PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing an Auctrail asset tag, beside a roll of labels")
 page("hardware/index.html", "Recommended hardware | Auctrail",
-     "The hardware we recommend for Auctrail: an Apple iPad and a Brother QL-820NWBc label printer, and why there is no Android version.",
+     "The hardware we recommend for Auctrail: an Apple iPad and a Brother QL-820NWBc label printer, which labels hold up outdoors, and why there is no Android version.",
      "Hardware", f"""
   <section class="pagehead">
-    <h1>Two pieces of hardware. That’s the whole list.</h1>
+    <h1>Two pieces of hardware. That’s all most agencies need.</h1>
     <p class="lede">An iPad to log and scan items, and a Brother label printer for the tags. Office work runs in the web browser on the computers you already have.</p>
   </section>
 
@@ -221,9 +221,19 @@ page("hardware/index.html", "Recommended hardware | Auctrail",
         <li>No ink or toner. It only needs a roll of labels.</li>
         <li>Connects by Wi-Fi or network cable, so one printer can serve the whole office.</li>
         <li>Labels up to 2.4 inches wide, cut for you as they print.</li>
-        <li>Thermal labels can fade in sun and heat. For outdoor items, put the tag somewhere shaded, like inside the cab.</li>
+        <li>Best for items kept indoors. For anything left outside, see <a href="#outdoor">labels for sun and rain</a>.</li>
       </ul>
       <p class="small">Tags in the Brother label size arrive with our launch. Today, tags print on letter-size sheets of 30 labels (Avery 5160 size) from a regular printer.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="outdoor">
+    <h2>Labels for sun and rain</h2>
+    <p class="sub">Pick the label by where the item sits. If a tag ever fades, you can reprint it from the item’s page.</p>
+    <div class="where">
+      <div class="card"><p class="mono green">Indoors</p><h3>Brother DK-1209 paper labels</h3><p>2.4 × 1.1 inches, for the QL-820NWBc. Good for offices, storerooms and shops. Paper labels fade in sunlight and don’t hold up in rain.</p></div>
+      <div class="card"><p class="mono green">Vehicles</p><h3>The same label, out of the weather</h3><p>Put it inside the cab or the door frame, where sun and rain can’t reach it. No extra hardware needed.</p></div>
+      <div class="card"><p class="mono green">Left outside</p><h3>Brother TZe laminated tape</h3><p>Made to resist water, scuffs and fading from the sun. Choose the extra-strength adhesive, like TZeS261, for painted metal and rough surfaces.</p><p class="small">Needs a different printer, the Brother PT-P950NW. Auctrail doesn’t have a tag size for this tape yet. <a href="/contact/">Tell us</a> if you need it.</p></div>
     </div>
   </section>
 
