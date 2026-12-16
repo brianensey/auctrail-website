@@ -11,7 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-VER = "20261216a"  # change when site.css changes so browsers fetch the new one
+VER = "20261216b"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.auctrail.com/signup?plan="
@@ -284,7 +284,7 @@ cards = "\n".join(
     for n, pr, u, st, fo in PLANS
 )
 page("pricing/index.html", "Pricing | Auctrail",
-     "Auctrail plans for public agencies: Starter $19, Basic $39, Team $79 and Department $149 a month, or your own dedicated server for $299 a month. Every plan includes every feature.",
+     "Auctrail plans for public agencies: Starter $19, Basic $39, Team $79 and Department $149 a month, or your own dedicated server for $349 a month. Every plan includes every feature.",
      "Pricing", f"""
   <section class="pagehead">
     <h1>Simple monthly pricing. Every feature on every plan.</h1>
@@ -294,8 +294,8 @@ page("pricing/index.html", "Pricing | Auctrail",
   <section class="wrap plans">
 {cards}
     <div class="plan wide">
-      <div><h3>Dedicated server</h3><p class="price"><b>$299</b>/month</p><p class="for">Auctrail on a virtual private server (VPS) of your own.</p></div>
-      <ul><li>Unlimited users</li><li>100 GB database</li><li>A server just for your agency</li><li>Every feature included</li></ul>
+      <div><h3>Dedicated server</h3><p class="price"><b>$349</b>/month</p><p class="for">Auctrail on a virtual private server (VPS) of your own.</p></div>
+      <ul class="two"><li>Unlimited users</li><li>200 GB storage</li><li>Photo storage included</li><li>48 GB memory</li><li>800 Mbit/s connection</li><li>Daily backups, kept 10 days</li><li>A server just for your agency</li><li>Every feature included</li></ul>
       <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
     </div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Auctrail.</p>

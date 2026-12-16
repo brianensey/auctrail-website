@@ -121,6 +121,8 @@ p{margin:0}
 .plan.wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 40px;align-items:center}
 .plan.wide ul{margin:0;padding:0;border:0}
 .plan.wide .for{min-height:0}
+.plan.wide ul.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px}
+@media(min-width:1000px){.plan.wide{grid-template-columns:1fr 2fr 1fr}}
 .plan.wide .go{display:flex;flex-direction:column;gap:12px}
 .plan.wide .small{font-size:14px;line-height:1.5;color:#A9B6C1}
 .pay{grid-column:1/-1;margin-top:6px;text-align:center;font-size:15px;color:#A9B6C1}
