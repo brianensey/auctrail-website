@@ -79,3 +79,33 @@ test('Gmail rejection is not reported as success or automatically retried', asyn
   assert.equal(result.status, 503);
   assert.equal(sends, 1);
 });
+
+function application(overrides = {}, origin = 'https://auctrail.com') {
+  const form = new URLSearchParams({ name: 'Pat Lee', email: 'pat@example.com', organization: 'City of Example', type: 'City or town', 'cf-turnstile-response': 'fake-token', ...overrides });
+  return new Request('https://email.example/api/free-year', { method: 'POST', headers: { origin }, body: form });
+}
+test('a free year application becomes one Chatwoot conversation with every answer', async () => {
+  const sent = [];
+  const response = await handle(application(), env, async (url, init) => {
+    if (url.includes('siteverify')) return json({ success: true, hostname: 'auctrail.com', action: 'free-year' });
+    sent.push([url.split('/inboxes/')[1].split('/').slice(1).join('/'), JSON.parse(init.body)]);
+    return json(url.endsWith('/contacts') ? { source_id: 'abc' } : { id: 7 });
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(sent.map(([path]) => path), ['contacts', 'contacts/abc/conversations', 'contacts/abc/conversations/7/messages']);
+  assert.match(sent[2][1].content, /Pat Lee[\s\S]*pat@example.com[\s\S]*City of Example[\s\S]*City or town/);
+});
+test('bad applications never reach Chatwoot', async () => {
+  const never = () => { throw new Error('Unexpected request'); };
+  assert.equal((await handle(application({}, 'https://evil.example'), env, never)).status, 403);
+  assert.equal((await handle(application({ type: 'Made up' }), env, never)).status, 400);
+  assert.equal((await handle(application({ email: 'nope' }), env, never)).status, 400);
+  assert.equal((await handle(application({ organization: '' }), env, never)).status, 400);
+  assert.equal((await handle(application({ website: 'http://bot' }), env, never)).status, 200);
+  const wrong = async (url) => { if (url.includes('siteverify')) return json({ success: true, hostname: 'auctrail.com', action: 'contact' }); return never(); };
+  assert.equal((await handle(application(), env, wrong)).status, 400);
+});
+test('an application is not reported as sent when Chatwoot refuses it', async () => {
+  const response = await handle(application(), env, async (url) => url.includes('siteverify') ? json({ success: true, hostname: 'auctrail.com', action: 'free-year' }) : json({}, 500));
+  assert.equal(response.status, 503);
+});

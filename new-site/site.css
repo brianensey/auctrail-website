@@ -194,3 +194,21 @@ p{margin:0}
   .feats{grid-template-columns:1fr}
   .foot{flex-direction:column;align-items:flex-start;padding:28px 16px 40px}
 }
+
+/* Free year offer and application form */
+.offerwrap{padding-bottom:0}
+.offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding:32px 36px;border:1px solid #009A5C;border-radius:16px;background:linear-gradient(120deg,#0F3A2C,#0D2234 70%)}
+.offer>div{flex:1 1 460px}
+.offer h2{margin:8px 0 10px;font-size:clamp(26px,3.4vw,36px);line-height:1.1}
+.offer p:not(.mono){color:#C2CDD6;font-size:18px;line-height:1.55;max-width:640px}
+.form{display:flex;flex-direction:column;gap:18px;padding:30px}
+.form h2{font-size:26px}
+.form label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#E8EEF3}
+.form input,.form select{width:100%;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;font-weight:400;color:#FFFFFF;background:#071827;border:1px solid #35566F;border-radius:8px}
+.form input:focus,.form select:focus{outline:2px solid #7FE0B5;outline-offset:1px}
+.form .btn{border:0;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.form .btn:disabled{opacity:.5;cursor:default}
+.form .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.formnote{font-size:14px;line-height:1.5}
+.formnote.bad{color:#FFB4B4!important}
+@media(max-width:760px){.offer{padding:24px 22px}.offer .btn{width:100%;text-align:center}}

@@ -105,6 +105,17 @@ page("index.html", "Auctrail | Surplus property tracking for public agencies",
     </div>
   </section>
 
+  <section class="wrap offerwrap">
+    <div class="offer">
+      <div>
+        <p class="mono green">Two spots</p>
+        <h2>Get Auctrail free for a year.</h2>
+        <p>We’re choosing two organizations to use the Basic plan free for 12 months. All we ask is your honest feedback along the way.</p>
+      </div>
+      <a class="btn btn-green" href="/free-year/">Apply for a free year</a>
+    </div>
+  </section>
+
   <section class="wrap">
     {shot("dashboard", "The home screen: every item by stage, and what’s waiting on approval. Sample city from the live demo.", "Auctrail home screen with item counts by stage")}
   </section>
@@ -350,6 +361,72 @@ page("pricing/index.html", "Pricing | Auctrail",
   </section>
 {{CTA}}""".replace("{CTA}", CTA))
 
+# ---------- Free year ----------
+# The form goes to the auctrail-website-email Worker (workers/website-email), which puts it in Chatwoot, inbox "Free year applications".
+ORG_TYPES = ["City or town", "County", "School or college", "Police, fire or public safety", "State or other government", "Nonprofit", "Business", "Something else"]
+page("free-year/index.html", "Free year of Auctrail | Auctrail",
+     "Auctrail is choosing two organizations to use the Basic plan free for 12 months in return for feedback. Apply in a minute.",
+     "", """
+  <section class="pagehead">
+    <h1>Use Auctrail free for a year.</h1>
+    <p class="lede">We’re choosing two organizations to use the Basic plan free for 12 months. In return, you tell us what works and what doesn’t.</p>
+  </section>
+
+  <section class="wrap split apply">
+    <form class="card form" id="apply" action="https://auctrail-website-email.brianensey.workers.dev/api/free-year" method="post">
+      <h2>Apply</h2>
+      <label>Your name<input name="name" autocomplete="name" maxlength="150" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>City or business name<input name="organization" autocomplete="organization" maxlength="200" required></label>
+      <label>Type of organization or business
+        <select name="type" required><option value="">Choose one</option>{types}</select>
+      </label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div id="check"></div>
+      <button class="btn btn-green" type="submit" disabled>Send application</button>
+      <p class="formnote" id="formstatus" role="status">We only use this to choose the two organizations and to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
+      <noscript><p class="formnote">This form needs JavaScript. You can email <a href="mailto:info@auctrail.com">info@auctrail.com</a> instead.</p></noscript>
+    </form>
+    <div class="cards">
+      <div class="card"><h3>What you get</h3><p>The <a href="/pricing/">Basic plan</a> for 12 months: 2 users, 10 GB of photo storage, 10 daily backups and every feature. It’s normally $39 a month.</p></div>
+      <div class="card"><h3>What we ask</h3><p>Use it for your real surplus property, and give us your feedback as you go.</p></div>
+      <div class="card"><h3>How we choose</h3><p>We read every application and pick the two that are the best match for Auctrail. It isn’t a drawing, and it isn’t first come, first served.</p></div>
+      <div class="card"><h3>If you’re chosen</h3><p>We’ll email you a code. Sign up for Basic and enter the code at checkout, and your first 12 months are $0. After that, Basic is $39 a month unless you cancel.</p></div>
+    </div>
+  </section>
+<script>
+  (function () {
+    var f = document.getElementById("apply"), b = f.querySelector("button"), s = document.getElementById("formstatus"), id, token = "";
+    function say(text, kind) { s.textContent = text; s.className = "formnote " + kind; }
+    window.auctrailCheck = function () {
+      id = turnstile.render("#check", { sitekey: "0x4AAAAAAEvd7BG-w1BMGrHJ", action: "free-year", theme: "dark",
+        callback: function (t) { token = t; b.disabled = false; },
+        "expired-callback": function () { token = ""; b.disabled = true; },
+        "error-callback": function () { token = ""; b.disabled = true; say("The spam check couldn’t load. Reload the page, or email info@auctrail.com.", "bad"); } });
+    };
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!token) return;
+      var d = new FormData(f);
+      d.set("cf-turnstile-response", token);
+      b.disabled = true; b.textContent = "Sending…";
+      fetch(f.action, { method: "POST", body: d }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, message: j.message }; }); })
+        .then(function (r) {
+          if (!r.ok) throw r;
+          f.innerHTML = '<h2 tabindex="-1">Thank you. We have your application.</h2><p>If you’re chosen, we’ll email you at the address you gave. In the meantime, the <a href="{demo}" target="_blank" rel="noopener">live demo</a> is open.</p>';
+          f.querySelector("h2").focus();
+        })
+        .catch(function (r) {
+          say((r && r.message && "ok" in r ? r.message : "We couldn’t confirm it was sent.") + " If it keeps happening, email info@auctrail.com.", "bad");
+          b.textContent = "Send application"; token = "";
+          if (window.turnstile) turnstile.reset(id);
+        });
+    });
+  })();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=auctrailCheck" async defer></script>
+""".replace("{types}", "".join(f"<option>{t}</option>" for t in ORG_TYPES)).replace("{demo}", DEMO))
+
 # ---------- Contact ----------
 page("contact/index.html", "Contact | Auctrail",
      "Contact Auctrail about a demo, pricing or your agency's surplus process.",
@@ -372,16 +449,16 @@ page("privacy/index.html", "Privacy Policy | Auctrail",
      "", """
   <section class="pagehead">
     <h1>Privacy, explained clearly.</h1>
-    <p class="lede">Effective December 13, 2026. This policy covers the public Auctrail website.</p>
+    <p class="lede">Effective December 16, 2026. This policy covers the public Auctrail website.</p>
   </section>
 
   <section class="wrap legal">
     <h2>Information you provide</h2>
-    <p>When you email Auctrail, we receive the information you choose to send, such as your name, organization, email address and message.</p>
+    <p>When you email Auctrail, we receive the information you choose to send, such as your name, organization, email address and message. When you apply for a free year, the form sends us your name, email address, city or business name, and type of organization.</p>
     <h2>How information is used</h2>
-    <p>We use it to answer questions, arrange demos, understand product interest, and communicate about Auctrail. Please don’t send confidential records or account information by email.</p>
+    <p>We use it to answer questions, arrange demos, choose organizations for the free year, understand product interest, and communicate about Auctrail. Please don’t send confidential records or account information by email.</p>
     <h2>Service providers</h2>
-    <p>Auctrail uses service providers to host the website, deliver email and keep business records. They process information only as needed to provide those services.</p>
+    <p>Auctrail uses service providers to host the website, deliver email, keep business records and block spam. The application form uses Cloudflare Turnstile to check that it isn’t being filled in by a bot. They process information only as needed to provide those services.</p>
     <h2>Website analytics and cookies</h2>
     <p>This website does not use analytics or advertising trackers and does not set cookies.</p>
     <h2>Sharing and retention</h2>

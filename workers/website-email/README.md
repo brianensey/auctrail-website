@@ -20,6 +20,10 @@ The website itself remains hosted on Render.
 - Allowed production origins: `https://auctrail.com` and `https://www.auctrail.com`.
 - The contact form always uses the Auctrail Worker. There is no FormSubmit fallback and no `NEXT_PUBLIC_CONTACT_REQUEST_ENDPOINT` dependency.
 
+## Free year applications (December 16, 2026)
+
+`POST /api/free-year`, used by auctrail.com/free-year/. Same Turnstile check (action `free-year`). Each application becomes a conversation in Chatwoot, inbox "Free year applications". It doesn't use Google mail.
+
 ## Demo email
 
 The same Worker also exposes the signed internal `POST /api/demo-email` route used by the Auctrail demo service. Only the demo server can generate a valid HMAC-signed delivery request. The Worker then sends the demo credentials email through Gmail API.
