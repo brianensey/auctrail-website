@@ -11,7 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-VER = "20261216d"  # change when site.css changes so browsers fetch the new one
+VER = "20261216e"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.auctrail.com/signup?plan="
@@ -194,6 +194,12 @@ def art(name, alt):
 
 IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Auctrail right after its tag was scanned")
 PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing an Auctrail asset tag, beside a roll of labels")
+def ipad(name, step, caption, alt):
+    """A real screen of the iPad app with a sample item (new-site/img/)."""
+    return (f'<figure class="shot ipad"><img src="/img/{name}.jpg?v={VER}" width="1400" height="935" loading="lazy" alt="{alt}">'
+            f'<figcaption><b>{step}</b>{caption}</figcaption></figure>')
+
+
 page("hardware/index.html", "Recommended hardware | Auctrail",
      "The hardware we recommend for Auctrail: an Apple iPad and a Brother QL-820NWBc label printer, which labels hold up outdoors, and why there is no Android version.",
      "Hardware", f"""
@@ -231,6 +237,17 @@ page("hardware/index.html", "Recommended hardware | Auctrail",
     </div>
   </section>
 
+  <section class="wrap" id="ipad-app">
+    <h2>Auctrail on the iPad</h2>
+    <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. These are screens from the iPad app we’re building now. Until it’s ready, Auctrail runs in the iPad’s browser.</p>
+    <div class="shots2 ipads">
+      {ipad("ipad-add-photos", "Add an item: photos", "Take them on the spot, or pick them from the photo library.", "Auctrail iPad app, adding an item: a Take a photo button beside two photos of file cabinets")}
+      {ipad("ipad-add-details", "Add an item: name and tag", "A few big fields, one step at a time. Condition is one tap.", "Auctrail iPad app, adding an item: name, asset tag, category, quantity and condition")}
+      {ipad("ipad-scan", "Scan the tag", "Point the camera at the tag. If it won’t scan, type the number.", "Auctrail iPad app scanning the QR tag on a file cabinet drawer")}
+      {ipad("ipad-item", "See the item right away", "Its photos, where it is in the process, and what you can do next.", "Auctrail iPad app showing the scanned item with its photo, stage and buttons")}
+    </div>
+  </section>
+
   <section class="wrap" id="outdoor">
     <h2>Labels for sun and rain</h2>
     <p class="sub">Pick the label by where the item sits. If a tag ever fades, you can reprint it from the item’s page.</p>
@@ -261,7 +278,7 @@ page("hardware/index.html", "Recommended hardware | Auctrail",
       <div><h3>We already have Android tablets.</h3><p>We don’t test or support Auctrail on Android. Use a computer, an iPad or an iPhone instead.</p></div>
       <div><h3>Where do we buy them?</h3><p>From the store or vendor your agency already uses. Auctrail doesn’t sell hardware.</p></div>
     </div>
-    <p class="tm">Pictures are illustrations; the actual products look different. Apple, iPad, iPhone, Mac and AirPrint are trademarks of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Auctrail isn’t affiliated with or endorsed by these companies.</p>
+    <p class="tm">Product pictures are illustrations; the actual products look different. The iPad screens show a sample item. Apple, iPad, iPhone, Mac and AirPrint are trademarks of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Auctrail isn’t affiliated with or endorsed by these companies.</p>
   </section>
 {CTA}""")
 
