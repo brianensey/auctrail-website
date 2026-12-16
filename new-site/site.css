@@ -2,7 +2,14 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#071827;color:#E8EEF3;font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#070C12;color:#E8EEF3;font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+/* The iPad app's background: near-black, navy light top right, green light bottom left, and a fine grid. Stays put while the page scrolls. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(rgba(156,196,236,.07) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(156,196,236,.07) 1px,transparent 1px) 0 0/28px 28px,
+  radial-gradient(75vmax circle at 95% -5%,rgba(36,82,127,.42),transparent),
+  radial-gradient(65vmax circle at 10% 108%,rgba(0,154,92,.2),transparent),
+  #070C12}
 a{color:#7FE0B5}a:hover{color:#FFFFFF}
 h1,h2,h3{margin:0;letter-spacing:-0.01em}
 p{margin:0}

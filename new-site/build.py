@@ -11,7 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-VER = "20261216e"  # change when site.css changes so browsers fetch the new one
+VER = "20261216f"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.auctrail.com/signup?plan="
@@ -35,7 +35,7 @@ def page(path, title, desc, active, body):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta name="theme-color" content="#071827">
+<meta name="theme-color" content="#070C12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v={VER}">
 </head>
