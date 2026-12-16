@@ -3,6 +3,7 @@
 import os
 import shutil
 import sys
+import time
 
 # Usage: python3 build.py <output folder>   (site.css sits next to this script)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,7 +12,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-VER = "20261216f"  # change when site.css changes so browsers fetch the new one
+VER = time.strftime("%Y%m%d%H%M", time.gmtime())  # new on every build, so browsers always fetch the latest styles and pictures
 DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.auctrail.com/signup?plan="
