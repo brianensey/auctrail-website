@@ -51,49 +51,72 @@ async function call(fetcher, url, options) {
   // the intended host; callers reject redirect responses through response.ok.
   return await fetcher(url, { ...options, signal: AbortSignal.timeout(15000), redirect: 'manual' });
 }
-// Applications for the free year of Basic go to Chatwoot, inbox "Free year applications", one conversation each.
+// Website forms that go to Chatwoot, one inbox per form and one conversation per submission.
 // The inbox identifier only lets someone write into that inbox, so it isn't a secret.
-const FREE_YEAR_INBOX = 'https://chat.auctrail.com/public/api/v1/inboxes/qUisAE2YLWa5vdHwHs3hvbWE';
-const ORG_TYPES = new Set(['City or town', 'County', 'School or college', 'Police, fire or public safety', 'State or other government', 'Nonprofit', 'Business', 'Something else']);
-async function chatwoot(fetcher, path, body) {
-  const response = await call(fetcher, `${FREE_YEAR_INBOX}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  if (!response.ok) throw new RequestError(503, 'Your application could not be confirmed. Please email info@auctrail.com.');
-  return await response.json();
-}
-export async function handleFreeYear(request, env, fetcher = fetch) {
+const CHATWOOT = 'https://chat.auctrail.com/public/api/v1/inboxes/';
+const ORG_TYPES = ['City or town', 'County', 'School or college', 'Police, fire or public safety', 'State or other government', 'Nonprofit', 'Business', 'Something else'];
+const NOT_SAVED = 'We could not confirm it was saved. Please email beta@auctrail.com.';
+// key, label in Chatwoot, longest allowed text, required, allowed choices
+const CHATWOOT_FORMS = {
+  '/api/free-year': { inbox: 'qUisAE2YLWa5vdHwHs3hvbWE', action: 'free-year', title: 'Free year application', fields: [
+    ['organization', 'City or business', 200, true],
+    ['type', 'Type', 100, true, ORG_TYPES],
+  ] },
+  '/api/surplus-form': { inbox: 'ffSD6APuzD2o8uRxmpenu62h', action: 'surplus-form', title: 'Surplus property disposal form', fields: [
+    ['organization', 'City or business', 200, true],
+    ['department', 'Department', 150, false],
+    ['item', 'Item', 300, true],
+    ['tag', 'Asset tag or serial number', 100, false],
+    ['condition', 'Condition', 50, true, ['Good', 'Fair', 'Poor', 'Doesn’t work']],
+    ['value', 'Estimated value', 50, false],
+    ['reason', 'Why it’s surplus', 1000, true],
+    ['method', 'How it should leave', 50, true, ['Sell at auction', 'Donate', 'Transfer to another department or agency', 'Trade in', 'Recycle or scrap', 'Not decided yet']],
+  ] },
+};
+export async function handleChatwootForm(request, env, setup, fetcher = fetch) {
   const origin = request.headers.get('origin');
   if (!ORIGINS.has(origin)) return reply(403, 'Origin not allowed.', origin);
   if (request.method !== 'POST') return reply(405, 'Use POST.', origin);
+  const send = async (path, body) => {
+    const response = await call(fetcher, `${CHATWOOT}${setup.inbox}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!response.ok) throw new RequestError(503, NOT_SAVED);
+    return await response.json();
+  };
   try {
     const form = await readForm(request);
     if (field(form, 'website', 2048)) return reply(200, 'Received.', origin);
     const name = field(form, 'name', 150, true);
     const email = field(form, 'email', 254, true);
-    const organization = field(form, 'organization', 200, true);
-    const type = field(form, 'type', 100, true);
+    const lines = [`Name: ${name}`, `Email: ${email}`];
+    for (const [key, label, max, required, choices] of setup.fields) {
+      const value = field(form, key, max, required);
+      if (choices && !choices.includes(value)) throw new RequestError(400, 'Check the form fields.');
+      if (value) lines.push(`${label}: ${value}`);
+    }
     const challenge = field(form, 'cf-turnstile-response', 2048, true);
-    if (!/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?[.][a-zA-Z]{2,}$/.test(email) || !ORG_TYPES.has(type)) throw new RequestError(400, 'Check your email address and the type of organization.');
+    if (!/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?[.][a-zA-Z]{2,}$/.test(email)) throw new RequestError(400, 'Check your email address.');
     if (!env.TURNSTILE_SECRET_KEY) throw new RequestError(503, 'The form is temporarily unavailable.');
     const verification = await call(fetcher, 'https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: challenge }) });
     if (!verification.ok) throw new RequestError(503, 'Verification is temporarily unavailable.');
     const verified = await verification.json();
-    if (!verified.success || !['auctrail.com', 'www.auctrail.com'].includes(verified.hostname) || verified.action !== 'free-year') throw new RequestError(400, 'Please complete the spam check again.');
-    const contact = await chatwoot(fetcher, '/contacts', { name, email });
-    if (typeof contact.source_id !== 'string' || !contact.source_id) throw new RequestError(503, 'Your application could not be confirmed. Please email info@auctrail.com.');
+    if (!verified.success || !['auctrail.com', 'www.auctrail.com'].includes(verified.hostname) || verified.action !== setup.action) throw new RequestError(400, 'Please complete the spam check again.');
+    const contact = await send('/contacts', { name, email });
+    if (typeof contact.source_id !== 'string' || !contact.source_id) throw new RequestError(503, NOT_SAVED);
     const person = `/contacts/${encodeURIComponent(contact.source_id)}`;
-    const conversation = await chatwoot(fetcher, `${person}/conversations`, {});
-    if (!Number.isInteger(conversation.id)) throw new RequestError(503, 'Your application could not be confirmed. Please email info@auctrail.com.');
-    await chatwoot(fetcher, `${person}/conversations/${conversation.id}/messages`, { content: `Free year application\n\nName: ${name}\nEmail: ${email}\nCity or business: ${organization}\nType: ${type}` });
-    return reply(200, 'Your application has been sent.', origin);
+    const conversation = await send(`${person}/conversations`, {});
+    if (!Number.isInteger(conversation.id)) throw new RequestError(503, NOT_SAVED);
+    await send(`${person}/conversations/${conversation.id}/messages`, { content: `${setup.title}\n\n${lines.join('\n')}` });
+    return reply(200, 'Received.', origin);
   } catch (error) {
     if (error instanceof RequestError) return reply(error.status, error.message, origin);
-    console.error(JSON.stringify({ event: 'free_year_failed', requestId: crypto.randomUUID() }));
-    return reply(503, 'Your application could not be confirmed. Please email info@auctrail.com.', origin);
+    console.error(JSON.stringify({ event: 'chatwoot_form_failed', form: setup.action, requestId: crypto.randomUUID() }));
+    return reply(503, NOT_SAVED, origin);
   }
 }
 
 export async function handle(request, env, fetcher = fetch) {
-  if (new URL(request.url).pathname === '/api/free-year') return handleFreeYear(request, env, fetcher);
+  const setup = Object.hasOwn(CHATWOOT_FORMS, new URL(request.url).pathname) && CHATWOOT_FORMS[new URL(request.url).pathname];
+  if (setup) return handleChatwootForm(request, env, setup, fetcher);
   if (new URL(request.url).pathname === '/api/demo-email') return handleDemoEmail(request, env, fetcher);
   const origin = request.headers.get('origin');
   if (new URL(request.url).pathname !== '/api/contact') return reply(404, 'Not found.', origin);

@@ -204,8 +204,8 @@ p{margin:0}
 .form{display:flex;flex-direction:column;gap:18px;padding:30px}
 .form h2{font-size:26px}
 .form label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#E8EEF3}
-.form input,.form select{width:100%;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;font-weight:400;color:#FFFFFF;background:#071827;border:1px solid #35566F;border-radius:8px}
-.form input:focus,.form select:focus{outline:2px solid #7FE0B5;outline-offset:1px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;font-weight:400;color:#FFFFFF;background:#071827;border:1px solid #35566F;border-radius:8px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid #7FE0B5;outline-offset:1px}
 .form .btn{border:0;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .form .btn:disabled{opacity:.5;cursor:default}
 .form .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -215,3 +215,25 @@ p{margin:0}
 
 .cards.three,.cards.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+
+/* Printable surplus form: shown on the page after it's filled in, and the only thing that prints */
+.form textarea{resize:vertical}
+.form ::placeholder{color:#8FA3B3}
+.sheet{max-width:800px;margin:0 auto 64px;padding:40px;background:#FFFFFF;color:#111827;border-radius:12px}
+.sheet[hidden]{display:none}
+.sheet h2{margin:0 0 20px;font-size:26px;color:#0A2239}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px}
+.sheet th,.sheet td{padding:10px 12px;border:1px solid #9CA3AF;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.sheet th{width:34%;background:#F3F4F6;font-weight:600}
+.signs{display:grid;grid-template-columns:2fr 1fr;gap:44px 28px;margin-top:64px}
+.signs p{margin:0;padding-top:6px;border-top:1px solid #111827;font-size:13px;color:#374151}
+.sheet .small{margin:32px 0 0;font-size:12px;color:#6B7280}
+@media(max-width:800px){.sheet{margin:0 16px 48px;padding:24px 18px}}
+@media print{
+  body:has(.sheet){background:#FFFFFF}
+  body:has(.sheet)::before{display:none}
+  body:has(.sheet)>:not(.sheet){display:none!important}
+  .sheet{display:block!important;max-width:none;margin:0;padding:0;border-radius:0}
+  .sheet td{height:24px}
+}
+button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}

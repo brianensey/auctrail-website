@@ -20,9 +20,12 @@ The website itself remains hosted on Render.
 - Allowed production origins: `https://auctrail.com` and `https://www.auctrail.com`.
 - The contact form always uses the Auctrail Worker. There is no FormSubmit fallback and no `NEXT_PUBLIC_CONTACT_REQUEST_ENDPOINT` dependency.
 
-## Free year applications (December 16, 2026)
+## Forms that go to Chatwoot (December 16, 2026)
 
-`POST /api/free-year`, used by auctrail.com/free-year/. Same Turnstile check (action `free-year`). Each application becomes a conversation in Chatwoot, inbox "Free year applications". It doesn't use Google mail.
+- `POST /api/free-year` (auctrail.com/free-year/) → inbox "Free year applications"
+- `POST /api/surplus-form` (auctrail.com/surplus-property-disposal-form/) → inbox "Surplus forms"
+
+Same Turnstile check, with the form's own action. Each submission becomes a conversation. Neither uses Google mail. Add a form by adding an entry to `CHATWOOT_FORMS`.
 
 ## Demo email
 

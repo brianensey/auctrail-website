@@ -96,7 +96,7 @@ def page(path, title, desc, active, body):
   <footer class="foot">
     <a class="logo small" href="/">auctrail<span>.</span></a>
     <nav aria-label="Footer">
-      <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+      <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
     </nav>
     <span>© 2026 Auctrail LLC</span>
   </footer>
@@ -231,7 +231,7 @@ page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout
       <div class="card"><h3>What is surplus property?</h3><p>Equipment, vehicles, furniture and other things a public agency owns and no longer needs. Many agencies must have it declared surplus before it can be sold, donated or thrown away.</p></div>
       <div class="card"><h3>Does every item need council approval?</h3><p>That depends on your state law and local policy. Auctrail follows the rule you set: every item, only items above a dollar amount, or approval by a manager.</p></div>
       <div class="card"><h3>Does Auctrail sell the items?</h3><p>No. You sell them wherever you do now, such as GovDeals, Public Surplus or Municibid. Auctrail keeps the approval and the record of the sale.</p></div>
-      <div class="card"><h3>Can it replace our asset disposal form?</h3><p>Yes. Staff enter the same details on a screen, with photos, and the approval memo is made for you.</p></div>
+      <div class="card"><h3>Can it replace our asset disposal form?</h3><p>Yes. Staff enter the same details on a screen, with photos, and the approval memo is made for you. Only have one or two items? Use our <a href="/surplus-property-disposal-form/">free disposal form</a>.</p></div>
     </div>
   </section>
 {CTA}""")
@@ -423,6 +423,40 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
   </section>
 {{CTA}}""".replace("{CTA}", CTA))
 
+# ---------- Forms ----------
+def form_script(action, done):
+    """Sends the page's #apply form to the Worker after Cloudflare's spam check. `done` runs once it's saved (f = the form, d = the answers)."""
+    return """<script>
+  (function () {
+    var f = document.getElementById("apply"), b = f.querySelector("button"), s = document.getElementById("formstatus"), label = b.textContent, id, token = "";
+    function say(text, kind) { s.textContent = text; s.className = "formnote " + kind; }
+    window.auctrailCheck = function () {
+      id = turnstile.render("#check", { sitekey: "0x4AAAAAAEvd7BG-w1BMGrHJ", action: "{action}", theme: "dark",
+        callback: function (t) { token = t; b.disabled = false; },
+        "expired-callback": function () { token = ""; b.disabled = true; },
+        "error-callback": function () { token = ""; b.disabled = true; say("The spam check couldn’t load. Reload the page, or email beta@auctrail.com.", "bad"); } });
+    };
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!token) return;
+      var d = new FormData(f);
+      d.set("cf-turnstile-response", token);
+      b.disabled = true; b.textContent = "Sending…";
+      fetch(f.action, { method: "POST", body: d }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, message: j.message }; }); })
+        .then(function (r) {
+          if (!r.ok) throw r;{done}
+        })
+        .catch(function (r) {
+          say(r && r.message && "ok" in r ? r.message : "We couldn’t confirm it was sent. Please email beta@auctrail.com.", "bad");
+          b.textContent = label; token = "";
+          if (window.turnstile) turnstile.reset(id);
+        });
+    });
+  })();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=auctrailCheck" async defer></script>""".replace("{action}", action).replace("{done}", done)
+
+
 # ---------- Free year ----------
 # The form goes to the auctrail-website-email Worker (workers/website-email), which puts it in Chatwoot, inbox "Free year applications".
 ORG_TYPES = ["City or town", "County", "School or college", "Police, fire or public safety", "State or other government", "Nonprofit", "Business", "Something else"]
@@ -447,47 +481,93 @@ page("free-year/index.html", "Free Surplus Property Software for a Year: Apply |
       <div id="check"></div>
       <button class="btn btn-green" type="submit" disabled>Send application</button>
       <p class="formnote" id="formstatus" role="status">We only use this to choose the two organizations and to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
-      <noscript><p class="formnote">This form needs JavaScript. You can email <a href="mailto:info@auctrail.com">info@auctrail.com</a> instead.</p></noscript>
+      <noscript><p class="formnote">This form needs JavaScript. You can email <a href="mailto:beta@auctrail.com">beta@auctrail.com</a> instead.</p></noscript>
     </form>
     <div class="cards">
       <div class="card"><h3>What you get</h3><p>The <a href="/pricing/">Basic plan</a> for 12 months: 2 users, 10 GB of photo storage, 10 daily backups and every feature. It’s normally $39 a month.</p></div>
       <div class="card"><h3>What we ask</h3><p>Use it for your real surplus property, and give us your feedback as you go.</p></div>
       <div class="card"><h3>How we choose</h3><p>We read every application and pick the two that are the best match for Auctrail. It isn’t a drawing, and it isn’t first come, first served.</p></div>
-      <div class="card"><h3>If you’re chosen</h3><p>We’ll email you a code. Sign up for Basic and enter the code at checkout, and your first 12 months are $0. After that, Basic is $39 a month unless you cancel.</p></div>
+      <div class="card"><h3>If you’re chosen</h3><p>We’ll email you a code. Sign up for Basic, enter the code, and your first 12 months are free. No card needed. Two weeks before the year is up, we’ll email you to add a card if you want to keep going at $39 a month.</p></div>
+      <div class="card"><h3>Questions?</h3><p>Email <a href="mailto:beta@auctrail.com">beta@auctrail.com</a>.</p></div>
     </div>
+  </section>
+{script}
+""".replace("{types}", "".join(f"<option>{t}</option>" for t in ORG_TYPES)).replace("{script}", form_script("free-year", """
+          f.innerHTML = '<h2 tabindex="-1">Thank you. We have your application.</h2><p>If you’re chosen, we’ll email you at the address you gave. In the meantime, the <a href="{demo}" target="_blank" rel="noopener">live demo</a> is open.</p>';
+          f.querySelector("h2").focus();""")).replace("{demo}", DEMO))
+
+# ---------- Surplus property disposal form ----------
+# Goes to the same Worker (/api/surplus-form) and lands in Chatwoot, inbox "Surplus forms". The visitor then gets a filled-in copy to print and sign.
+def options(*names):
+    return '<option value="">Choose one</option>' + "".join(f"<option>{n}</option>" for n in names)
+
+
+SHEET_ROWS = [("organization", "City or business"), ("department", "Department"), ("name", "Submitted by"), ("email", "Email"), ("item", "Item"), ("tag", "Asset tag or serial number"),
+              ("condition", "Condition"), ("value", "Estimated value"), ("reason", "Why it’s surplus"), ("method", "How it should leave")]
+page("surplus-property-disposal-form/index.html", "Free Surplus Property Disposal Form to Fill In and Print | Auctrail",
+     "Fill in a surplus property disposal form online, then print it or save it as a PDF for approval. Free for cities, counties and schools, or print it blank.",
+     "", """
+  <section class="pagehead">
+    <h1>Free surplus property disposal form.</h1>
+    <p class="lede">Fill it in once and get a clean copy to print, or save as a PDF, with signature lines for approval. For cities, counties, schools and other public agencies.</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn btn-dark" type="button" id="blank">Print it blank</button></div>
+  </section>
+
+  <section class="wrap split apply">
+    <form class="card form" id="apply" action="https://auctrail-website-email.brianensey.workers.dev/api/surplus-form" method="post">
+      <h2>Fill in the form</h2>
+      <label>Your name<input name="name" autocomplete="name" maxlength="150" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>City or business name<input name="organization" autocomplete="organization" maxlength="200" required></label>
+      <label>Department (optional)<input name="department" maxlength="150"></label>
+      <label>Item<input name="item" maxlength="300" placeholder="2009 Ford F-150, white" required></label>
+      <label>Asset tag or serial number (optional)<input name="tag" maxlength="100"></label>
+      <label>Condition<select name="condition" required>{conditions}</select></label>
+      <label>Estimated value (optional)<input name="value" maxlength="50" placeholder="$2,500"></label>
+      <label>Why is it surplus?<textarea name="reason" rows="3" maxlength="1000" required></textarea></label>
+      <label>How should it leave?<select name="method" required>{methods}</select></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div id="check"></div>
+      <button class="btn btn-green" type="submit" disabled>Get my form</button>
+      <p class="formnote" id="formstatus" role="status">Auctrail keeps a copy of what you enter and may email you about it. Please don’t enter confidential information. See our <a href="/privacy/">privacy policy</a>.</p>
+      <noscript><p class="formnote">This form needs JavaScript.</p></noscript>
+    </form>
+    <div class="cards">
+      <div class="card"><h3>What you get</h3><p>A one-page form with everything you typed, ready for a signature from your department head and your council or board.</p></div>
+      <div class="card"><h3>Check your own rules</h3><p>State law and local policy decide who has to approve. Some places need their own form. Oklahoma counties, for example, use the state’s Declaration of Surplus (SA&amp;I Form 397A).</p></div>
+      <div class="card"><h3>More than a few items?</h3><p>Auctrail does this for every item, with photos, one approval memo for the whole batch, and a record of how each one left. <a href="/how-it-works/">See how it works</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet" hidden>
+    <h2>Surplus Property Disposal Form</h2>
+    <table>{rows}</table>
+    <div class="signs"><p>Department head</p><p>Date</p><p>Approved by (council, board or manager)</p><p>Date</p></div>
+    <p class="small">Free form from auctrail.com</p>
   </section>
 <script>
   (function () {
-    var f = document.getElementById("apply"), b = f.querySelector("button"), s = document.getElementById("formstatus"), id, token = "";
-    function say(text, kind) { s.textContent = text; s.className = "formnote " + kind; }
-    window.auctrailCheck = function () {
-      id = turnstile.render("#check", { sitekey: "0x4AAAAAAEvd7BG-w1BMGrHJ", action: "free-year", theme: "dark",
-        callback: function (t) { token = t; b.disabled = false; },
-        "expired-callback": function () { token = ""; b.disabled = true; },
-        "error-callback": function () { token = ""; b.disabled = true; say("The spam check couldn’t load. Reload the page, or email info@auctrail.com.", "bad"); } });
+    var sheet = document.getElementById("sheet"), cells = sheet.querySelectorAll("td[data-k]");
+    window.auctrailSheet = function (d) {
+      cells.forEach(function (c) { c.textContent = d ? d.get(c.dataset.k) || "" : ""; });
+      sheet.hidden = false;
     };
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!token) return;
-      var d = new FormData(f);
-      d.set("cf-turnstile-response", token);
-      b.disabled = true; b.textContent = "Sending…";
-      fetch(f.action, { method: "POST", body: d }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, message: j.message }; }); })
-        .then(function (r) {
-          if (!r.ok) throw r;
-          f.innerHTML = '<h2 tabindex="-1">Thank you. We have your application.</h2><p>If you’re chosen, we’ll email you at the address you gave. In the meantime, the <a href="{demo}" target="_blank" rel="noopener">live demo</a> is open.</p>';
-          f.querySelector("h2").focus();
-        })
-        .catch(function (r) {
-          say((r && r.message && "ok" in r ? r.message : "We couldn’t confirm it was sent.") + " If it keeps happening, email info@auctrail.com.", "bad");
-          b.textContent = "Send application"; token = "";
-          if (window.turnstile) turnstile.reset(id);
-        });
+    document.getElementById("blank").addEventListener("click", function () {
+      var was = [].map.call(cells, function (c) { return c.textContent; }), hid = sheet.hidden;
+      auctrailSheet(null); window.print();
+      cells.forEach(function (c, i) { c.textContent = was[i]; }); sheet.hidden = hid;
     });
   })();
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=auctrailCheck" async defer></script>
-""".replace("{types}", "".join(f"<option>{t}</option>" for t in ORG_TYPES)).replace("{demo}", DEMO))
+{script}
+""".replace("{conditions}", options("Good", "Fair", "Poor", "Doesn’t work"))
+   .replace("{methods}", options("Sell at auction", "Donate", "Transfer to another department or agency", "Trade in", "Recycle or scrap", "Not decided yet"))
+   .replace("{rows}", "".join(f'<tr><th>{label}</th><td data-k="{key}"></td></tr>' for key, label in SHEET_ROWS))
+   .replace("{script}", form_script("surplus-form", """
+          auctrailSheet(d);
+          f.innerHTML = '<h2 tabindex="-1">Your form is ready.</h2><p>Print it, or choose “Save as PDF” in the print window.</p><button class="btn btn-green" type="button">Print or save as PDF</button>';
+          f.querySelector("button").addEventListener("click", function () { window.print(); });
+          f.querySelector("h2").focus();""")))
 
 # ---------- Contact ----------
 page("contact/index.html", "Contact Auctrail | Surplus Property Software",
@@ -516,11 +596,11 @@ page("privacy/index.html", "Privacy Policy | Auctrail",
 
   <section class="wrap legal">
     <h2>Information you provide</h2>
-    <p>When you email Auctrail, we receive the information you choose to send, such as your name, organization, email address and message. When you apply for a free year, the form sends us your name, email address, city or business name, and type of organization.</p>
+    <p>When you email Auctrail, we receive the information you choose to send, such as your name, organization, email address and message. When you apply for a free year, the form sends us your name, email address, city or business name, and type of organization. When you fill in the surplus property disposal form, it sends us what you enter about yourself and the item, and we keep a copy.</p>
     <h2>How information is used</h2>
-    <p>We use it to answer questions, arrange demos, choose organizations for the free year, understand product interest, and communicate about Auctrail. Please don’t send confidential records or account information by email.</p>
+    <p>We use it to answer questions, arrange demos, choose organizations for the free year, follow up on forms you send us, understand product interest, and communicate about Auctrail. Please don’t send confidential records or account information by email.</p>
     <h2>Service providers</h2>
-    <p>Auctrail uses service providers to host the website, deliver email, keep business records, count website visits and block spam. The application form uses Cloudflare Turnstile to check that it isn’t being filled in by a bot. They process information only as needed to provide those services.</p>
+    <p>Auctrail uses service providers to host the website, deliver email, keep business records, count website visits and block spam. Our forms use Cloudflare Turnstile to check that they aren’t being filled in by a bot. They process information only as needed to provide those services.</p>
     <h2>Website analytics and cookies</h2>
     <p>This website uses Google Analytics to count visits and see which pages people read and how they found us. Google Analytics sets cookies in your browser and receives information such as the pages you view, your type of device and browser, and your approximate location. We don’t send it what you type into our forms, and we’ve turned off its advertising features. We don’t use advertising trackers.</p><p>You can block or delete cookies in your browser settings, or use <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>. The website works the same without them. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>.</p>
     <h2>Sharing and retention</h2>

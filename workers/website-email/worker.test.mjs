@@ -109,3 +109,20 @@ test('an application is not reported as sent when Chatwoot refuses it', async ()
   const response = await handle(application(), env, async (url) => url.includes('siteverify') ? json({ success: true, hostname: 'auctrail.com', action: 'free-year' }) : json({}, 500));
   assert.equal(response.status, 503);
 });
+
+test('a surplus form reaches its own inbox, blank optional answers left out', async () => {
+  const urls = []; let content = '';
+  const body = new URLSearchParams({ name: 'Pat', email: 'pat@example.com', organization: 'City of Example', department: '', item: '2009 Ford F-150', tag: 'PW-1', condition: 'Fair', value: '', reason: 'Replaced', method: 'Sell at auction', 'cf-turnstile-response': 'fake' });
+  const request = () => new Request('https://email.example/api/surplus-form', { method: 'POST', headers: { origin: 'https://auctrail.com' }, body });
+  const answer = (action) => async (url, init) => {
+    if (url.includes('siteverify')) return json({ success: true, hostname: 'auctrail.com', action });
+    urls.push(url); content = JSON.parse(init.body).content;
+    return json(url.endsWith('/contacts') ? { source_id: 'abc' } : { id: 3 });
+  };
+  assert.equal((await handle(request(), env, answer('free-year'))).status, 400);
+  assert.equal(urls.length, 0);
+  assert.equal((await handle(request(), env, answer('surplus-form'))).status, 200);
+  assert.ok(urls.every((u) => u.includes('/ffSD6APuzD2o8uRxmpenu62h/')));
+  assert.match(content, /Item: 2009 Ford F-150\nAsset tag or serial number: PW-1\nCondition: Fair\nWhy/);
+  assert.doesNotMatch(content, /Department|Estimated/);
+});
