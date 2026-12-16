@@ -23,6 +23,20 @@ SIGNUP_OPEN = False
 SITE = "https://auctrail.com"
 # IndexNow (Bing, DuckDuckGo's source, Yandex and others): this key only proves we own the site, and it is public by design.
 INDEXNOW_KEY = "e510063958366dfb23623a6b170cd362"
+# Google Analytics for auctrail.com (Brian, Dec 16, 2026). Only counts visits on the real site, and ad features are off.
+ANALYTICS_ID = "G-8LBQEZ3G6Q"
+ANALYTICS = f"""<script>
+  if (/^(www[.])?auctrail[.]com$/.test(location.hostname)) {{
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {{ dataLayer.push(arguments); }}
+    gtag("js", new Date());
+    gtag("config", "{ANALYTICS_ID}", {{ allow_google_signals: false, allow_ad_personalization_signals: false }});
+    var ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id={ANALYTICS_ID}";
+    document.head.appendChild(ga);
+  }}
+</script>"""
 INDEXED = []  # every page that belongs in the sitemap
 # Tells search engines who we are and what the product is. Only says what the pages say.
 ABOUT = json.dumps({"@context": "https://schema.org", "@graph": [
@@ -67,6 +81,7 @@ def page(path, title, desc, active, body):
 <meta name="theme-color" content="#070C12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v={VER}">
+{ANALYTICS}
 </head>
 <body>
   <div class="devbar" role="status"><b>Under development</b> Auctrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
@@ -505,9 +520,9 @@ page("privacy/index.html", "Privacy Policy | Auctrail",
     <h2>How information is used</h2>
     <p>We use it to answer questions, arrange demos, choose organizations for the free year, understand product interest, and communicate about Auctrail. Please don’t send confidential records or account information by email.</p>
     <h2>Service providers</h2>
-    <p>Auctrail uses service providers to host the website, deliver email, keep business records and block spam. The application form uses Cloudflare Turnstile to check that it isn’t being filled in by a bot. They process information only as needed to provide those services.</p>
+    <p>Auctrail uses service providers to host the website, deliver email, keep business records, count website visits and block spam. The application form uses Cloudflare Turnstile to check that it isn’t being filled in by a bot. They process information only as needed to provide those services.</p>
     <h2>Website analytics and cookies</h2>
-    <p>This website does not use analytics or advertising trackers and does not set cookies.</p>
+    <p>This website uses Google Analytics to count visits and see which pages people read and how they found us. Google Analytics sets cookies in your browser and receives information such as the pages you view, your type of device and browser, and your approximate location. We don’t send it what you type into our forms, and we’ve turned off its advertising features. We don’t use advertising trackers.</p><p>You can block or delete cookies in your browser settings, or use <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>. The website works the same without them. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>.</p>
     <h2>Sharing and retention</h2>
     <p>We do not sell personal information. Information may be kept as long as reasonably needed to respond to a request, maintain business records, meet legal obligations, or protect the service.</p>
     <h2>Your choices</h2>
