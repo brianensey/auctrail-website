@@ -11,7 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-VER = "20261216b"  # change when site.css changes so browsers fetch the new one
+VER = "20261216c"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.auctrail.com/signup?plan="
@@ -280,7 +280,7 @@ def plan_button(name):
 
 cards = "\n".join(
     f'      <div class="plan{" best" if n == "Team" else ""}"><h3>{n}</h3><p class="price"><b>${pr}</b>/month</p>'
-    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
+    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>Daily backups, kept 10 days</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
     for n, pr, u, st, fo in PLANS
 )
 page("pricing/index.html", "Pricing | Auctrail",
