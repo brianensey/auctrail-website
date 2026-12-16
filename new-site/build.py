@@ -11,8 +11,12 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-VER = "20261215d"  # change when site.css changes so browsers fetch the new one
+VER = "20261216a"  # change when site.css changes so browsers fetch the new one
 DEMO = "https://demo.auctrail.com"
+# Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
+SIGNUP = "https://app.auctrail.com/signup?plan="
+# Change to True when v2 and live Stripe payments are on at app.auctrail.com. Until then the buttons can't be used.
+SIGNUP_OPEN = False
 
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Hardware", "/hardware/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
 
@@ -268,21 +272,33 @@ PLANS = [
     ("Team", "79", "3 users", "25 GB photo storage", "Several people logging items."),
     ("Department", "149", "10 users", "50 GB photo storage", "Larger agencies. Add users at $5 a month each."),
 ]
+def plan_button(name):
+    if SIGNUP_OPEN:
+        return f'<a class="btn {"btn-green" if name == "Team" else "btn-dark"}" href="{SIGNUP}{name.lower()}">Choose {name}</a>'
+    return '<span class="btn btn-off">Opens at launch</span>'
+
+
 cards = "\n".join(
     f'      <div class="plan{" best" if n == "Team" else ""}"><h3>{n}</h3><p class="price"><b>${pr}</b>/month</p>'
-    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>Every feature included</li></ul></div>'
+    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
     for n, pr, u, st, fo in PLANS
 )
 page("pricing/index.html", "Pricing | Auctrail",
-     "Auctrail plans for public agencies: Starter $19, Basic $39, Team $79 and Department $149 a month. Every plan includes every feature.",
+     "Auctrail plans for public agencies: Starter $19, Basic $39, Team $79 and Department $149 a month, or your own dedicated server for $299 a month. Every plan includes every feature.",
      "Pricing", f"""
   <section class="pagehead">
     <h1>Simple monthly pricing. Every feature on every plan.</h1>
-    <p class="lede">Plans differ only in how many people sign in and how much photo storage you get. Billed monthly, cancel anytime.</p>
+    <p class="lede">Plans differ only in how many people sign in and how much room you get. Billed monthly, cancel anytime.</p>
   </section>
 
   <section class="wrap plans">
 {cards}
+    <div class="plan wide">
+      <div><h3>Dedicated server</h3><p class="price"><b>$299</b>/month</p><p class="for">Auctrail on a virtual private server (VPS) of your own.</p></div>
+      <ul><li>Unlimited users</li><li>100 GB database</li><li>A server just for your agency</li><li>Every feature included</li></ul>
+      <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
+    </div>
+    <p class="pay">Card payments are handled by Stripe. Your card number never reaches Auctrail.</p>
   </section>
 
   <section class="wrap split">
@@ -293,7 +309,6 @@ page("pricing/index.html", "Pricing | Auctrail",
     <div class="cards">
       <div class="card"><h3>25 GB storage pack · $5/month</h3><p>More room for photos, on any plan. Add as many as you need.</p></div>
       <div class="card"><h3>Extra user · $5/month</h3><p>On the Department plan, beyond its 10 users.</p></div>
-      <div class="card"><h3>Your own server</h3><p>Need Auctrail on a dedicated server? <a href="/contact/">Contact us</a> for a quote.</p></div>
     </div>
   </section>
 

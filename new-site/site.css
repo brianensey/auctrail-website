@@ -114,6 +114,16 @@ p{margin:0}
 .for{margin-top:6px;color:#A9B6C1;line-height:1.5;min-height:48px}
 .plan ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #1A3449;display:flex;flex-direction:column;gap:8px}
 .plan li::before,.feats li::before{content:"\2713";color:#009A5C;font-weight:700;margin-right:10px}
+.plan{display:flex;flex-direction:column}
+.plan .btn{margin-top:auto;text-align:center}
+.plan ul{margin-bottom:22px}
+.btn-off{background:transparent;color:#A9B6C1;border:1px dashed #35566F;cursor:default}
+.plan.wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 40px;align-items:center}
+.plan.wide ul{margin:0;padding:0;border:0}
+.plan.wide .for{min-height:0}
+.plan.wide .go{display:flex;flex-direction:column;gap:12px}
+.plan.wide .small{font-size:14px;line-height:1.5;color:#A9B6C1}
+.pay{grid-column:1/-1;margin-top:6px;text-align:center;font-size:15px;color:#A9B6C1}
 .feats{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 32px;color:#C2CDD6;line-height:1.5}
 
 /* Hardware */
