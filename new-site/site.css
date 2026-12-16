@@ -212,3 +212,6 @@ p{margin:0}
 .formnote{font-size:14px;line-height:1.5}
 .formnote.bad{color:#FFB4B4!important}
 @media(max-width:760px){.offer{padding:24px 22px}.offer .btn{width:100%;text-align:center}}
+
+.cards.three,.cards.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}

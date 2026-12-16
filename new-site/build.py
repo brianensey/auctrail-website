@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static auctrail.com pages from one shared header and footer (Dec 13, 2026)."""
+import json
 import os
 import shutil
 import sys
@@ -19,6 +20,19 @@ SIGNUP = "https://app.auctrail.com/signup?plan="
 # Change to True when v2 and live Stripe payments are on at app.auctrail.com. Until then the buttons can't be used.
 SIGNUP_OPEN = False
 
+SITE = "https://auctrail.com"
+# IndexNow (Bing, DuckDuckGo's source, Yandex and others): this key only proves we own the site, and it is public by design.
+INDEXNOW_KEY = "e510063958366dfb23623a6b170cd362"
+INDEXED = []  # every page that belongs in the sitemap
+# Tells search engines who we are and what the product is. Only says what the pages say.
+ABOUT = json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": SITE + "/#org", "name": "Auctrail", "legalName": "Auctrail LLC", "url": SITE + "/", "email": "info@auctrail.com",
+     "address": {"@type": "PostalAddress", "postOfficeBoxNumber": "1111", "addressLocality": "Choctaw", "addressRegion": "OK", "postalCode": "73020", "addressCountry": "US"}},
+    {"@type": "WebSite", "@id": SITE + "/#site", "name": "Auctrail", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
+    {"@type": "SoftwareApplication", "name": "Auctrail", "url": SITE + "/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser",
+     "description": "Surplus property management software for cities, counties, school districts and other public agencies.", "publisher": {"@id": SITE + "/#org"}},
+]})
+
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Hardware", "/hardware/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
 
 
@@ -27,6 +41,19 @@ def page(path, title, desc, active, body):
     links = "\n      ".join(
         '<a' + (on if label == active else '') + ' href="' + href + '">' + label + '</a>' for label, href in NAV
     )
+    url = SITE + "/" + path.removesuffix("index.html")
+    if path == "404.html":
+        seo = '<meta name="robots" content="noindex">'
+    else:
+        INDEXED.append(url)
+        seo = f'''<link rel="canonical" href="{url}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Auctrail">
+<meta property="og:image" content="{SITE}/img/dashboard.jpg">
+<meta name="twitter:card" content="summary_large_image">'''
+        if path == "index.html":
+            seo += f'\n<script type="application/ld+json">{ABOUT}</script>'
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -36,6 +63,7 @@ def page(path, title, desc, active, body):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+{seo}
 <meta name="theme-color" content="#070C12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v={VER}">
@@ -92,13 +120,13 @@ CTA = f"""
 """
 
 # ---------- Product (home) ----------
-page("index.html", "Auctrail | Surplus property tracking for public agencies",
-     "One place for public agencies to log, approve and close out surplus property, with council-ready approval memos and a permanent record of every step.",
+page("index.html", "Surplus Property Management Software for Government | Auctrail",
+     "Track surplus property from intake to council approval to disposal. Built for cities, counties and school districts, with approval memos and a full audit trail.",
      "Product", f"""
   <section class="hero">
     <p class="chip mono">Ticket 26-00062 · Submitted → Approved</p>
     <h1>Surplus property, from first photo to final sign-off.</h1>
-    <p class="lede">One place for your agency to log, approve and close out everything it no longer needs. Council-ready memos included.</p>
+    <p class="lede">Surplus property management software for cities, counties and school districts. Log, approve and close out everything you no longer need, with council-ready memos included.</p>
     <div class="row">
       <a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a>
       <a class="btn btn-dark" href="/how-it-works/">See how it works</a>
@@ -130,6 +158,15 @@ page("index.html", "Auctrail | Surplus property tracking for public agencies",
   </section>
 
   <section class="wrap">
+    <h2>For every agency with surplus to dispose of</h2>
+    <div class="cards three" style="margin-top:28px">
+      <div class="card"><h3>Cities and counties</h3><p>Departments submit surplus equipment, vehicles and furniture. Your council or commission gets one clean list to approve.</p></div>
+      <div class="card"><h3>School districts</h3><p>Replace the paper asset disposal form. Schools log items with photos, and the board approves them in a batch.</p></div>
+      <div class="card"><h3>Police, fire and public works</h3><p>Each department sees only its own items, and every change is kept in the audit trail.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
     <div class="next">
       <a href="/how-it-works/"><h3>How it works</h3><p>Four stages, your approval rule, and council memos in one click.</p><span class="go">How it works →</span></a>
       <a href="/security/"><h3>Security</h3><p>Department walls, a full audit trail and encrypted nightly backups.</p><span class="go">Security →</span></a>
@@ -139,8 +176,8 @@ page("index.html", "Auctrail | Surplus property tracking for public agencies",
 {CTA}""")
 
 # ---------- How it works ----------
-page("how-it-works/index.html", "How it works | Auctrail",
-     "Submitted, Pending, Approved, Closed: how Auctrail moves surplus property through council approval.",
+page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout | Auctrail",
+     "Replace paper disposal forms. Staff submit surplus items, council approves them on one memo, and each record shows how the item was sold, donated or scrapped.",
      "How it works", f"""
   <section class="pagehead">
     <h1>Built around how councils actually approve surplus.</h1>
@@ -154,8 +191,8 @@ page("how-it-works/index.html", "How it works | Auctrail",
       <ol class="stages">
         <li><b>Submitted</b> Staff log the item with photos, condition, location and why it’s surplus.</li>
         <li><b>Pending</b> A manager adds it to an approval memo for council.</li>
-        <li><b>Approved</b> Council says yes, and the memo stays attached to the item.</li>
-        <li><b>Closed</b> It’s gone, and the record shows exactly how it left.</li>
+        <li><b>Approved</b> Council declares it surplus, and the memo stays attached to the item.</li>
+        <li><b>Closed</b> It’s gone, and the disposal record shows exactly how it left.</li>
       </ol>
     </div>
     <div class="cards">
@@ -172,11 +209,21 @@ page("how-it-works/index.html", "How it works | Auctrail",
       {shot("dispositions", "Close it out: how each item left, who got it and what it brought in.", "Auctrail dispositions page")}
     </div>
   </section>
+
+  <section class="wrap">
+    <h2>Common questions</h2>
+    <div class="cards two" style="margin-top:28px">
+      <div class="card"><h3>What is surplus property?</h3><p>Equipment, vehicles, furniture and other things a public agency owns and no longer needs. Many agencies must have it declared surplus before it can be sold, donated or thrown away.</p></div>
+      <div class="card"><h3>Does every item need council approval?</h3><p>That depends on your state law and local policy. Auctrail follows the rule you set: every item, only items above a dollar amount, or approval by a manager.</p></div>
+      <div class="card"><h3>Does Auctrail sell the items?</h3><p>No. You sell them wherever you do now, such as GovDeals, Public Surplus or Municibid. Auctrail keeps the approval and the record of the sale.</p></div>
+      <div class="card"><h3>Can it replace our asset disposal form?</h3><p>Yes. Staff enter the same details on a screen, with photos, and the approval memo is made for you.</p></div>
+    </div>
+  </section>
 {CTA}""")
 
 # ---------- Security ----------
-page("security/index.html", "Security | Auctrail",
-     "How Auctrail keeps surplus property records separate, traceable and backed up.",
+page("security/index.html", "Security, Audit Trail and Backups | Auctrail",
+     "How Auctrail protects government surplus property records: access by department, a full audit trail of every change, and encrypted nightly backups.",
      "Security", f"""
   <section class="pagehead">
     <h1>Your records, kept separate, traceable and safe.</h1>
@@ -212,7 +259,7 @@ def ipad(name, step, caption, alt):
             f'<figcaption><b>{step}</b>{caption}</figcaption></figure>')
 
 
-page("hardware/index.html", "Recommended hardware | Auctrail",
+page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | Auctrail",
      "The hardware we recommend for Auctrail: an Apple iPad and a Brother QL-820NWBc label printer, which labels hold up outdoors, and why there is no Android version.",
      "Hardware", f"""
   <section class="pagehead">
@@ -312,8 +359,8 @@ cards = "\n".join(
     f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>10 daily backups</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
     for n, pr, u, st, fo in PLANS
 )
-page("pricing/index.html", "Pricing | Auctrail",
-     "Auctrail plans for public agencies: Starter $19, Basic $39, Team $79 and Department $149 a month, or your own dedicated server for $349 a month. Every plan includes every feature.",
+page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month | Auctrail",
+     "Published prices for public agencies: $19, $39, $79 or $149 a month, or a dedicated server for $349. Every plan includes every feature.",
      "Pricing", f"""
   <section class="pagehead">
     <h1>Simple monthly pricing. Every feature on every plan.</h1>
@@ -364,7 +411,7 @@ page("pricing/index.html", "Pricing | Auctrail",
 # ---------- Free year ----------
 # The form goes to the auctrail-website-email Worker (workers/website-email), which puts it in Chatwoot, inbox "Free year applications".
 ORG_TYPES = ["City or town", "County", "School or college", "Police, fire or public safety", "State or other government", "Nonprofit", "Business", "Something else"]
-page("free-year/index.html", "Free year of Auctrail | Auctrail",
+page("free-year/index.html", "Free Surplus Property Software for a Year: Apply | Auctrail",
      "Auctrail is choosing two organizations to use the Basic plan free for 12 months in return for feedback. Apply in a minute.",
      "", """
   <section class="pagehead">
@@ -428,7 +475,7 @@ page("free-year/index.html", "Free year of Auctrail | Auctrail",
 """.replace("{types}", "".join(f"<option>{t}</option>" for t in ORG_TYPES)).replace("{demo}", DEMO))
 
 # ---------- Contact ----------
-page("contact/index.html", "Contact | Auctrail",
+page("contact/index.html", "Contact Auctrail | Surplus Property Software",
      "Contact Auctrail about a demo, pricing or your agency's surplus process.",
      "Contact", f"""
   <section class="pagehead">
@@ -482,5 +529,10 @@ page("404.html", "Page not found | Auctrail", "This page doesn't exist.", "", ""
 with open(os.path.join(OUT, "favicon.svg"), "w") as f:
     f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#071827"/><path fill="#FFFFFF" d="M24.02 46.0Q20.92 46.0 18.65 45.0Q16.39 44.0 15.18 42.13Q13.97 40.26 13.97 37.68Q13.97 35.26 15.07 33.39Q16.18 31.52 18.47 30.26Q20.76 29.00 24.18 28.47L32.97 27.05V32.84L25.60 34.15Q23.92 34.47 23.02 35.23Q22.13 36.0 22.13 37.42Q22.13 38.73 23.13 39.47Q24.13 40.21 25.60 40.21Q27.55 40.21 29.02 39.36Q30.5 38.52 31.31 37.07Q32.13 35.63 32.13 33.89V26.42Q32.13 24.78 30.84 23.68Q29.55 22.57 27.34 22.57Q25.23 22.57 23.63 23.73Q22.02 24.89 21.28 26.78L14.97 23.78Q15.81 21.36 17.65 19.63Q19.5 17.89 22.07 16.94Q24.65 16.00 27.71 16.00Q31.34 16.00 34.13 17.31Q36.92 18.63 38.47 20.97Q40.02 23.31 40.02 26.42V45.36H32.65V40.73L34.44 40.42Q33.18 42.31 31.65 43.55Q30.13 44.78 28.23 45.39Q26.34 46.0 24.02 46.0Z"/><circle cx="47" cy="43" r="4.5" fill="#009A5C"/></svg>\n')
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
-    f.write("User-agent: *\nAllow: /\n")
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"<url><loc>{u}</loc></url>\n" for u in INDEXED) + "</urlset>\n")
+with open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w") as f:
+    f.write(INDEXNOW_KEY)
 print("built:", sorted(os.path.relpath(os.path.join(r, n), OUT) for r, _, fs in os.walk(OUT) for n in fs))
