@@ -134,6 +134,18 @@ CTA = f"""
   </section>
 """
 
+# Faint white line icons for the "every agency" cards. Decoration only, so screen readers skip them.
+def icon(shapes):
+    return f'<svg class="agency" viewBox="0 0 64 64" aria-hidden="true">{shapes}</svg>'
+
+
+# A round city seal with a domed city hall
+SEAL = icon('<path d="M32.0 2.0L35.6 4.6L39.8 3.0L42.6 6.5L47.0 6.0L48.8 10.1L53.2 10.8L53.9 15.2L58.0 17.0L57.5 21.4L61.0 24.2L59.4 28.4L62.0 32.0L59.4 35.6L61.0 39.8L57.5 42.6L58.0 47.0L53.9 48.8L53.2 53.2L48.8 53.9L47.0 58.0L42.6 57.5L39.8 61.0L35.6 59.4L32.0 62.0L28.4 59.4L24.2 61.0L21.4 57.5L17.0 58.0L15.2 53.9L10.8 53.2L10.1 48.8L6.0 47.0L6.5 42.6L3.0 39.8L4.6 35.6L2.0 32.0L4.6 28.4L3.0 24.2L6.5 21.4L6.0 17.0L10.1 15.2L10.8 10.8L15.2 10.1L17.0 6.0L21.4 6.5L24.2 3.0L28.4 4.6Z"/><circle cx="32" cy="32" r="23"/><path d="M32 14v5M25 27a7 8 0 0 1 14 0M20 27h24v4H20zM23 31v11M29 31v11M35 31v11M41 31v11M19 42h26v4H19z"/>')
+# Two books standing, one leaning, on a shelf
+BOOKS = icon('<g transform="translate(-3)"><path d="M8 10h12v44H8zM8 18h12M8 46h12M20 16h11v38H20zM20 23h11M20 47h11M34.5 17.5l10.6-2.8 9.9 36.6-10.6 2.8zM36.4 24.500l10.600-2.800M42.500 47.200l10.600-2.800M4 54h56"/></g>')
+# A shield badge with a star
+BADGE = icon('<g transform="translate(-7)"><path d="M32 4c5 4 11 5.500 17 4l6 9c-3 5-3 9-1 15 2 13-8 22-22 28C18 54 8 45 10 32c2-6 2-10-1-15l6-9c6 1.500 12 0 17-4z"/><path d="M32 19l3.500 7.700 8.400.9-6.300 5.600 1.800 8.300L32 37.300l-7.400 4.200 1.800-8.300-6.300-5.600 8.400-.9z"/></g>')
+
 # ---------- Product (home) ----------
 page("index.html", "Surplus Property Management Software for Government | Auctrail",
      "Track surplus property from intake to council approval to disposal. Built for cities, counties and school districts, with approval memos and a full audit trail.",
@@ -175,9 +187,9 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
   <section class="wrap">
     <h2>For every agency with surplus to dispose of</h2>
     <div class="cards three" style="margin-top:28px">
-      <div class="card"><h3>Cities and counties</h3><p>Departments submit surplus equipment, vehicles and furniture. Your council or commission gets one clean list to approve.</p></div>
-      <div class="card"><h3>School districts</h3><p>Replace the paper asset disposal form. Schools log items with photos, and the board approves them in a batch.</p></div>
-      <div class="card"><h3>Police, fire and public works</h3><p>Each department sees only its own items, and every change is kept in the audit trail.</p></div>
+      <div class="card">{SEAL}<h3>Cities and counties</h3><p>Departments submit surplus equipment, vehicles and furniture. Your council or commission gets one clean list to approve.</p></div>
+      <div class="card">{BOOKS}<h3>School districts</h3><p>Replace the paper asset disposal form. Schools log items with photos, and the board approves them in a batch.</p></div>
+      <div class="card">{BADGE}<h3>Police, fire and public works</h3><p>Each department sees only its own items, and every change is kept in the audit trail.</p></div>
     </div>
   </section>
 
