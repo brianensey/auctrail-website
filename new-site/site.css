@@ -238,5 +238,5 @@ p{margin:0}
 }
 button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 
-/* Faint white icons on the home page's agency cards */
+/* Faint white icons on the home page and How it works cards */
 .agency{display:block;width:64px;height:64px;margin-bottom:16px;fill:none;stroke:#FFFFFF;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;opacity:.35}

@@ -134,7 +134,7 @@ CTA = f"""
   </section>
 """
 
-# Faint white line icons for the "every agency" cards. Decoration only, so screen readers skip them.
+# Faint white line icons for the cards on the home page and How it works. Decoration only, so screen readers skip them.
 def icon(shapes):
     return f'<svg class="agency" viewBox="0 0 64 64" aria-hidden="true">{shapes}</svg>'
 
@@ -202,6 +202,15 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
   </section>
 {CTA}""")
 
+# A memo page with a folded corner
+MEMO = icon('<g transform="translate(-9)"><path d="M10 5h29l13 13v41H10zM39 5v13h13M18 18h12M18 28h26M18 36h26M18 44h16"/></g>')
+# A signature on a line, with a pen
+SIGN = icon('<g transform="translate(-2)"><path d="M3 56h58M5 46c5-12 11-17 13-13s-7 14-3 14 6-9 9-9 0 8 3 8 3-3 6-3M33 43l3-11L54 7l8 6-18 25zM36 32l8 6M50 12.500l8 6"/></g>')
+# A QR tag inside scanner corners
+SCAN = icon('<g transform="translate(-3)"><path d="M4 16V4h12M48 4h12v12M60 48v12H48M16 60H4V48M14 14h14v14H14zM36 14h14v14H36zM14 36h14v14H14zM20 20h2v2h-2zM42 20h2v2h-2zM20 42h2v2h-2zM36 36h6v6h-6zM50 36v6M44 50h6v-3M36 48v2"/></g>')
+# A bell
+BELL = icon('<g transform="translate(-6)"><path d="M32 5v5M14 46c4-4 5-9 5-18a13 18 0 0 1 26 0c0 9 1 14 5 18zM26 51a6 6 0 0 0 12 0M10 17c-2 3-3 7-3 11M54 17c2 3 3 7 3 11"/></g>')
+
 # ---------- How it works ----------
 page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout | Auctrail",
      "Replace paper disposal forms. Staff submit surplus items, council approves them on one memo, and each record shows how the item was sold, donated or scrapped.",
@@ -223,10 +232,10 @@ page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout
       </ol>
     </div>
     <div class="cards">
-      <div class="card"><h3>Memo in one click</h3><p>Print it, save a PDF, email it, or sign it digitally.</p></div>
-      <div class="card"><h3>One sign-off approves the batch</h3><p>A signed memo approves every item on it and tells the right people.</p></div>
-      <div class="card"><h3>Scan the tag, open the record</h3><p>QR asset tags link straight to the item on an iPad or iPhone. See our <a href="/hardware/">recommended hardware</a>.</p></div>
-      <div class="card"><h3>Alerts that don’t flood</h3><p>Managers hear about new items, staff hear when theirs move. Grouped every few minutes, and anyone can switch them off.</p></div>
+      <div class="card">{MEMO}<h3>Memo in one click</h3><p>Print it, save a PDF, email it, or sign it digitally.</p></div>
+      <div class="card">{SIGN}<h3>One sign-off approves the batch</h3><p>A signed memo approves every item on it and tells the right people.</p></div>
+      <div class="card">{SCAN}<h3>Scan the tag, open the record</h3><p>QR asset tags link straight to the item on an iPad or iPhone. See our <a href="/hardware/">recommended hardware</a>.</p></div>
+      <div class="card">{BELL}<h3>Alerts that don’t flood</h3><p>Managers hear about new items, staff hear when theirs move. Grouped every few minutes, and anyone can switch them off.</p></div>
     </div>
   </section>
 
