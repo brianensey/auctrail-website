@@ -303,6 +303,10 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
     <p class="lede">An iPad to log and scan items, and a Brother label printer for the tags. Office work runs in the web browser on the computers you already have.</p>
   </section>
 
+  <section class="wrap hwnote">
+    <p class="highlight"><b>Note</b> The iPad and printer are not required. They’re just an option available for use.</p>
+  </section>
+
   <section class="wrap hw">
     <div class="card">
       {IPAD_ART}
