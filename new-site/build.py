@@ -400,7 +400,7 @@ cards = "\n".join(
     for n, pr, u, st, fo in PLANS
 )
 page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month | Auctrail",
-     "Published prices for public agencies: $19, $39, $79 or $149 a month, or a dedicated VPS for $259. Every plan includes every feature.",
+     "Published prices for public agencies: $19, $39, $79 or $149 a month, or a dedicated VPS for $299. Every plan includes every feature.",
      "Pricing", f"""
   <section class="pagehead">
     <h1>Simple monthly pricing. Every feature on every plan.</h1>
@@ -410,7 +410,7 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
   <section class="wrap plans">
 {cards}
     <div class="plan wide">
-      <div><h3>Dedicated VPS</h3><p class="price"><b>$259</b>/month</p><p class="for">Auctrail on a virtual private server (VPS) of your own.</p></div>
+      <div><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">Auctrail on a virtual private server (VPS) of your own.</p></div>
       <ul class="two"><li>Unlimited users</li><li>4 cores</li><li>8 GB RAM</li><li>100 GB MaxIOPS high-performance storage</li><li>1000 Mbps internet and IPv4 included</li><li>Photo storage included</li><li>10 daily backups</li><li>A server just for your agency</li><li>Every feature included</li></ul>
       <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
     </div>
