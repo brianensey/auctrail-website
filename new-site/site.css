@@ -246,3 +246,4 @@ button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .highlight{padding:16px 20px;border:1px solid #009A5C;border-left:4px solid #009A5C;border-radius:10px;background:rgba(0,154,92,.12);color:#E8EEF3;font-size:17px;line-height:1.5}
 .highlight b{display:inline-block;margin-right:10px;padding:2px 10px;border-radius:999px;background:#009A5C;color:#FFFFFF;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .hwnote+.hw{padding-top:24px}
+.plan.wide li{padding-left:24px;text-indent:-24px}
