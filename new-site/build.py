@@ -13,8 +13,6 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
-# Downloads such as the signed W-9 (Brian, Dec 18, 2026). Served from /files/.
-shutil.copytree(os.path.join(HERE, "files"), os.path.join(OUT, "files"), dirs_exist_ok=True)
 VER = time.strftime("%Y%m%d%H%M", time.gmtime())  # new on every build, so browsers always fetch the latest styles and pictures
 DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
@@ -600,7 +598,7 @@ page("contact/index.html", "Contact Auctrail | Surplus Property Software",
 
   <section class="wrap contact">
     <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}" target="_blank" rel="noopener">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a></p></div>
-    <div class="card" id="po"><h3>Purchase orders and checks</h3><p>Need to pay by purchase order or check? Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> with your agency’s name and the plan you want. We’ll send a quote for your PO, then an invoice you can pay by check or bank transfer.</p><p><a href="/files/Auctrail-LLC-W9.pdf" target="_blank" rel="noopener">Download our W-9 (PDF)</a></p></div>
+    <div class="card" id="po"><h3>Purchase orders and checks</h3><p>Need to pay by purchase order or check? Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> with your agency’s name and the plan you want. We’ll send a quote for your PO, then an invoice you can pay by check or bank transfer.</p><p>Need our W-9? Ask and we’ll email it with your quote.</p></div>
     <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
     <div class="card"><h3>Office</h3><p>We’re a fully remote company and don’t host visitors or walk-ins at this address. Please reach out by email.</p></div>
   </section>
