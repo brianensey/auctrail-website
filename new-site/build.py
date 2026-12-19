@@ -23,20 +23,11 @@ SIGNUP_OPEN = False
 SITE = "https://auctrail.com"
 # IndexNow (Bing, DuckDuckGo's source, Yandex and others): this key only proves we own the site, and it is public by design.
 INDEXNOW_KEY = "e510063958366dfb23623a6b170cd362"
-# Google Analytics for auctrail.com (Brian, Dec 16, 2026). Only counts visits on the real site, and ad features are off.
-ANALYTICS_ID = "G-8LBQEZ3G6Q"
-ANALYTICS = f"""<script>
-  if (/^(www[.])?auctrail[.]com$/.test(location.hostname)) {{
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {{ dataLayer.push(arguments); }}
-    gtag("js", new Date());
-    gtag("config", "{ANALYTICS_ID}", {{ allow_google_signals: false, allow_ad_personalization_signals: false }});
-    var ga = document.createElement("script");
-    ga.async = true;
-    ga.src = "https://www.googletagmanager.com/gtag/js?id={ANALYTICS_ID}";
-    document.head.appendChild(ga);
-  }}
-</script>"""
+# Visit counts come from Cloudflare Web Analytics, turned on for auctrail.com in the Cloudflare dashboard
+# (Brian, Dec 18, 2026; replaced Google Analytics after Coalition's privacy scan). It sets no cookies and
+# Cloudflare adds its small script itself, so nothing is needed in these pages.
+ANALYTICS = ""
+# Google Search Console now verifies auctrail.com by this public meta tag (it used to verify through Google Analytics).
 INDEXED = []  # every page that belongs in the sitemap
 # Tells search engines who we are and what the product is. Only says what the pages say.
 ABOUT = json.dumps({"@context": "https://schema.org", "@graph": [
@@ -79,6 +70,7 @@ def page(path, title, desc, active, body):
 <meta property="og:description" content="{desc}">
 {seo}
 <meta name="theme-color" content="#070C12">
+<meta name="google-site-verification" content="O4OH2WnlyhIwresO0TkXfWNyAHOzNuceaw2ZlAQ61A0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v={VER}">
 {ANALYTICS}
@@ -618,7 +610,7 @@ page("privacy/index.html", "Privacy Policy | Auctrail",
      "", """
   <section class="pagehead">
     <h1>Privacy, explained clearly.</h1>
-    <p class="lede">Effective December 16, 2026. This policy covers the public Auctrail website.</p>
+    <p class="lede">Effective December 18, 2026. This policy covers the public Auctrail website.</p>
   </section>
 
   <section class="wrap legal">
@@ -629,11 +621,13 @@ page("privacy/index.html", "Privacy Policy | Auctrail",
     <h2>Service providers</h2>
     <p>Auctrail uses service providers to host the website, deliver email, keep business records, count website visits and block spam. Our forms use Cloudflare Turnstile to check that they aren’t being filled in by a bot. They process information only as needed to provide those services.</p>
     <h2>Website analytics and cookies</h2>
-    <p>This website uses Google Analytics to count visits and see which pages people read and how they found us. Google Analytics sets cookies in your browser and receives information such as the pages you view, your type of device and browser, and your approximate location. We don’t send it what you type into our forms, and we’ve turned off its advertising features. We don’t use advertising trackers.</p><p>You can block or delete cookies in your browser settings, or use <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>. The website works the same without them. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>.</p>
+    <p>We count website visits with Cloudflare Web Analytics, which doesn’t use cookies, doesn’t follow you across other websites and doesn’t collect what you type into our forms. It tells us things like which pages are read and roughly where visits come from. We don’t use advertising trackers or tracking pixels, and this website sets no tracking cookies.</p>
     <h2>Sharing and retention</h2>
-    <p>We do not sell personal information. Information may be kept as long as reasonably needed to respond to a request, maintain business records, meet legal obligations, or protect the service.</p>
+    <p>We do not sell or share personal information for advertising. Information may be kept as long as reasonably needed to respond to a request, maintain business records, meet legal obligations, or protect the service.</p>
     <h2>Your choices</h2>
-    <p>You can ask a privacy question or ask us to correct or delete information you sent by emailing <a href="mailto:info@auctrail.com">info@auctrail.com</a>.</p>
+    <p>You can ask a privacy question, or ask us to tell you what information we have about you, correct it or delete it, by emailing <a href="mailto:privacy@auctrail.com">privacy@auctrail.com</a>.</p>
+    <h2>Children</h2>
+    <p>Auctrail is a service for government agencies and businesses. It isn’t meant for children, and we don’t knowingly collect information from anyone under 16. If you believe a child has sent us information, email <a href="mailto:privacy@auctrail.com">privacy@auctrail.com</a> and we’ll delete it.</p>
     <h2>Policy updates</h2>
     <p>If this policy changes, the updated version and effective date will be published on this page.</p>
   </section>
