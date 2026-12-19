@@ -88,7 +88,7 @@ def page(path, title, desc, active, body):
   <footer class="foot">
     <a class="logo small" href="/">auctrail<span>.</span></a>
     <nav aria-label="Footer">
-      <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+      <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
     </nav>
     <span>© 2026 Auctrail LLC</span>
   </footer>
@@ -630,6 +630,68 @@ page("privacy/index.html", "Privacy Policy | Auctrail",
     <p>Auctrail is a service for government agencies and businesses. It isn’t meant for children, and we don’t knowingly collect information from anyone under 16. If you believe a child has sent us information, email <a href="mailto:privacy@auctrail.com">privacy@auctrail.com</a> and we’ll delete it.</p>
     <h2>Policy updates</h2>
     <p>If this policy changes, the updated version and effective date will be published on this page.</p>
+  </section>
+""")
+
+# ---------- Terms ----------
+# Terms of Service (Brian, Dec 18, 2026). Source: the "Auctrail Terms of Service" doc. The app's signup links here.
+page("terms/index.html", "Terms of Service | Auctrail",
+     "The terms for using Auctrail, the surplus property software for public agencies.",
+     "", """
+  <section class="pagehead">
+    <h1>Terms of Service</h1>
+    <p class="lede">Effective December 30, 2026.</p>
+  </section>
+
+  <section class="wrap legal">
+    <p>These terms are the agreement between Auctrail LLC (“Auctrail”, “we”) and the agency or organization that signs up (“you”). By creating an account or using Auctrail, you agree to them. If you sign up for an organization, you confirm you’re allowed to agree for it.</p>
+    <h2>1. The service</h2>
+    <p>Auctrail is online software for tracking surplus property, from intake to approval to disposal. We may improve and change it over time.</p>
+    <h2>2. Your account</h2>
+    <ul>
+      <li>Each person needs their own sign-in. Keep passwords private.</li>
+      <li>You’re responsible for what happens in your account and for removing users who leave.</li>
+      <li>Tell us at <a href="mailto:info@auctrail.com">info@auctrail.com</a> if you think your account has been misused.</li>
+    </ul>
+    <h2>3. Plans and payment</h2>
+    <ul>
+      <li>Plans are billed monthly in advance and renew automatically until you cancel. Prices are on the <a href="/pricing/">pricing page</a>.</li>
+      <li>Card payments are processed by Stripe. Purchase orders and checks are invoiced and due within 30 days.</li>
+      <li>If a payment fails and isn’t fixed within 14 days, we may lock the account until it is. Your data stays safe while it’s locked.</li>
+      <li>We’ll email you at least 30 days before any price change.</li>
+      <li>Prices don’t include taxes. Tax-exempt agencies can send us their certificate.</li>
+    </ul>
+    <h2>4. Free periods and promo codes</h2>
+    <p>Free periods and promo codes work only as described in the offer, are one-time use, and have no cash value. Before a free period ends, we’ll ask if you want to continue on a paid plan. If you don’t, the account closes at the end of the free period.</p>
+    <h2>5. Cancelling and refunds</h2>
+    <p>You can cancel anytime in Settings. Your plan stays active until the end of the month you’ve paid for, and then it won’t renew. We don’t give refunds for partial months.</p>
+    <h2>6. Your data</h2>
+    <ul>
+      <li><b>Your data belongs to you.</b> We use it only to run Auctrail for you and to help when you ask for support.</li>
+      <li>We don’t sell your data or use it for advertising.</li>
+      <li>You can export your records while your account is active.</li>
+      <li>We delete your data 30 days after your account closes. Backup copies are removed on their normal schedule after that.</li>
+      <li>Please don’t store Social Security numbers, card numbers or health records in Auctrail.</li>
+      <li>Your agency is still responsible for its own public records and retention rules, and for following its own approval and disposal rules.</li>
+    </ul>
+    <h2>7. Fair use</h2>
+    <p>Don’t use Auctrail to break the law, try to get into other accounts, attack or overload the service, copy or resell it, or upload harmful files. We may suspend accounts that do.</p>
+    <h2>8. Security and uptime</h2>
+    <p>We protect your data with reasonable safeguards, including encrypted connections and nightly encrypted backups. We’ll tell you if a security problem affects your data. We work to keep Auctrail running, but we can’t promise it will never be down or have errors.</p>
+    <h2>9. No warranties</h2>
+    <p>Auctrail is provided “as is” and “as available,” without warranties of any kind, to the extent the law allows.</p>
+    <h2>10. Limit of liability</h2>
+    <p>To the extent the law allows, Auctrail isn’t liable for indirect or consequential damages, lost profits or lost data. Our total liability is limited to what you paid us in the 12 months before the claim.</p>
+    <h2>11. Government agencies</h2>
+    <p>If a law that applies to your agency doesn’t allow one of these terms, that term applies only as far as the law allows, and the rest still apply.</p>
+    <h2>12. Ending the agreement</h2>
+    <p>You can end this agreement by cancelling. We can end it with 30 days’ notice, or right away if these terms are seriously broken.</p>
+    <h2>13. Changes to these terms</h2>
+    <p>If we make an important change, we’ll email account admins at least 30 days before it takes effect. The current terms are always on this page.</p>
+    <h2>14. Governing law</h2>
+    <p>These terms are governed by Oklahoma law.</p>
+    <h2>15. Contact</h2>
+    <p>Auctrail LLC<br>P.O. Box 1111<br>Choctaw, OK 73020<br><a href="mailto:info@auctrail.com">info@auctrail.com</a></p>
   </section>
 """)
 
