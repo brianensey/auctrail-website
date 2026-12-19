@@ -18,7 +18,7 @@ DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.auctrail.com/signup?plan="
 # Change to True when v2 and live Stripe payments are on at app.auctrail.com. Until then the buttons can't be used.
-SIGNUP_OPEN = False
+SIGNUP_OPEN = True
 
 SITE = "https://auctrail.com"
 # IndexNow (Bing, DuckDuckGo's source, Yandex and others): this key only proves we own the site, and it is public by design.
@@ -76,7 +76,6 @@ def page(path, title, desc, active, body):
 {ANALYTICS}
 </head>
 <body>
-  <div class="devbar" role="status"><b>Under development</b> Auctrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
   <header class="top">
     <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span></a>
     <nav class="pills" id="mainnav" aria-label="Main">
