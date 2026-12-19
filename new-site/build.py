@@ -415,6 +415,7 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
       <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
     </div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Auctrail.</p>
+    <p class="pay">Need to pay by purchase order or check? <a href="/contact/#po">Contact us</a>.</p>
   </section>
 
   <section class="wrap split">
@@ -605,6 +606,7 @@ page("contact/index.html", "Contact Auctrail | Surplus Property Software",
 
   <section class="wrap contact">
     <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}" target="_blank" rel="noopener">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a></p></div>
+    <div class="card" id="po"><h3>Purchase orders and checks</h3><p>Need to pay by purchase order or check? Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> with your agency’s name and the plan you want. We’ll send a quote for your PO, then an invoice you can pay by check or bank transfer.</p></div>
     <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
     <div class="card"><h3>Office</h3><p>We’re a fully remote company and don’t host visitors or walk-ins at this address. Please reach out by email.</p></div>
   </section>
