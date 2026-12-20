@@ -295,7 +295,7 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
   </section>
 
   <section class="wrap hwnote">
-    <p class="highlight"><b>Note</b> The iPad and printer are not required. They’re just an option available for use.</p>
+    <p class="highlight"><b>Note</b> The iPad and printer are only required if you plan to scan items.</p>
   </section>
 
   <section class="wrap hw">
@@ -387,7 +387,7 @@ def plan_button(name):
 
 cards = "\n".join(
     f'      <div class="plan{" best" if n == "Team" else ""}"><h3>{n}</h3><p class="price"><b>${pr}</b>/month</p>'
-    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>10 daily backups</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
+    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>10 daily backups</li><li>iPad app</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
     for n, pr, u, st, fo in PLANS
 )
 page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month | Auctrail",
@@ -402,7 +402,7 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
 {cards}
     <div class="plan wide">
       <div><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">Auctrail on a virtual private server (VPS) of your own.</p></div>
-      <ul class="two"><li>Unlimited users</li><li>4 cores</li><li>8 GB RAM</li><li>100 GB MaxIOPS high-performance storage</li><li>1000 Mbps internet and IPv4 included</li><li>Photo storage included</li><li>10 daily backups</li><li>A server just for your agency</li><li>Every feature included</li></ul>
+      <ul class="two"><li>Unlimited users</li><li>4 cores</li><li>8 GB RAM</li><li>100 GB MaxIOPS high-performance storage</li><li>1000 Mbps internet and IPv4 included</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app</li><li>A server just for your agency</li><li>Every feature included</li></ul>
       <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
     </div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Auctrail.</p>
