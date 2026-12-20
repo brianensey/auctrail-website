@@ -41,7 +41,7 @@ ABOUT = json.dumps({"@context": "https://schema.org", "@graph": [
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Hardware", "/hardware/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
 
 
-def page(path, title, desc, active, body):
+def page(path, title, desc, active, body, ld=None):
     on = ' class="on" aria-current="page"'
     links = "\n      ".join(
         '<a' + (on if label == active else '') + ' href="' + href + '">' + label + '</a>' for label, href in NAV
@@ -59,6 +59,8 @@ def page(path, title, desc, active, body):
 <meta name="twitter:card" content="summary_large_image">'''
         if path == "index.html":
             seo += f'\n<script type="application/ld+json">{ABOUT}</script>'
+        if ld:  # extra search-engine data for one page (guides: article + questions)
+            seo += f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -88,7 +90,7 @@ def page(path, title, desc, active, body):
   <footer class="foot">
     <a class="logo small" href="/">auctrail<span>.</span></a>
     <nav aria-label="Footer">
-      <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
     </nav>
     <span>© 2026 Auctrail LLC</span>
   </footer>
@@ -427,6 +429,7 @@ page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout
       <div class="card"><h3>Does every item need council approval?</h3><p>That depends on your state law and local policy. Auctrail follows the rule you set: every item, only items above a dollar amount, or approval by a manager.</p></div>
       <div class="card"><h3>Does Auctrail sell the items?</h3><p>No. You sell them wherever you do now, such as GovDeals, Public Surplus or Municibid. Auctrail keeps the approval and the record of the sale.</p></div>
       <div class="card"><h3>Can it replace our asset disposal form?</h3><p>Yes. Staff enter the same details on a screen, with photos, and the approval memo is made for you. Only have one or two items? Use our <a href="/surplus-property-disposal-form/">free disposal form</a>.</p></div>
+      <div class="card"><h3>How do we declare property surplus?</h3><p>Most agencies do it by a resolution or recorded vote. See our <a href="/guides/how-to-declare-surplus-property/">step-by-step guide</a> and <a href="/guides/surplus-resolution-template/">sample resolution</a>.</p></div>
     </div>
   </section>
 {CTA}""")
@@ -874,6 +877,286 @@ page("terms/index.html", "Terms of Service | Auctrail",
     <p>These terms are governed by Oklahoma law.</p>
     <h2>15. Contact</h2>
     <p>Auctrail LLC<br>P.O. Box 1111<br>Choctaw, OK 73020<br><a href="mailto:info@auctrail.com">info@auctrail.com</a></p>
+  </section>
+""")
+
+# ---------- Guides (Dec 20, 2026) ----------
+# Plain-language help pages that answer what agencies search for. Facts only from the sources listed on each page.
+GUIDE_DATE = "2026-12-20"
+GUIDE_DATE_TEXT = "Updated December 20, 2026"
+
+
+def guide_ld(url_path, headline, desc, faqs=()):
+    """Article data for one guide, plus its questions so search engines can show them as answers."""
+    import html as _h
+    desc = _h.unescape(desc)
+    faqs = [(_h.unescape(q), _h.unescape(a)) for q, a in faqs]
+    graph = [{"@type": "Article", "headline": headline, "description": desc, "datePublished": GUIDE_DATE, "dateModified": GUIDE_DATE,
+              "mainEntityOfPage": SITE + url_path, "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
+              "image": SITE + "/img/dashboard.jpg"}]
+    if faqs:
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def faq_html(faqs):
+    return "\n".join(f"    <h3>{q}</h3>\n    <p>{a}</p>" for q, a in faqs)
+
+
+NOT_LEGAL = ('<p class="tip">This guide is general information, not legal advice. Rules differ by state and by your own charter, '
+             'ordinances and policies. Check with your attorney, auditor or clerk before you rely on it.</p>')
+
+GUIDE_CTA = """
+  <section class="wrap">
+    <div class="cta">
+      <h2>Tired of chasing paper for every surplus item?</h2>
+      <a class="btn btn-ink" href="/how-it-works/">See how Auctrail handles it</a>
+    </div>
+  </section>
+"""
+
+# --- Guide 1: how to declare surplus property ---
+HOW_FAQ = [
+    ("What does it mean to declare property surplus?",
+     "It is the formal decision by your governing body, or someone it has authorized, that the agency no longer needs an item. "
+     "Once that decision is recorded, the item can be sold, traded, transferred, recycled or thrown away under your rules."),
+    ("Can we give surplus property away?",
+     "Often not. Many states do not let public agencies give away public property, so a sale or a trade for fair value is usually required. "
+     "Transfers to other public agencies are allowed in some states. Check your state law before you donate anything."),
+    ("Can employees buy surplus property?",
+     "It depends on your state and policy. Many agencies allow it only when the item is offered to the public first, and many bar the officials "
+     "who approved the sale from buying. Write your rule down and follow it every time."),
+    ("Do small items need council approval?",
+     "Not always. Many cities set a dollar amount: items below it can be disposed of by a manager, and items above it go to council. "
+     "Your purchasing policy or ordinance should say where that line is."),
+]
+HOW_DESC = ("How cities, counties and school districts declare surplus property: list the items, approve them by resolution, "
+            "dispose of them and keep the record.")
+page("guides/how-to-declare-surplus-property/index.html", "How to Declare Surplus Property: Step-by-Step Guide | Auctrail",
+     HOW_DESC, "", f"""
+  <section class="pagehead">
+    <p class="mono green">Guide</p>
+    <h1>How to declare surplus property.</h1>
+    <p class="lede">The usual steps a city, county or school district follows to get rid of things it no longer needs, and the mistakes that cause trouble in an audit.</p>
+  </section>
+
+  <section class="wrap legal">
+    <p class="meta">{GUIDE_DATE_TEXT}</p>
+    <h2>What surplus property is</h2>
+    <p>Surplus property is anything a public agency owns and no longer needs: vehicles, mowers, computers, furniture, radios, tools, even buildings and land. It may still work and still have value. “Surplus” only means the agency has no further use for it.</p>
+    <p>Because it was bought with public money, most agencies can’t simply throw it out or hand it to someone. It has to be formally declared surplus first, and then disposed of in a way the law and your policy allow.</p>
+
+    <h2>The six usual steps</h2>
+    <h3>1. List the items</h3>
+    <p>The department that has the item writes it up: what it is, the asset tag or serial number, its condition, roughly what it’s worth, why it’s no longer needed, and a photo. Our <a href="/surplus-property-disposal-form/">free disposal form</a> covers these details.</p>
+    <h3>2. Get the right approval</h3>
+    <p>Most agencies declare property surplus by a resolution or a vote recorded in the minutes of a public meeting: the city council, county commission or school board. Many policies let a manager approve low-value items without a vote. Group items onto one list or memo so the board approves them in one action.</p>
+    <h3>3. Wipe and remove what shouldn’t leave</h3>
+    <p>Erase computers, phones and copiers. Take off agency decals, radios, light bars and license plates where your rules require it.</p>
+    <h3>4. Choose how it leaves</h3>
+    <ul>
+      <li><b>Public auction</b>, in person or online (GovDeals, Public Surplus, Municibid and others).</li>
+      <li><b>Sealed bids.</b></li>
+      <li><b>Trade-in</b> toward a replacement.</li>
+      <li><b>Transfer or sale to another public agency</b>, where your state allows it.</li>
+      <li><b>Scrap, recycling or disposal</b> for items with no resale value.</li>
+    </ul>
+    <h3>5. Handle the money</h3>
+    <p>Deposit sale proceeds the way your rules say. Some states require the money to go back to the fund that bought the item.</p>
+    <h3>6. Close the record</h3>
+    <p>Record how each item left, the date, who got it and what it brought in, and take it off the inventory. Keep the approval with it. This is what auditors and public records requests ask for.</p>
+
+    <h2>Mistakes that cause trouble</h2>
+    <ul>
+      <li><b>Giving it away.</b> Many state constitutions forbid gifts of public property, even to a good cause.</li>
+      <li><b>Selling to insiders</b> without a public offer first.</li>
+      <li><b>Disposing before approval</b>, then trying to approve it after the fact.</li>
+      <li><b>No paper trail</b> showing who approved it and how it left.</li>
+      <li><b>Forgetting grant rules.</b> Items bought with federal or state grant money can carry their own disposal rules.</li>
+      <li><b>Leaving data on devices.</b></li>
+    </ul>
+    {NOT_LEGAL}
+
+    <h2>Common questions</h2>
+{faq_html(HOW_FAQ)}
+
+    <h2>More help</h2>
+    <ul>
+      <li><a href="/guides/surplus-resolution-template/">Sample resolution declaring property surplus</a></li>
+      <li><a href="/guides/oklahoma-surplus-property/">Oklahoma surplus property rules for counties, cities and schools</a></li>
+      <li><a href="/surplus-property-disposal-form/">Free surplus property disposal form</a></li>
+    </ul>
+  </section>
+{GUIDE_CTA}""", ld=guide_ld("/guides/how-to-declare-surplus-property/", "How to declare surplus property", HOW_DESC, HOW_FAQ))
+
+# --- Guide 2: sample resolution ---
+RES_FAQ = [
+    ("What goes in a surplus resolution?",
+     "The name of the governing body, a statement that the listed property is no longer needed, a list of the items with tag or serial numbers, "
+     "how the items will be disposed of, who is authorized to carry it out, and where the proceeds go."),
+    ("Do we need a new resolution for every item?",
+     "No. Most agencies list many items on one resolution, often as an attached list, and approve them in one vote."),
+    ("Is a resolution the same as a disposal form?",
+     "No. The disposal form is the request from the department. The resolution is the governing body’s decision that approves it."),
+]
+RES_DESC = ("A free sample resolution declaring property surplus for a city council, county commission or school board. "
+            "Copy it, fill in the blanks and attach your list of items.")
+page("guides/surplus-resolution-template/index.html", "Sample Surplus Property Resolution (Free Template) | Auctrail",
+     RES_DESC, "", f"""
+  <section class="pagehead">
+    <p class="mono green">Guide</p>
+    <h1>Sample resolution declaring property surplus.</h1>
+    <p class="lede">A plain starting point for a council, commission or board. Fill in the blanks, attach your list of items, and have your attorney check it against your state law and policy.</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn btn-dark" type="button" onclick="window.print()">Print the sample</button></div>
+  </section>
+
+  <section class="wrap legal">
+    <p class="meta">{GUIDE_DATE_TEXT}</p>
+    <div class="tmpl">
+      <h3>RESOLUTION NO. ________</h3>
+      <p class="c">A RESOLUTION OF THE ____________________ [CITY COUNCIL / BOARD OF COUNTY COMMISSIONERS / BOARD OF EDUCATION] OF ____________________ DECLARING CERTAIN PROPERTY SURPLUS AND AUTHORIZING ITS DISPOSAL</p>
+      <p>WHEREAS, the ____________________ [agency] owns the property listed below, which is no longer needed for public use; and</p>
+      <p>WHEREAS, the department responsible for the property has requested that it be declared surplus; and</p>
+      <p>WHEREAS, disposing of the property as provided below is in the best interest of the ____________________ [agency] and follows applicable law and the ____________________ [name of your surplus or purchasing policy];</p>
+      <p>NOW, THEREFORE, BE IT RESOLVED BY THE ____________________ [GOVERNING BODY]:</p>
+      <p><b>Section 1.</b> The following property is declared surplus:</p>
+      <table>
+        <tr><th>Tag / serial no.</th><th>Description</th><th>Condition</th><th>Est. value</th><th>Method of disposal</th></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+      <p><b>Section 2.</b> The ____________________ [title of official] is authorized to dispose of the property by the method shown above, or by another method allowed by law and policy, and to sign any documents needed to transfer title.</p>
+      <p><b>Section 3.</b> Proceeds from the disposal shall be deposited into the ____________________ fund.</p>
+      <p><b>Section 4.</b> A record of each item’s final disposition shall be kept with this resolution and reported to the ____________________ [governing body / clerk] within ____ days.</p>
+      <p>PASSED AND APPROVED in a public meeting on the ____ day of ____________, 20____.</p>
+      <div class="sig"><div>Mayor / Chair</div><div>Attest: Clerk</div></div>
+    </div>
+    {NOT_LEGAL}
+
+    <h2>Tips for using it</h2>
+    <ul>
+      <li>For a long list, write “the property listed on the attached Exhibit A” in Section 1 and attach the list.</li>
+      <li>Use the wording your state requires. Some states have their own official form (Oklahoma counties use SA&amp;I Form 397A, for example; see our <a href="/guides/oklahoma-surplus-property/">Oklahoma guide</a>).</li>
+      <li>Keep the signed copy with each item’s record, so anyone can see who approved it and when.</li>
+    </ul>
+
+    <h2>Common questions</h2>
+{faq_html(RES_FAQ)}
+
+    <h2>More help</h2>
+    <ul>
+      <li><a href="/guides/how-to-declare-surplus-property/">How to declare surplus property, step by step</a></li>
+      <li><a href="/surplus-property-disposal-form/">Free surplus property disposal form</a></li>
+    </ul>
+  </section>
+{GUIDE_CTA}""", ld=guide_ld("/guides/surplus-resolution-template/", "Sample resolution declaring property surplus", RES_DESC, RES_FAQ))
+
+# --- Guide 3: Oklahoma ---
+OK_FAQ = [
+    ("What form do Oklahoma counties use to declare property surplus?",
+     "SA&amp;I Form 397A, Declaration of Surplus, from the State Auditor and Inspector. It goes to the board of county commissioners for approval "
+     "before the item is disposed of. After disposal, SA&amp;I Form 397, Resolution for Disposing of Equipment, records how it left."),
+    ("Can an Oklahoma county declare property surplus during an election?",
+     "There are limits. When two county commissioners are up for election at the same time, the board may not declare property surplus "
+     "starting 30 days before the filing period, under 19 O.S. § 421.2. The State Auditor also recommends holding off in other reelection situations."),
+    ("Can an Oklahoma city donate surplus property?",
+     "The Oklahoma Municipal League says no: the Oklahoma Constitution (Article 10, Section 17) does not allow a city or town to give property away, "
+     "even to another public body. A trade or deal of equal value is different. Ask your city attorney."),
+    ("Do Oklahoma school districts need board approval to dispose of surplus?",
+     "Boards of education have the power to dispose of district property under 70 O.S. § 5-117. Most districts set the details in a board policy, "
+     "such as who declares items surplus and how they are sold."),
+]
+OK_DESC = ("Oklahoma surplus property rules for counties (SA&amp;I Form 397A and 397), cities and towns, and school districts, "
+           "with the statutes and official sources.")
+page("guides/oklahoma-surplus-property/index.html", "Oklahoma Surplus Property Rules: Counties, Cities, Schools | Auctrail",
+     OK_DESC, "", f"""
+  <section class="pagehead">
+    <p class="mono green">Guide · Oklahoma</p>
+    <h1>Oklahoma surplus property rules.</h1>
+    <p class="lede">What Oklahoma counties, cities and towns, and school districts do before surplus property can leave, with links to the official sources.</p>
+  </section>
+
+  <section class="wrap legal">
+    <p class="meta">{GUIDE_DATE_TEXT}</p>
+
+    <h2>Counties</h2>
+    <p>County rules are the most detailed. The <a href="https://extension.okstate.edu/programs/county-government-training-program/purchasing-handbook-for-oklahoma-counties/chapter-fourteen/chapter-fourteen-disposing-of-surplus-property">OSU County Training Program purchasing handbook</a> lays them out. In short:</p>
+    <ol>
+      <li><b>Tell the board in writing.</b> The board of county commissioners must be notified in writing of any property that becomes surplus (19 O.S. § 178.1).</li>
+      <li><b>Declaration of Surplus (SA&amp;I Form 397A).</b> The county officer fills it in and submits it to the board for approval before any fixed asset is disposed of. The board declares the property surplus by resolution and enters it in the minutes of a meeting.</li>
+      <li><b>Dispose of it by an allowed method.</b> The handbook lists sealed bid, public or internet auction (including ODOT and Circuit Engineering District auctions), trade-in, sale to a tribal government or state agency, sale or transfer to another county or political subdivision, transfer to a political subdivision (19 O.S. § 421.2), and junking.</li>
+      <li><b>Resolution for Disposing of Equipment (SA&amp;I Form 397).</b> Within 30 days after disposal, the board approves this form and the disposition is entered in the minutes and the inventory record.</li>
+      <li><b>Proceeds.</b> Form 397A directs that the money go back into the fund the property was bought from (62 O.S. § 335).</li>
+    </ol>
+    <h3>Election-year limits</h3>
+    <p>When two county commissioners are up for election at the same time, the board may not declare property surplus starting 30 days before the filing period, until the outcome is settled (19 O.S. § 421.2). The State Auditor also recommends holding off on surplus for an elected official who is running for reelection, even where the statute doesn’t forbid it.</p>
+
+    <h2>Cities and towns</h2>
+    <p>State law says less about personal property for cities and towns, so local ordinances and purchasing policies do most of the work. Points from the <a href="https://www.oml.org/surplus-property-faq">Oklahoma Municipal League’s surplus property FAQ</a>:</p>
+    <ul>
+      <li>A municipality can find that property is surplus when it has no further use for it, even if it still has value, then follow its own sale procedure.</li>
+      <li>There is no general state bidding requirement for selling surplus personal property.</li>
+      <li>A city or town can’t give property away, even to another city, school or county (Oklahoma Constitution, Article 10, Section 17). Trades of equal value can be allowed.</li>
+      <li>An employee may buy surplus property only if it is offered to the public after notice of the sale is published (11 O.S. § 8-113(C)).</li>
+      <li>Real property and utilities have extra rules, and some need a vote of the people. Talk to your city attorney.</li>
+    </ul>
+    <p>In council-manager cities, the city manager may sell surplus supplies and equipment, subject to rules the council sets (11 O.S. § 10-116). Many cities set a dollar line: for example, Skiatook lets the city manager dispose of items up to $1,000 and needs council approval above that.</p>
+
+    <h2>School districts</h2>
+    <p>The board of education has the power to manage and dispose of district property (70 O.S. § 5-117). District board policies usually fill in the steps. Common points in Oklahoma district policies:</p>
+    <ul>
+      <li>The board declares items surplus, and the policy names who carries out the sale.</li>
+      <li>Because of the constitution’s ban on gifts of public funds, the district must get reasonable payment for surplus with resale value.</li>
+      <li>Board members and their close relatives are often barred from buying district surplus.</li>
+      <li>Computers are wiped before they leave.</li>
+    </ul>
+
+    <h2>State agencies</h2>
+    <p>State agencies report surplus to OMES State Surplus on its Surplus Property Transfer forms (SS001A for most items, SS001V for vehicles, SS001T for trailers). See <a href="https://oklahoma.gov/omes/services/surplus/state-surplus.html">OMES State Surplus</a>.</p>
+    {NOT_LEGAL}
+
+    <h2>Common questions</h2>
+{faq_html(OK_FAQ)}
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://extension.okstate.edu/programs/county-government-training-program/purchasing-handbook-for-oklahoma-counties/chapter-fourteen/chapter-fourteen-disposing-of-surplus-property">OSU County Training Program: Disposing of Surplus Property</a></li>
+      <li><a href="https://extension.okstate.edu/programs/county-government-training-program/purchasing-handbook-for-oklahoma-counties/chapter-fourteen/chapter-fourteen-resolution-of-disposition">OSU County Training Program: Resolution of Disposition</a></li>
+      <li><a href="https://www.sai.ok.gov/Search%20FormsPubs/database/397A%20(2).pdf">State Auditor and Inspector: Form 397A, Declaration of Surplus</a></li>
+      <li><a href="https://law.justia.com/codes/oklahoma/title-19/section-19-421-2/">19 O.S. § 421.2</a></li>
+      <li><a href="https://www.oml.org/surplus-property-faq">Oklahoma Municipal League: Surplus Property FAQ</a></li>
+      <li><a href="https://law.justia.com/codes/oklahoma/2022/title-11/section-11-10-116/">11 O.S. § 10-116</a></li>
+      <li><a href="https://law.justia.com/codes/oklahoma/title-70/section-70-5-117/">70 O.S. § 5-117</a></li>
+      <li><a href="https://oklahoma.gov/omes/services/surplus/state-surplus.html">OMES State Surplus</a></li>
+    </ul>
+
+    <h2>More help</h2>
+    <ul>
+      <li><a href="/guides/how-to-declare-surplus-property/">How to declare surplus property, step by step</a></li>
+      <li><a href="/guides/surplus-resolution-template/">Sample resolution declaring property surplus</a></li>
+      <li><a href="/surplus-property-disposal-form/">Free surplus property disposal form</a></li>
+    </ul>
+  </section>
+{GUIDE_CTA}""", ld=guide_ld("/guides/oklahoma-surplus-property/", "Oklahoma surplus property rules", OK_DESC, OK_FAQ))
+
+# --- Guides index ---
+page("guides/index.html", "Surplus Property Guides for Public Agencies | Auctrail",
+     "Free guides for cities, counties and school districts: how to declare surplus property, a sample surplus resolution, Oklahoma rules and a disposal form.",
+     "", """
+  <section class="pagehead">
+    <h1>Surplus property guides.</h1>
+    <p class="lede">Free help for the people who handle surplus at cities, counties and school districts.</p>
+  </section>
+
+  <section class="wrap guides">
+    <div class="cards two">
+      <div class="card"><h3><a href="/guides/how-to-declare-surplus-property/">How to declare surplus property</a></h3><p>The six usual steps from listing an item to closing its record, and the mistakes that cause audit trouble.</p></div>
+      <div class="card"><h3><a href="/guides/surplus-resolution-template/">Sample surplus resolution</a></h3><p>A fill-in-the-blanks resolution for a council, commission or school board, ready to print.</p></div>
+      <div class="card"><h3><a href="/guides/oklahoma-surplus-property/">Oklahoma surplus property rules</a></h3><p>Counties (Forms 397A and 397), cities and towns, school districts and state agencies, with sources.</p></div>
+      <div class="card"><h3><a href="/surplus-property-disposal-form/">Free disposal form</a></h3><p>Fill in a surplus property disposal form online, then print it or save it as a PDF for approval.</p></div>
+    </div>
   </section>
 """)
 

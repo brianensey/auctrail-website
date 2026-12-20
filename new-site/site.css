@@ -247,3 +247,22 @@ button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .highlight b{display:inline-block;margin-right:10px;padding:2px 10px;border-radius:999px;background:#009A5C;color:#FFFFFF;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .hwnote+.hw{padding-top:24px}
 .plan.wide li{padding-left:24px;text-indent:-24px}
+
+/* Guides (Dec 20, 2026) */
+.legal ul,.legal ol{margin:10px 0 0 22px;color:#C2CDD6;line-height:1.7}
+.legal li+li{margin-top:6px}
+.legal h3{font-size:18px;margin:24px 0 6px}
+.legal p+p{margin-top:12px}
+.legal .meta{font-size:14px;color:#6F8293;margin-bottom:8px}
+.legal .tip{margin:20px 0;padding:16px 18px;background:#0D2234;border:1px solid #22415A;border-radius:12px;color:#C2CDD6;line-height:1.6}
+.legal .sources li{font-size:14px}
+.tmpl{margin:16px 0;padding:28px;background:#FFFFFF;color:#111827;border-radius:12px;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.7}
+.tmpl h3{font-family:inherit;text-align:center;font-size:18px;margin:0 0 4px;color:#0A2239}
+.tmpl .c{text-align:center;margin:0 0 18px}
+.tmpl p{color:#111827;margin:0 0 12px}
+.tmpl table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 16px}
+.tmpl th,.tmpl td{border:1px solid #9CA3AF;padding:6px 8px;text-align:left}
+.tmpl .sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.tmpl .sig div{border-top:1px solid #111827;padding-top:4px;font-size:14px}
+.guides .card a{font-weight:600}
+@media print{body *{visibility:hidden}.tmpl,.tmpl *{visibility:visible}.tmpl{position:absolute;left:0;top:0;width:100%}}
