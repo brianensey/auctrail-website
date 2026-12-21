@@ -266,3 +266,13 @@ button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .tmpl .sig div{border-top:1px solid #111827;padding-top:4px;font-size:14px}
 .guides .card a{font-weight:600}
 @media print{body *{visibility:hidden}.tmpl,.tmpl *{visibility:visible}.tmpl{position:absolute;left:0;top:0;width:100%}}
+
+/* iPad notice bar link + iPad how-to steps (Dec 20, 2026) */
+.devbar a{color:#071827;font-weight:700;text-decoration:underline}
+.steps{display:grid;gap:40px;margin-top:8px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.step img{display:block;width:100%;height:auto}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:#A9B6C1;line-height:1.6}
+.step p+p{margin-top:8px}
+@media(max-width:760px){.step{grid-template-columns:1fr}}

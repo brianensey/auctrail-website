@@ -41,7 +41,7 @@ ABOUT = json.dumps({"@context": "https://schema.org", "@graph": [
 NAV = [("Product", "/"), ("How it works", "/how-it-works/"), ("Security", "/security/"), ("Hardware", "/hardware/"), ("Pricing", "/pricing/"), ("Contact", "/contact/")]
 
 
-def page(path, title, desc, active, body, ld=None):
+def page(path, title, desc, active, body, ld=None, bar=""):
     on = ' class="on" aria-current="page"'
     links = "\n      ".join(
         '<a' + (on if label == active else '') + ' href="' + href + '">' + label + '</a>' for label, href in NAV
@@ -78,7 +78,7 @@ def page(path, title, desc, active, body, ld=None):
 {ANALYTICS}
 </head>
 <body>
-  <header class="top">
+{bar}  <header class="top">
     <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span></a>
     <nav class="pills" id="mainnav" aria-label="Main">
       {links}
@@ -463,6 +463,8 @@ def art(name, alt):
     return f'<img class="hw-art" src="/img/{name}.jpg?v={VER}" width="1200" height="900" alt="{alt}">'
 
 
+IPAD_BAR = """  <div class="devbar" role="status"><b>iPad app in development</b> Our Apple iPad app is on its way. You can use Auctrail on an iPad today, scanning included. <a href="/ipad/">See how to add it to your iPad</a>.</div>
+"""
 IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Auctrail right after its tag was scanned")
 PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing an Auctrail asset tag, beside a roll of labels")
 def ipad(name, step, caption, alt):
@@ -514,7 +516,7 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
 
   <section class="wrap" id="ipad-app">
     <h2>Auctrail on the iPad</h2>
-    <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. These are screens from the iPad app we’re building now. Until it’s ready, Auctrail runs in the iPad’s browser.</p>
+    <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. These are screens from the iPad app we’re building now. Until it’s ready, <a href="/ipad/">add Auctrail to your iPad’s Home Screen</a> and scan from there.</p>
     <div class="shots2 ipads">
       {ipad("ipad-add-photos", "Add an item: photos", "Take them on the spot, or pick them from the photo library.", "Auctrail iPad app, adding an item: a Take a photo button beside two photos of file cabinets")}
       {ipad("ipad-add-details", "Add an item: name and tag", "A few big fields, one step at a time. Condition is one tap.", "Auctrail iPad app, adding an item: name, asset tag, category, quantity and condition")}
@@ -555,7 +557,7 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
     </div>
     <p class="tm">Product pictures are illustrations; the actual products look different. The iPad screens show a sample item. Apple, iPad, iPhone, Mac and AirPrint are trademarks of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Auctrail isn’t affiliated with or endorsed by these companies.</p>
   </section>
-{CTA}""")
+{CTA}""", bar=IPAD_BAR)
 
 # ---------- Pricing ----------
 PLANS = [
@@ -1154,10 +1156,50 @@ page("guides/index.html", "Surplus Property Guides for Public Agencies | Auctrai
       <div class="card"><h3><a href="/guides/how-to-declare-surplus-property/">How to declare surplus property</a></h3><p>The six usual steps from listing an item to closing its record, and the mistakes that cause audit trouble.</p></div>
       <div class="card"><h3><a href="/guides/surplus-resolution-template/">Sample surplus resolution</a></h3><p>A fill-in-the-blanks resolution for a council, commission or school board, ready to print.</p></div>
       <div class="card"><h3><a href="/guides/oklahoma-surplus-property/">Oklahoma surplus property rules</a></h3><p>Counties (Forms 397A and 397), cities and towns, school districts and state agencies, with sources.</p></div>
+      <div class="card"><h3><a href="/ipad/">Use Auctrail on an iPad</a></h3><p>Add Auctrail to your iPad’s Home Screen in four taps and scan tags with the camera.</p></div>
       <div class="card"><h3><a href="/surplus-property-disposal-form/">Free disposal form</a></h3><p>Fill in a surplus property disposal form online, then print it or save it as a PDF for approval.</p></div>
     </div>
   </section>
 """)
+
+# ---------- iPad how-to (Dec 20, 2026) ----------
+# Until the App Store app is out, the website app on the Home Screen is how agencies scan on an iPad.
+IPAD_STEPS = [
+    ("Open Auctrail in Safari", "On the iPad, open <b>app.auctrail.com</b> in Safari and sign in. Then tap the <b>Share</b> button at the top (the square with an arrow)."),
+    ("Tap Add to Home Screen", "Scroll the Share menu if you need to, and tap <b>Add to Home Screen</b>."),
+    ("Keep Open as Web App on, then tap Add", "Leave the name as Auctrail. On iPadOS 26 and later, make sure <b>Open as Web App</b> is on (it is by default). Tap <b>Add</b>."),
+    ("Open Auctrail from its new icon", "Auctrail now has its own icon on the Home Screen. Always open it from there: it runs full screen, like an app."),
+    ("Tap Scan", "<b>Scan</b> is in the menu when Auctrail is opened from its icon. Allow the camera the first time, then point it at an Auctrail tag to open the item. After each item, <b>Scan next</b> takes you straight to the next tag."),
+]
+ipad_steps = "\n".join(
+    f'''    <div class="step"><img src="/img/ipad-step-{n}.svg?v={VER}" width="960" height="680" loading="lazy" alt="Simplified drawing of step {n}: {t}">
+      <div><p class="mono green">Step {n}</p><h3>{t}</h3><p>{d}</p></div></div>'''
+    for n, (t, d) in enumerate(IPAD_STEPS, 1))
+IPAD_FAQ = [
+    ("Why don't I see Scan?", "Scan only shows when Auctrail is opened from its Home Screen icon, not in a normal Safari tab. Close Safari and open Auctrail from the icon."),
+    ("Is this the iPad app?", "Not yet. Our Apple iPad app is in development. Until it's in the App Store, the Home Screen version gives you the same Auctrail with scanning."),
+    ("Does it work on an iPhone?", "Yes. The steps are the same on an iPhone."),
+    ("Which printer makes the tags?", "Tags print on letter-size label sheets from any printer, or on a Brother label printer. See our <a href=\"/hardware/\">recommended hardware</a>."),
+]
+IPAD_DESC = "How to add Auctrail to your iPad's Home Screen in four taps and scan surplus property tags with the camera, while our App Store app is in development."
+page("ipad/index.html", "Use Auctrail on an iPad, Scanning Included | Auctrail", IPAD_DESC, "", f"""
+  <section class="pagehead">
+    <h1>Use Auctrail on your iPad today.</h1>
+    <p class="lede">Our Apple iPad app is in development. Until it’s in the App Store, add Auctrail to your iPad’s Home Screen. It opens full screen like an app, and you can scan tags with the camera.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="steps">
+{ipad_steps}
+    </div>
+    <p class="note" style="text-align:left">Pictures are simplified drawings. Your iPad’s screens may look a little different.</p>
+  </section>
+
+  <section class="wrap legal">
+    <h2>Common questions</h2>
+{faq_html(IPAD_FAQ)}
+  </section>
+{CTA}""", ld=None)
 
 # ---------- 404 ----------
 page("404.html", "Page not found | Auctrail", "This page doesn't exist.", "", """
