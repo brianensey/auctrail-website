@@ -18,7 +18,7 @@ DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.auctrail.com/signup?plan="
 # Change to True when v2 and live Stripe payments are on at app.auctrail.com. Until then the buttons can't be used.
-SIGNUP_OPEN = False
+SIGNUP_OPEN = True  # launched Dec 20, 2026
 
 SITE = "https://auctrail.com"
 # IndexNow (Bing, DuckDuckGo's source, Yandex and others): this key only proves we own the site, and it is public by design.
@@ -78,7 +78,6 @@ def page(path, title, desc, active, body, ld=None):
 {ANALYTICS}
 </head>
 <body>
-  <div class="devbar" role="status"><b>Under development</b> Auctrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
   <header class="top">
     <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span></a>
     <nav class="pills" id="mainnav" aria-label="Main">
@@ -509,7 +508,7 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
         <li>Labels up to 2.4 inches wide, cut for you as they print.</li>
         <li>Best for items kept indoors. For anything left outside, see <a href="#outdoor">labels for sun and rain</a>.</li>
       </ul>
-      <p class="small">Tags in the Brother label size arrive with our launch. Today, tags print on letter-size sheets of 30 labels (Avery 5160 size) from a regular printer.</p>
+      <p class="small">Tags print on the Brother label roll (62 × 29 mm, DK-1209), or on letter-size sheets of 30 labels (Avery 5160 size) from a regular printer.</p>
     </div>
   </section>
 
@@ -825,7 +824,7 @@ page("terms/index.html", "Terms of Service | Auctrail",
      "", """
   <section class="pagehead">
     <h1>Terms of Service</h1>
-    <p class="lede">Effective December 30, 2026.</p>
+    <p class="lede">Effective December 20, 2026.</p>
   </section>
 
   <section class="wrap legal">
