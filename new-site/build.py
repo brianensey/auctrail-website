@@ -25,8 +25,12 @@ SITE = "https://auctrail.com"
 INDEXNOW_KEY = "e510063958366dfb23623a6b170cd362"
 # Visit counts come from Cloudflare Web Analytics, turned on for auctrail.com in the Cloudflare dashboard
 # (Brian, Dec 18, 2026; replaced Google Analytics after Coalition's privacy scan). It sets no cookies and
-# Cloudflare adds its small script itself, so nothing is needed in these pages.
-ANALYTICS = ""
+# Cloudflare adds its small script itself, so nothing is needed in these pages for it.
+# Umami (Brian, Dec 21, 2026) also counts visits: our own copy on the Coolify server, no cookies.
+# The website ID is public by design. data-domains keeps previews and test copies out of the counts.
+ANALYTICS = ('<script defer src="https://stats.alderbrim.net/script.js" '
+             'data-website-id="c7e38eaa-1c17-49bf-903d-04aaf5028f1f" '
+             'data-domains="auctrail.com,www.auctrail.com"></script>')
 # Google Search Console now verifies auctrail.com by this public meta tag (it used to verify through Google Analytics).
 INDEXED = []  # every page that belongs in the sitemap
 # Tells search engines who we are and what the product is. Only says what the pages say.
@@ -796,7 +800,7 @@ page("privacy/index.html", "Privacy Policy | Auctrail",
      "", """
   <section class="pagehead">
     <h1>Privacy, explained clearly.</h1>
-    <p class="lede">Effective December 18, 2026. This policy covers the public Auctrail website.</p>
+    <p class="lede">Effective December 22, 2026. This policy covers the public Auctrail website.</p>
   </section>
 
   <section class="wrap legal">
@@ -807,7 +811,7 @@ page("privacy/index.html", "Privacy Policy | Auctrail",
     <h2>Service providers</h2>
     <p>Auctrail uses service providers to host the website, deliver email, keep business records, count website visits and block spam. Our forms use Cloudflare Turnstile to check that they aren’t being filled in by a bot. They process information only as needed to provide those services.</p>
     <h2>Website analytics and cookies</h2>
-    <p>We count website visits with Cloudflare Web Analytics, which doesn’t use cookies, doesn’t follow you across other websites and doesn’t collect what you type into our forms. It tells us things like which pages are read and roughly where visits come from. We don’t use advertising trackers or tracking pixels, and this website sets no tracking cookies.</p>
+    <p>We count website visits with two tools: Cloudflare Web Analytics, and Umami, which we run on our own server. Neither one uses cookies, follows you across other websites or collects what you type into our forms. They tell us things like which pages are read, which website or search a visit came from, the type of device and browser, and roughly where visits come from, such as the city or region. Umami uses your IP address to work out that rough location, but doesn’t store it. We don’t use advertising trackers or tracking pixels, and this website sets no tracking cookies.</p>
     <h2>Sharing and retention</h2>
     <p>We do not sell or share personal information for advertising. Information may be kept as long as reasonably needed to respond to a request, maintain business records, meet legal obligations, or protect the service.</p>
     <h2>Your choices</h2>
