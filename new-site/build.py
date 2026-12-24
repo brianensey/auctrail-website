@@ -18,7 +18,11 @@ DEMO = "https://demo.auctrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.auctrail.com/signup?plan="
 # Change to True when v2 and live Stripe payments are on at app.auctrail.com. Until then the buttons can't be used.
-SIGNUP_OPEN = True  # launched Dec 20, 2026
+# Closed again Dec 23, 2026 while the new flow is built (Brian). True opens the plan buttons and takes the bar off every page.
+# The live signup page is closed separately: Cloudflare redirect rule "Signup closed until launch" on app.auctrail.com/signup.
+SIGNUP_OPEN = False
+DEV_BAR = "" if SIGNUP_OPEN else """  <div class="devbar" role="status"><b>Under development</b> Auctrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
+"""
 
 SITE = "https://auctrail.com"
 # IndexNow (Bing, DuckDuckGo's source, Yandex and others): this key only proves we own the site, and it is public by design.
@@ -82,7 +86,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
 {ANALYTICS}
 </head>
 <body>
-{bar}  <header class="top">
+{DEV_BAR}{bar}  <header class="top">
     <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span></a>
     <nav class="pills" id="mainnav" aria-label="Main">
       {links}
@@ -573,7 +577,7 @@ PLANS = [
 def plan_button(name):
     if SIGNUP_OPEN:
         return f'<a class="btn {"btn-green" if name == "Team" else "btn-dark"}" href="{SIGNUP}{name.lower()}">Choose {name}</a>'
-    return '<span class="btn btn-off">Opens at launch</span>'
+    return '<span class="btn btn-off">Available at launch</span>'
 
 
 cards = "\n".join(
