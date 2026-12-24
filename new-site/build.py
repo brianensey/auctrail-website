@@ -87,7 +87,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
 </head>
 <body>
 {DEV_BAR}{bar}  <header class="top">
-    <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span></a>
+    <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span><sup>TM</sup></a>
     <nav class="pills" id="mainnav" aria-label="Main">
       {links}
     </nav>
@@ -95,7 +95,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
   </header>
 {body}
   <footer class="foot">
-    <a class="logo small" href="/">auctrail<span>.</span></a>
+    <a class="logo small" href="/">auctrail<span>.</span><sup>TM</sup></a>
     <nav aria-label="Footer">
       <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
     </nav>

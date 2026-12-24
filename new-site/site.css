@@ -276,3 +276,4 @@ button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .step p{color:#A9B6C1;line-height:1.6}
 .step p+p{margin-top:8px}
 @media(max-width:760px){.step{grid-template-columns:1fr}}
+.logo sup{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:.34em;letter-spacing:0;line-height:0;vertical-align:baseline;position:relative;top:-1.25em;margin-left:.15em;color:inherit;opacity:.8}
