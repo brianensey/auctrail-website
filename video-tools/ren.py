@@ -129,7 +129,7 @@ def sound(num,d,dr,n,voice,srt):
         s,r=speak(tx); s=np.interp(np.arange(int(len(s)*SR/r))*r/SR,np.arange(len(s)),s).astype('float32'); o=int(at*SR); v[o:o+len(s)]+=s
     sf.write(dr+'voice.wav',v,SR); dur=n/FPS
     mus=sorted(f for f in os.listdir(ROOT+'music') if f.endswith('.wav')); mu=ROOT+'music/'+mus[(num-1)%len(mus)]
-    name=f'{ROOT}out/{num:02d} {d["title"]}'
+    name=f'{ROOT}out/NEW {num:02d} {d["title"]}'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',dr+'v.mp4','-i',dr+'voice.wav','-stream_loop','-1','-i',mu,'-filter_complex',f"[1:a]highpass=f=70,equalizer=f=220:t=q:w=1:g=-1.5,acompressor=threshold=-20dB:ratio=2:attack=8:release=120,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000[v];[2:a]volume=-14dB,aresample=48000,afade=t=in:d=2,afade=t=out:st={dur-3.5}:d=3.4[m];[v][m]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=.7:level=0,aformat=channel_layouts=stereo[a]",'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','224k','-t',f'{dur}','-movflags','+faststart',name+'.part.mp4'],check=True); os.replace(name+'.part.mp4',name+'.mp4')
     ts=lambda x:f'{int(x//3600):02d}:{int(x//60%60):02d}:{int(x%60):02d},{int(x*1000%1000):03d}'; q=1
     with open(name+'.srt','w') as o:

@@ -7,6 +7,8 @@ fld=lambda v,t,k='input,select,textarea':v.p.locator('main label',has_text=t).lo
 item=lambda tag:sql(f"select id from items where tag='{tag}'")
 def v3(b):
     v=V(3,'Add your team and your lists',['Add a user','Choose their departments','Turn their emails on or off','Your lists','The approval memo'],b,'admin')
+    # The private copy has no Stripe key, so its Billing note is hidden. The real app shows the plan there.
+    v.c.add_init_script("new MutationObserver(()=>{for(const e of document.querySelectorAll('main p'))if(e.textContent.includes('STRIPE_SECRET_KEY'))e.style.visibility='hidden'}).observe(document,{childList:true,subtree:true})")
     v.intro("Before anyone adds items, let's set up who can use Auctrail, the choices they'll pick from, and the memo your Approval Officer will sign.",'Users, lists and the memo your Approval Officer signs.')
     v.chapter(0)
     v.say("|Open Settings, |then Users. Each person has their own box, with their role and their departments.",lambda:(v.open('/'),v.click(nav(v,'Settings'),'nav')),lambda:v.click(v.p.locator('main nav a',has_text='Users').first,'nav'),hint='Settings, then Users')
@@ -78,9 +80,9 @@ def pdf(v,scroll=True):
     d=sql("select id from documents order by created_at desc limit 1") if sql("select to_regclass('auctrail_v2.documents') is not null")=='t' else ''
     u=v.p.locator('main a',has_text='Save PDF').first.get_attribute('href'); r=v.c.request.get(B+u); open(v.dir+'m.pdf','wb').write(r.body())
     subprocess.run(['pdftoppm','-r','150','-png','-f','1','-l','1',v.dir+'m.pdf',v.dir+'m'],check=True); f=[x for x in sorted(os.listdir(v.dir)) if x.startswith('m-')][0]
-    im=cv2.imread(v.dir+f); s=np.full((VH*2,VW*2,3),(29,20,13),'uint8'); h=int(im.shape[0]*1700/im.shape[1]); im=cv2.resize(im,(1700,h),interpolation=cv2.INTER_AREA if h<im.shape[0] else cv2.INTER_CUBIC); x=(VW*2-1700)//2; fr=[]
+    im=cv2.imread(v.dir+f); PW=1700 if im.shape[0]>im.shape[1] else 2080; s=np.full((VH*2,VW*2,3),(29,20,13),'uint8'); h=int(im.shape[0]*PW/im.shape[1]); im=cv2.resize(im,(PW,h),interpolation=cv2.INTER_AREA if h<im.shape[0] else cv2.INTER_CUBIC); x=(VW*2-PW)//2; top=90 if h>1548 else (VH*2-h)//2; fr=[]
     for i in range(26):
-        t=i/25; e=t*t*(3-2*t); y0=int(90-(max(0,h-1560) if scroll else 0)*e); c=s.copy(); a=max(0,y0); z=min(VH*2,y0+h); c[a:z,x:x+1700]=im[a-y0:z-y0]; v.n+=1; g=f'{v.dir}{v.n:04d}.jpg'; cv2.imwrite(g,c,[1,94]); fr.append(g)
+        t=i/25; e=t*t*(3-2*t); y0=int(top-(max(0,h-1560) if scroll else 0)*e); c=s.copy(); a=max(0,y0); z=min(VH*2,y0+h); c[a:z,x:x+PW]=im[a-y0:z-y0]; v.n+=1; g=f'{v.dir}{v.n:04d}.jpg'; cv2.imwrite(g,c,[1,94]); fr.append(g)
     v.op('ring',None); v.op('img',fr[0],.25); v.op('wait',2.6); v.op('frames',fr,2.6/FPS)
 
 import time
@@ -143,14 +145,14 @@ def v7(b):
     v.save()
 
 def v8(b):
-    v=V(8,'Close out an item',['Pick what left','How it left','The money','The finished record','Close several at once'],b,'admin')
-    v.intro("The last step. The truck has been sold, and picked up. Closing it out records exactly how it left, who got it, and what it brought in.",'Record how it left, who got it, and what it brought in.',[4])
+    v=V(8,'Close out an item',['Pick the item','How it left','The money','The finished record','Close several at once'],b,'admin')
+    v.intro("The truck has been sold. Close it out as soon as it sells, even if the buyer hasn't picked it up yet. That records how it sold, who bought it, and what it brought in.",'Record how it sold, who bought it, and what it brought in.',[4])
     v.chapter(0)
     v.say("|Click Close out. |These are the received items, ready to leave. The totals at the top cover this year.",lambda:(v.open('/'),v.click(nav(v,'Close out'),'nav')),lambda:v.ring(sec(v,'Ready to close')),hint='Received, and ready to leave')
     v.say("|Find the truck, and click Close item.",lambda:v.click(v.p.locator(f'main a[href="/assets/{item("PW-01482")}/dispose"]').first,'nav'),hint='Click Close item')
     v.chapter(1)
     v.say("Choose how it left. |There are eight ways, from auction to donation to recycling. |This one went to auction.",lambda:v.ring(btn(v,'Auction',exact=True).locator('xpath=..')),lambda:v.click(btn(v,'Auction',exact=True),wait=200),hint='Eight ways to leave')
-    v.say("|Pick the date it left, |the auction site, |the buyer, |and the lot number.",lambda:(v.move(v.p.locator('[name=disposedOn]')),v.op('click'),v.p.fill('[name=disposedOn]','2026-12-24'),v.show()),lambda:v.pick('[name=auctionSite]','GovDeals'),lambda:v.type('[name=recipient]','Harlan Farm Supply',per=3),lambda:v.type('[name=lot]','4471',per=2),hint='Date, site, buyer and lot')
+    v.say("|Pick the date it was sold, |the auction site, |the buyer, |and the lot number.",lambda:(v.move(v.p.locator('[name=disposedOn]')),v.op('click'),v.p.fill('[name=disposedOn]','2026-12-24'),v.show()),lambda:v.pick('[name=auctionSite]','GovDeals'),lambda:v.type('[name=recipient]','Harlan Farm Supply',per=3),lambda:v.type('[name=lot]','4471',per=2),hint='Date sold, site, buyer and lot')
     n=v.p.locator('main input[type=checkbox]').count()
     if n: v.say("Vehicles have a short checklist, so nothing gets missed. |Tick each one as it's done.",lambda:[v.click(v.p.locator('main input[type=checkbox]').nth(i),wait=100) for i in range(n)],hint='Your own closing checklist')
     v.chapter(2)
@@ -159,8 +161,9 @@ def v8(b):
     v.chapter(3)
     v.say("|The truck is now Sold, and closed. Marcus gets an email with the total. |The sale is on the record,",lambda:(v.p.evaluate('scrollTo(0,0)'),v.p.wait_for_timeout(250),v.show(),v.ring(v.p.locator('main ol,main .stage-track').first)),lambda:v.ring(v.p.locator('main .card,main section',has_text='18,450').last),hint='Stage five: Sold / Closed')
     v.say("|and so is its whole story: who submitted it, who approved it, and who closed it, each with a date.",lambda:v.ring(sec(v,'History')),hint='The full trail, for good')
+    v.say("Because it was sold, |the truck also waits on the Pickup page, until the buyer has it. |Video eleven shows how to record the pickup.",lambda:v.click(nav(v,'Pickup'),'nav'),lambda:v.ring(v.p.locator('main tr',has_text='Ford F-250').first),hint='Video 11 shows how to record the pickup')
     v.chapter(4)
-    v.say("Sold a whole group at one auction? |Go back to Close out, |and tick the ones that left together,",lambda:v.click(nav(v,'Close out'),'nav'),lambda:[v.click(v.p.locator('main input[name=itemId]').nth(i),wait=120) for i in range(3)],hint='Tick a whole group')
+    v.say("Sold a whole group at one auction? |Go back to Close out, |and tick the ones that sold together,",lambda:v.click(nav(v,'Close out'),'nav'),lambda:[v.click(v.p.locator('main input[name=itemId]').nth(i),wait=120) for i in range(3)],hint='Tick a whole group')
     v.say("then |click Close ticked items. |You enter the date and buyer once, and a price for each.",lambda:v.click(btn(v,'Close ticked items'),'nav',wait=900),lambda:v.ring(v.p.locator('main table').first),hint='One form for all of them')
     v.card(H('When a department keeps it after all','Choose Removal, and give the reason.')+f'<div style="position:absolute;left:150px;right:150px;top:380px;display:flex;gap:30px">'+''.join(f'<div class=r{i+1} style="{BOX}flex:1;padding:46px;min-height:330px">{ic(k,64)}<div style="font-size:42px;font-weight:720;margin-top:26px;color:#fff">{a}</div><div style="font-size:30px;color:#A9B6C1;margin-top:12px;line-height:1.35">{c}</div></div>' for i,(a,c,k) in enumerate([('Sold or given away','Pick the method, and who got it.','cash'),('Kept by the department','Pick Removal. A reason is required.','box')]))+'</div>',"One more thing. |Most items leave through a sale, a transfer or a donation. |But if a department decides to keep an approved item, choose Removal, and give the reason.")
     v.outro("The trail is complete. You can now |record how an item left, |let Auctrail work out the net, |and close a whole group at once. |Next, spreadsheets and reports.",['Record how, when and who','The net is worked out for you','Close a whole group at once'],'Import a spreadsheet and run reports')
@@ -176,6 +179,9 @@ def xlsx(v):
         ws.cell(i,m['qty']).value=1
         for k,x in r.items(): ws.cell(i,m[k]).value=x
     wb.save(v.dir+'Police surplus.xlsx'); return rows
+def cols(v,a,z):
+    """Rings columns a to z of the report table."""
+    x=v.rect(v.p.locator('main table thead th').nth(a),0); y=v.rect(v.p.locator('main table thead th').nth(z),0); t=v.rect('main table',0); v.op('cam',None); v.view=None; v.op('ring',[x[0],t[1],y[2],min(t[3],VH-14)])
 def v9(b):
     v=V(9,'Import a spreadsheet and run reports',['Get the template','Upload it','Run a report','Get help'],b,'admin')
     v.intro("Already tracking surplus in Excel? You don't have to type it all again. This video brings in a spreadsheet, and then turns your items into reports.",'Bring in what you have, then report on it.')
@@ -191,12 +197,13 @@ def v9(b):
     v.chapter(2)
     v.say("Now, reports. |Click Reports. |Choose the period, the department, or the person.",lambda:v.click(nav(v,'Reports'),'nav'),lambda:v.ring(v.p.locator('main form').first),hint='Period, department, person')
     R=lambda t,x:v.p.locator('main .card,main section',has_text=t).filter(has_text=x).last
-    v.say("There are six. |Money by department, |items sold, |closed by method, items submitted, surplus reasons, |and the audit history: every change to every item.",lambda:v.ring(R('Money by department','net returned')),lambda:v.ring(R('Items sold','tag, item, date')),lambda:v.ring(R('Closed by method','with counts and totals')),lambda:v.ring(R('Audit history','who, what and when')),hint='Six reports')
-    v.say("|Click View to see one here. |Then download it to Excel, |save it as a PDF, or |print it.",lambda:v.click(R('Items sold','tag, item, date').locator('a,button',has_text='View').first,'nav',wait=700),lambda:v.ring(v.p.locator('main a',has_text=re.compile('^Excel$')).last,6),lambda:v.ring(v.p.locator('main a',has_text='Save PDF').last,6),lambda:(v.move(v.p.locator('main a',has_text='Print').last),v.op('click')),hint='On screen, Excel or PDF')
-    v.say("|The printed copy is ready for a meeting, with your seal, the period, who prepared it, and the total.",lambda:(v.op('cam',None),pdf(v,False)),hint='Your seal, the period, the total')
+    v.say("There are six. |Money by department, |items sold, |closed by method, items submitted, surplus reasons, |and the audit history: every change to every item.",lambda:v.ring(R('Money by department','net returned')),lambda:v.ring(R('Items sold','with its lot, VIN')),lambda:v.ring(R('Closed by method','with counts and totals')),lambda:v.ring(R('Audit history','who, what and when')),hint='Six reports')
+    v.say("|Click View to see one here. This is Items sold. |Each line has the tag, the lot number, the department, and the item, with its VIN or serial number under it. |Then the date sold, the fees, the price, and the total after fees.",lambda:v.click(R('Items sold','with its lot, VIN').locator('a,button',has_text='View').first,'nav',wait=700),lambda:(v.scroll(v.p.evaluate('scrollY')+v.p.locator('main table').first.bounding_box()['y']-190),cols(v,0,3)),lambda:cols(v,4,7),hint='Items sold, on screen')
+    v.say("|You can download it to Excel, |save it as a PDF, or |print it.",lambda:v.ring(v.p.locator('main a',has_text=re.compile('^Excel$')).last,6),lambda:v.ring(v.p.locator('main a',has_text='Save PDF').last,6),lambda:(v.move(v.p.locator('main a',has_text='Print').last),v.op('click')),hint='On screen, Excel or PDF')
+    v.say("|The printed copy is ready for a meeting, with your seal, the period, who prepared it, and the total. Items sold prints sideways, so everything fits.",lambda:(v.op('cam',None),pdf(v,False)),hint='Your seal, the period, the totals')
     v.chapter(3)
     v.say("|And if you ever need a hand, |click your name, for the help center, or to reach our support team.",lambda:v.show(.3),lambda:v.click(v.p.locator('button:visible',has_text='Dana Ortiz').last,wait=500) or v.cam([20,560,300,850],10,1.6),hint='Click your name')
-    v.outro("You've learned |to import a spreadsheet, |run any of the six reports, |and get help when you need it. |Last, we'll take Auctrail out to the yard, on an iPad.",['Import items from Excel','Run six kinds of reports','Find help from your name in the menu'],'Print tags and use the iPad app')
+    v.outro("You've learned |to import a spreadsheet, |run any of the six reports, |and get help when you need it. |Next, we'll take Auctrail out to the yard, on an iPad.",['Import items from Excel','Run six kinds of reports','Find help from your name in the menu'],'Print tags and use the iPad app')
     v.save()
 SX,SY,SW,SH=203,38,1130,784
 def padpic(v,name):
@@ -212,14 +219,14 @@ def pring(v,x0,y0,x1,y1,z=1.3):
     a,b=PX(x0,y0); c,d=PX(x1,y1); r=[a,b,c,d]; v.op('ring',r); v.cam(r,0,z) if (c-a)<VW*.5 else v.cam()
 def v10(b):
     v=V(10,'Print tags and use the iPad app',['Print the tags','The iPad app','Scan a tag','Add an item in the yard','Check in and close out'],b,'admin')
-    v.intro("Surplus doesn't sit at a desk. In this last video, we'll print tags, then use the Auctrail iPad app to scan, add and check in items, right where they are.",'Tags, scanning, and the Auctrail app for iPad.',[0,3,4])
+    v.intro("Surplus doesn't sit at a desk. In this video, we'll print tags, then use the Auctrail iPad app to scan, add and check in items, right where they are.",'Tags, scanning, and the Auctrail app for iPad.',[0,3,4])
     v.chapter(0)
     v.say("|Open Assets, |and choose a stage, like Received. |Then click Print tags, and you get one for every item in the list.",lambda:(v.open('/'),v.click(nav(v,'Assets'),'nav')),lambda:v.click(v.p.locator('main a',has_text=re.compile('^Received$')).first,'nav'),lambda:(v.move(lnk(v,'Print tags')),v.op('click'),v.p.goto(B+lnk(v,'Print tags').get_attribute('href')),v.settle(700),v.show()),hint='Choose a stage, then Print tags')
     v.say("Pick your label. |Letter sheets hold thirty tags. |Or use a Brother label roll, for one tag at a time.",lambda:v.ring(v.p.locator('a:visible,button:visible',has_text='Letter sheets').first,6),lambda:v.ring(v.p.locator('a:visible,button:visible',has_text='Brother label roll').first,6),hint='Letter sheets or a Brother label roll')
     v.say("Each tag has a |QR code, the tag number, and the ticket number. Print it, and stick it on the item. For just one item, use Print tag on its own page.",lambda:v.ring(v.p.locator('.tag').first.locator('xpath=../..'),6),hint='One tag for each item')
     v.chapter(1)
     v.say("|This is the Auctrail app on an iPad. |You sign in with the same email and password. |Home shows what needs you today,",lambda:pad(v,'home'),lambda:None,lambda:pring(v,140,270,1610,610),hint='Same account, same items')
-    v.say("and the |menu is down the side: Home, new item, Scan, Approvals, Received, Assets, and what's been sold or closed.",lambda:pring(v,4,150,98,680,1.15),hint='The menu is on the left')
+    v.say("and the |menu is down the side: Home, Assets, Scan, new item, Approvals, Received, and what's been sold or closed.",lambda:pring(v,4,150,98,680,1.15),hint='The menu is on the left')
     v.chapter(2)
     v.say("|Tap Scan, |and point the camera at a tag. |You don't press anything; it opens the item by itself.",lambda:(v.cam(),tap(v,50,336)),lambda:(pad(v,'scan'),pring(v,305,290,955,945)),lambda:v.wait(.4),hint='Line the tag up in the frame')
     v.say("|And there it is: photos, details, |its stage, and |the buttons for what you can do next.",lambda:pad(v,'item-truck'),lambda:pring(v,990,440,1612,630),lambda:pring(v,985,900,1615,1070),hint='The whole record, in your hand')
@@ -231,6 +238,6 @@ def v10(b):
     v.say("|It has its ticket number, and |you can print its tag from here.",lambda:(pad(v,'done'),pring(v,80,740,600,870)),lambda:pring(v,855,520,1560,605),hint='Submitted from the yard')
     v.chapter(4)
     v.say("Surplus Managers can do even more. |Under Received, |tick what arrived, |and check it in.",lambda:pad(v,'recv'),lambda:(tap(v,192,725),v.op('ring',None),v.op('img',padpic(v,'recv-ticked'),.15)),lambda:tap(v,870,1052),hint='Check in from the yard')
-    v.say("|And when a buyer drives away with it, |close it out on the spot. |The net is worked out for you.",lambda:pad(v,'item-recv'),lambda:(tap(v,1300,868),pad(v,'close-notes')),lambda:pring(v,845,675,1600,780),hint='Close it out on the spot')
-    v.outro("That's Auctrail, from first photo to final sale. |Print a tag, |scan it to open the item, |and work right where the item sits. |Thanks for watching. We're here if you need us.",['Print tags on sheets or a label roll','Scan a tag to open its item','Add, check in and close from the yard'],None)
+    v.say("|And when it's sold, |close it out on the spot. |The net is worked out for you.",lambda:pad(v,'item-recv'),lambda:(tap(v,1300,868),pad(v,'close-notes')),lambda:pring(v,845,675,1600,780),hint='Close it out on the spot')
+    v.outro("That's Auctrail, from first photo to final sale. |Print a tag, |scan it to open the item, |and work right where the item sits. |Next, we'll record a pickup, back on the website.",['Print tags on sheets or a label roll','Scan a tag to open its item','Add, check in and close from the yard'],'Record a pickup')
     v.save()

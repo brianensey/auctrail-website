@@ -4,13 +4,15 @@ T='/home/claude/media/three/'; C='/home/claude/auctrail-ipad/check/pics/'
 sh=lambda *a:subprocess.run(['./snap.sh',*a],check=True)
 sh('load','demo')
 sql("delete from memos; delete from items where tag='PW-01482'; update users set email_alerts=true; update items set status='approved' where status='approved'")
+sql("update users set email='dana.ortiz@riverton.example' where role='admin'; update users set email='marcus.bell@riverton.example' where role='manager'")
 sql("delete from item_events where action like 'Added to approval memo%'")
 ids=sessions()
 with sync_playwright() as p:
     b=p.chromium.launch(); g=ctx(b,'admin').new_page()
     for tag,f in {'PW-01311':['gen1.jpg','gen2.jpg'],'IT-20345':['sw1.jpg']}.items():
         g.goto(B+'/assets/'+sql(f"select id from items where tag='{tag}'")); g.locator('input[type=file]').set_input_files([T+x for x in f]); g.wait_for_timeout(2500)
-    g.goto(B+'/assets/'+sql("select id from items where tag='PW-01351'")); g.locator('input[type=file]').set_input_files([C+'cab1.jpg',C+'cab2.jpg']); g.wait_for_timeout(2500)
+    was=sql("select status from items where tag='PW-01351'"); sql("update items set status='received' where tag='PW-01351'")
+    g.goto(B+'/assets/'+sql("select id from items where tag='PW-01351'")); g.locator('input[type=file]').set_input_files([C+'cab1.jpg',C+'cab2.jpg']); g.wait_for_timeout(2500); sql(f"update items set status='{was}' where tag='PW-01351'")
     print(sql("select i.tag,count(*) from photos p join items i on i.id=p.item_id group by 1")); 
     g.screenshot(path='sv/item.png')
     sh('save','story')

@@ -2,6 +2,7 @@
 from lib import *
 import subprocess
 subprocess.run(['./snap.sh','load','demo'],check=True)
+sql("update users set email='dana.ortiz@riverton.example' where role='admin'; update users set email='marcus.bell@riverton.example' where role='manager'")
 org=sql("select id from organizations"); me=sql("select id from users where role='admin'")
 sql("delete from memos; delete from item_events where action like 'Added to approval memo%'; delete from dispositions where item_id in(select id from items where tag in('IT-20302','PW-01351','PW-01318')); delete from item_events where action in('Closed','Shipped','Picked up') and item_id in(select id from items where tag in('IT-20302','PW-01351','PW-01318'))")
 for tag,buyer,method,site,lot,price,fees,days in[('PW-01318','Tri-County Salvage','sealed_bid','','',480,0,12),('IT-20302','Marcy Doyle','auction','GovDeals','1187',1240,155,6),('PW-01351','Lakeside Office Supply','auction','Public Surplus','1192',315,25,4),('PW-01350','Lakeside Office Supply','auction','Public Surplus','1193',440,35,4),('PW-01482','Harlan Farm Supply','auction','GovDeals','4471',18450,922.5,1)]:
