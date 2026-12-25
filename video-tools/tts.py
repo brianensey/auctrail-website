@@ -1,7 +1,7 @@
 import hashlib,os,re,numpy as np,soundfile as sf
 os.makedirs('/home/claude/media/tts/c',exist_ok=True); _k=None
-SAY=[(r'\bVIN\b','vin'),(r'(\d\d)-0*(\d+)\b',lambda m:f'{int(m[1])} dash {m[2]}'),(r'→',', then ')]
-def one(text,voice='am_liam',speed=.83):
+SAY=[(r'\bVIN\b','vin'),(r'(\d\d)-0*(\d+)\b',lambda m:f'{int(m[1])} dash {m[2]}'),(r'→',', then '),(r', (and|or|then|with|so|for) ',r' \1 ')]
+def one(text,voice='af_heart',speed=1.0):
     global _k
     t=text
     for a,b in SAY: t=re.sub(a,b,t)
@@ -14,7 +14,7 @@ def one(text,voice='am_liam',speed=.83):
         i=np.where(np.abs(s)>.008)[0]; s=s[max(0,i[0]-600):i[-1]+1800]; k=np.minimum(1,np.arange(len(s))/200); s=s*k*k[::-1]; sf.write(f,s,r)
     s,r=sf.read(f,dtype='float32'); return s,r
 
-PAUSE=.42
+PAUSE=.5
 def sents(text): return re.split(r'(?<=[.?!])\s+',text.strip())
 def say(text):
     """Sentence by sentence, at a calm pace, with a breath between them."""

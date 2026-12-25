@@ -10,7 +10,7 @@ class Pics:
             s.c[f]=cv2.imread(f); s.o.append(f)
             if len(s.o)>10: s.c.pop(s.o.pop(0))
         return s.c[f]
-def html_png(p,html,f,w,h): p.set_viewport_size({'width':w,'height':h}); open(ROOT+'cap/_h.html','w').write('<!doctype html><meta charset=utf-8>'+CSS+html); p.goto('file://'+ROOT+'cap/_h.html'); p.wait_for_timeout(80); p.screenshot(path=f,omit_background=True)
+def html_png(p,html,f,w,h): p.set_viewport_size({'width':w,'height':h}); open(ROOT+'cap/_h'+str(os.getpid())+'.html','w').write('<!doctype html><meta charset=utf-8>'+CSS+html); p.goto('file://'+ROOT+'cap/_h'+str(os.getpid())+'.html'); p.wait_for_timeout(80); p.screenshot(path=f,omit_background=True)
 def timeline(d):
     """Turns beats into absolute-time events."""
     t=0.0; ev=[]; voice=[]; srt=[]; cur=None
@@ -22,12 +22,14 @@ def timeline(d):
             first=next((i for i,o in enumerate(ops) if o[0] in('click','frames','img','ring')),0)
             x=max(x,t0+.12+at-(.65 if any(o[0]=='move' for o in ops[:first+1]) else .05)); x=max(x,t)
             for o in ops:
+                hu=.72 if x>t0+at+.9 else 1  # hurry when the screen falls behind the words
                 if o[0]=='img': ev.append((x,'img',o[1],o[2])); x+=min(.12,o[2])
                 elif o[0]=='frames':
-                    for f in o[1]: ev.append((x,'img',f,0)); x+=o[2]
+                    k=o[2]*(.68 if o[2]>=.085 else 1)  # typing keeps up with the faster voice
+                    for f in o[1]: ev.append((x,'img',f,0)); x+=k
                     x+=.12
-                elif o[0]=='move': ev.append((x,'move',o[1],o[2])); x+=.62
-                elif o[0]=='click': ev.append((x+.08,'click')); x+=.68
+                elif o[0]=='move': ev.append((x,'move',o[1],o[2])); x+=.62*hu
+                elif o[0]=='click': ev.append((x+.08,'click')); x+=.68*hu
                 elif o[0]=='ring': ev.append((x,'ring',o[1])); x+=.15
                 elif o[0]=='cam': ev.append((x,'cam',o[1])); x+=.25
                 elif o[0]=='wait': x+=o[1]
@@ -103,7 +105,7 @@ def render(num):
                         cx,cy=P(x,y); R=14+62*(1-(1-q)**2); al=(1-q)*.95; X0,Y0,X1,Y1=[int(v) for v in(max(0,cx-90),max(0,cy-90),min(AW,cx+90),min(AH,cy+90))]
                         if X1<=X0 or Y1<=Y0: continue
                         roi=a[Y0:Y1,X0:X1]; o=roi.copy(); ce=(int(cx-X0),int(cy-Y0)); cv2.circle(o,ce,int(R),(130,230,70),-1,cv2.LINE_AA); roi=cv2.addWeighted(o,al*.38,roi,1-al*.38,0); o=roi.copy(); cv2.circle(o,ce,int(R),(235,255,225),4,cv2.LINE_AA); a[Y0:Y1,X0:X1]=cv2.addWeighted(o,al,roi,1-al,0)
-            u=ease((t-st['mt'])/.6); mx,my=st['m0'][0]+(st['mx']-st['m0'][0])*u,st['m0'][1]+(st['my']-st['m0'][1])*u
+            u=ease((t-st['mt'])/.42); mx,my=st['m0'][0]+(st['mx']-st['m0'][0])*u,st['m0'][1]+(st['my']-st['m0'][1])*u
             if u>=1: st['m0']=(st['mx'],st['my'])
             cx,cy=[int(v)-8+0*k for k,v in enumerate(P(mx,my))]; cy+=3
             if -50<cx<AW and -50<cy<AH:
@@ -128,7 +130,7 @@ def sound(num,d,dr,n,voice,srt):
     sf.write(dr+'voice.wav',v,SR); dur=n/FPS
     mus=sorted(f for f in os.listdir(ROOT+'music') if f.endswith('.wav')); mu=ROOT+'music/'+mus[(num-1)%len(mus)]
     name=f'{ROOT}out/{num:02d} {d["title"]}'
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',dr+'v.mp4','-i',dr+'voice.wav','-stream_loop','-1','-i',mu,'-filter_complex',f"[1:a]highpass=f=70,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=4200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000[v];[2:a]volume=-14dB,aresample=48000,afade=t=in:d=2,afade=t=out:st={dur-3.5}:d=3.4[m];[v][m]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=.75:level=0,aformat=channel_layouts=stereo[a]",'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-t',f'{dur}','-movflags','+faststart',name+'.part.mp4'],check=True); os.replace(name+'.part.mp4',name+'.mp4')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',dr+'v.mp4','-i',dr+'voice.wav','-stream_loop','-1','-i',mu,'-filter_complex',f"[1:a]highpass=f=70,equalizer=f=220:t=q:w=1:g=-1.5,acompressor=threshold=-20dB:ratio=2:attack=8:release=120,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000[v];[2:a]volume=-14dB,aresample=48000,afade=t=in:d=2,afade=t=out:st={dur-3.5}:d=3.4[m];[v][m]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=.7:level=0,aformat=channel_layouts=stereo[a]",'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','224k','-t',f'{dur}','-movflags','+faststart',name+'.part.mp4'],check=True); os.replace(name+'.part.mp4',name+'.mp4')
     ts=lambda x:f'{int(x//3600):02d}:{int(x//60%60):02d}:{int(x%60):02d},{int(x*1000%1000):03d}'; q=1
     with open(name+'.srt','w') as o:
         for a,z,tx in srt:

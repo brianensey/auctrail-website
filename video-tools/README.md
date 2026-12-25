@@ -5,7 +5,7 @@ Everything is recorded from a private copy of the app (v2 build, PostgreSQL on p
 1. `app.sh seed` once (fills in the sample city), then `app.sh run`; `smtp.py` catches the emails.
 2. `seed.py` makes the starting points; `snap.sh save|load NAME` keeps them.
 3. `go.py 3` records video 3 (scripts are in `scripts1.py` and `scripts2.py`; each `|` in the words marks where a click happens). Record 3 to 10 in order, then 1.
-4. `ren.py 3` draws it: voice (Kokoro, "am_liam", speed 0.83), original music from `music.py`, green click circles, captions (.srt).
+4. `ren.py 3` draws it: voice (Kokoro, "af_heart", natural speed; Brian picked her Dec 24), original music from `music.py`, green click circles, captions (.srt).
 5. `hero.py` + `ren.py 99` = the front-page animation. `web.py` + `scan.py` = the website's app pictures.
 iPad pictures: push branch layout-check on auctrail-ipad; results land on layout-check-result.
 The "photos" of the truck, generator and switches are computer-drawn (`pretend-photos.html`).
