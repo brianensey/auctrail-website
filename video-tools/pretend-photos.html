@@ -1,0 +1,70 @@
+<!doctype html><style>body{margin:0;background:#888}</style><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1600,1200); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=.95; document.body.append(r.domElement);
+const M=(c,ro=.5,m=0,x={})=>new T.MeshPhysicalMaterial({color:c,roughness:ro,metalness:m,...x});
+const noise=(a,b,n=512,s=26)=>{const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.fillStyle=a;g.fillRect(0,0,n,n);let q=7;const R=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<9000;i++){g.globalAlpha=R()*.25;g.fillStyle=R()>.5?b:'#222';const z=R()*3;g.fillRect(R()*n,R()*n,z,z)}for(let i=0;i<14;i++){g.globalAlpha=.06;g.fillStyle='#111';g.beginPath();g.ellipse(R()*n,R()*n,R()*90,R()*40,R()*3,0,7);g.fill()}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.repeat.set(s,s);return t};
+window.go=(what,cam,look,fov=34)=>{
+ const s=new T.Scene(); s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture; s.environmentIntensity=.55;
+ const add=(g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0,p=s)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+ const box=(w,h,d,m,x,y,z,R=.03,p=s)=>add(new RB(w,h,d,3,Math.min(R,w/2.1,h/2.1,d/2.1)),m,x,y,z,0,0,0,p);
+ const indoor=what=='switches';
+ const sun=new T.DirectionalLight(0xfff1dc,indoor?1.5:3.4); sun.position.set(6,10,7); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9}); sun.shadow.radius=6; s.add(sun);
+ const wheel=(x,y,z,R=.42,w=.28,p=s)=>{add(new T.CylinderGeometry(R,R,w,48),M(0x17181a,.95),x,y,z,Math.PI/2,0,0,p);for(const q of[1,-1]){add(new T.TorusGeometry(R-.06,.055,12,48),M(0x1d1e20,.9),x,y,z+q*w/2,0,0,0,p);add(new T.CylinderGeometry(R*.6,R*.6,.02,36),M(0xb9bdc2,.35,.85),x,y,z+q*(w/2+.005),Math.PI/2,0,0,p);for(let i=0;i<7;i++){const a=i/7*6.283;add(new T.CylinderGeometry(.045,.045,.03,16),M(0x2a2c2f,.7),x+Math.cos(a)*R*.4,y+Math.sin(a)*R*.4,z+q*(w/2+.006),Math.PI/2,0,0,p)}add(new T.CylinderGeometry(.075,.085,.06,20),M(0x8d9196,.4,.8),x,y,z+q*(w/2+.03),Math.PI/2,0,0,p)}};
+ if(indoor){s.background=new T.Color(0x8f8b84);add(new T.PlaneGeometry(40,40),M(0x9a8465,.6,0,{map:noise('#a98d68','#c3a57c',512,5)}),0,0,0,-Math.PI/2);add(new T.PlaneGeometry(40,14),M(0xb5b0a7,.95),0,7,-3)}
+ else{
+  s.background=new T.Color(0xc3d3df); s.fog=new T.Fog(0xc3d3df,22,60);
+  add(new T.PlaneGeometry(120,120),M(0xffffff,.95,0,{map:noise('#85868a','#b2b2b2',512,30)}),0,0,0,-Math.PI/2);
+  // metal shop building and chain-link fence
+  const wall=M(0xa9b2b6,.6,.25);box(26,5.4,.3,wall,-3,2.7,-8,.02);for(let i=0;i<86;i++)box(.05,5.3,.06,M(0x98a2a7,.6,.25),-15.8+i*.3,2.7,-7.82,.01);
+  box(26.6,.3,.9,M(0x3c5566,.6),-3,5.5,-7.8,.02);
+  for(const x of[-9,-3.6]){box(4.2,3.9,.1,M(0xdfe2e2,.6),x,1.95,-7.76,.01);for(let i=0;i<7;i++)box(4.1,.03,.05,M(0xa6abad,.6),x,.55+i*.55,-7.69,.01)}
+  for(let i=0;i<9;i++)add(new T.CylinderGeometry(.04,.04,2.3,12),M(0x9da3a6,.4,.7),10.6+i*2.4,1.15,-7.5);
+  add(new T.CylinderGeometry(.03,.03,22,10),M(0x9da3a6,.4,.7),20.6,2.25,-7.5,0,0,Math.PI/2);
+  add(new T.PlaneGeometry(90,8),M(0x71815f,1),0,2.2,-30);
+ }
+ if(what=='truck'){
+  const W=1.92,paint=M(0xe9ebea,.32,.05,{clearcoat:1,clearcoatRoughness:.12}),blk=M(0x1b1d1f,.7),chr=M(0xc9cdd1,.22,.95),gl=M(0x0f171c,.05,.2,{clearcoat:1});
+  const ex=(pts,d,m,bev=.05)=>{const S=new T.Shape();pts.forEach((p,i)=>i?S.lineTo(...p):S.moveTo(...p));S.closePath();const g=new T.ExtrudeGeometry(S,{depth:d-2*bev,bevelEnabled:true,bevelSize:bev,bevelThickness:bev,bevelSegments:4});g.translate(0,0,-(d-2*bev)/2);return add(g,m)};
+  const arch=(cx,R,n=14)=>[...Array(n+1)].map((_,i)=>{const a=Math.PI-i/n*Math.PI;return[cx+Math.cos(a)*R,.52+Math.sin(a)*R]});
+  // lower body, front at +x
+  ex([[-2.95,.62],...arch(-1.85,.56),...arch(1.95,.56),[2.86,.55],[2.92,.8],[2.9,1.22],[2.7,1.32],[1.1,1.4],[-.95,1.36],[-.95,1.4],[-2.95,1.4]],W,paint);
+  // cab
+  ex([[1.12,1.38],[.45,2.02],[.2,2.08],[-.72,2.08],[-.9,1.98],[-.96,1.38]],W-.26,paint,.07);
+  // side glass, windshield, back glass
+  for(const q of[1,-1]){const z=q*(W/2-.122);const S=(pts)=>{const h=new T.Shape();pts.forEach((p,i)=>i?h.lineTo(...p):h.moveTo(...p));const m=add(new T.ShapeGeometry(h),gl,0,0,z+q*.003);m.material=gl.clone();m.material.side=T.DoubleSide;m.castShadow=false};S([[.93,1.45],[.42,1.93],[.1,1.96],[.1,1.45]]);S([[.02,1.45],[.02,1.96],[-.66,1.96],[-.82,1.45]]);
+   for(const x of[1.04,.06,-.92])box(.012,.72,.01,M(0x9a9d9e,.8),x,1.02,q*(W/2+.001),.003);
+   for(const x of[.2,-.78])box(.17,.035,.03,blk,x,1.2,q*(W/2+.012),.012);
+   box(5.1,.07,.03,blk,.1,.74,q*(W/2+.005),.01);box(.1,.24,.22,blk,.98,1.56,q*(W/2+.13),.04);
+   box(.05,.26,.2,M(0x9c1c1c,.25,0,{clearcoat:1}),-3.0,1.18,q*.82,.02);
+   box(.14,.24,.34,M(0xf3f6f7,.08,.1,{clearcoat:1}),2.95,1.08,q*.76,.04);box(.12,.07,.3,M(0xd88a2a,.3),2.965,.9,q*.76,.02);
+   wheel(1.95,.44,q*.82);wheel(-1.85,.44,q*.82);
+   for(const x of[1.95,-1.85])add(new T.TorusGeometry(.56,.035,10,40,Math.PI),blk,x,.52,q*(W/2+.005));
+   // city door seal
+   add(new T.CircleGeometry(.16,40),M(0x1d4f7c,.5),.52,1.06,q*(W/2+.004),0,q>0?0:Math.PI);add(new T.RingGeometry(.1,.115,40),M(0xffffff,.5),.52,1.06,q*(W/2+.006),0,q>0?0:Math.PI);box(.42,.03,.004,M(0x1d4f7c,.5),.52,.85,q*(W/2+.004),.001)}
+  add(new T.PlaneGeometry(.9,W-.42),gl,.8,1.72,0,-Math.PI/2,-.765,0,s).rotation.set(0,0,0);
+  const ws=s.children.at(-1);ws.geometry=new T.PlaneGeometry(W-.44,.8);ws.position.set(.865,1.70,0);ws.rotation.order='YXZ';ws.rotation.set(-.80,Math.PI/2,0);
+  // bed interior, grille, bumpers
+  box(1.85,.5,W-.3,M(0x202325,.9),-1.94,1.17,0,.02);box(1.8,.02,W-.34,M(0x15171a,.95),-1.95,1.452,0,.005);
+  box(.08,.34,1.12,blk,2.945,1.06,0,.03);for(let i=0;i<4;i++)box(.05,.035,1.04,chr,2.975,.94+i*.08,0,.01);
+  box(.2,.24,1.98,chr,2.98,.66,0,.06);box(.18,.2,1.94,chr,-3.05,.68,0,.05);box(.02,.14,.32,M(0xf1f1ee,.5),3.09,.7,0,.01);box(.02,.14,.32,M(0xf1f1ee,.5),-3.15,.72,0,.01);
+  box(.03,.05,.5,blk,-3.01,1.24,0,.01);box(5.4,.5,1.5,M(0x1a1b1d,.95),0,.72,0,.03);
+  for(let i=0;i<3;i++)box(.1,.05,.12,M(0xd98a2b,.4),.0,2.13,-.3+i*.3,.02);
+ }
+ if(what=='generator'){
+  const y=M(0xe7e4dc,.45,.1,{clearcoat:.4}),blk=M(0x222528,.75),g=M(0x2c3236,.6,.4);
+  box(3.2,1.35,1.35,y,0,1.35,0,.06);box(3.26,.1,1.41,blk,0,2.05,0,.03);box(3.6,.18,1.2,blk,0,.6,0,.03);
+  for(const q of[1,-1]){box(1.05,.95,.03,M(0xdad7ce,.5),-.75,1.35,q*.68,.02);box(1.05,.95,.03,M(0xdad7ce,.5),.42,1.35,q*.68,.02);for(let i=0;i<9;i++)box(.85,.035,.03,blk,.42,1.03+i*.08,q*.7,.01);for(const x of[-.32,.86])box(.05,.16,.05,g,x,1.35,q*.71,.02);wheel(-.35,.36,q*.86,.36,.24);box(1.0,.06,.34,blk,-.35,.78,q*.86,.03);box(.12,.1,.05,M(0xaa2222,.4),-1.62,.62,q*.5,.02)}
+  box(.5,.6,.03,M(0x30363b,.4),1.24,1.55,.68,.02);box(.3,.17,.02,M(0x6f8f86,.2),1.24,1.68,.7,.01);for(let i=0;i<3;i++)add(new T.CylinderGeometry(.03,.03,.03,16),M([0x2f9b52,0xc53a2b,0xd8b12f][i],.4),1.14+i*.1,1.48,.71,Math.PI/2);
+  add(new T.CylinderGeometry(.06,.06,.42,20),g,-1.1,2.3,.2);box(1.5,.1,.12,blk,2.4,.58,0,.02);const a=box(1.2,.08,.1,blk,2.0,.58,.3,.02);a.rotation.y=.42;const b=box(1.2,.08,.1,blk,2.0,.58,-.3,.02);b.rotation.y=-.42;add(new T.CylinderGeometry(.05,.05,.7,16),g,2.8,.4,.14);box(.26,.03,.26,blk,2.8,.04,.14,.01);
+  add(new T.PlaneGeometry(.34,.34),M(0xe2a21b,.6),-1.32,1.6,.694,0,0,Math.PI/4);
+ }
+ if(what=='switches'){
+  for(let k=0;k<5;k++){const Y=.24+k*.47,o=[0,.05,-.04,.03,-.06][k],c=M(0x39424a,.5,.45);box(4.4,.44,2.7,c,o,Y,0,.025);box(4.42,.4,.04,M(0x2a3238,.55,.3),o,Y,1.36,.01);
+   for(let b=0;b<4;b++)for(let i=0;i<6;i++)for(const v of[.09,-.09]){box(.115,.12,.02,M(0x0d1012,.6),o-1.72+b*.86+i*.128,Y+v,1.39,.008);box(.05,.02,.02,M(0xb58f3f,.4,.7),o-1.72+b*.86+i*.128,Y+v+.03,1.395,.004)}
+   for(let i=0;i<4;i++)box(.13,.1,.03,M(0x8d959b,.4,.8),o+1.84+i%2*.16,Y+(i>1?.08:-.08),1.385,.01);
+   box(.2,.03,.01,M(0x7fb3d1,.4),o-2.02,Y+.1,1.385,.004);for(const q of[1,-1])box(.16,.4,.05,M(0x2c343a,.5,.5),o+q*2.27,Y,1.33,.01)}
+ }
+ const c=new T.PerspectiveCamera(fov,4/3,.1,200);c.position.set(...cam);c.lookAt(...look);r.render(s,c);return 1};
+window.ready=1;
+</script>

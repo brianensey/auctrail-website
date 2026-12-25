@@ -101,6 +101,10 @@ p{margin:0}
 .foot nav{display:flex;flex-wrap:wrap;gap:20px}
 .foot a{color:#A9B6C1;text-decoration:none}.foot a:hover{color:#FFFFFF}
 
+/* Front-page animation */
+.tour{max-width:1040px;margin:0 auto}
+.tour video{display:block;width:100%;height:auto;border-radius:16px;background:#070C12}
+.tour figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:#A9B6C1;text-align:center}
 /* Screenshots */
 .shot{margin:0}
 .shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #22415A;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#0D2234}
@@ -137,7 +141,7 @@ p{margin:0}
 
 /* Hardware */
 .ipads{margin-top:36px;gap:36px 28px}
-@media(min-width:761px){.shots2.ipads{grid-template-columns:1fr 1fr}}
+@media(min-width:761px){.shots2{grid-template-columns:1fr 1fr}}
 .shot.ipad img{border:10px solid #05090D;outline:1px solid #35566F;border-radius:24px}
 .shot.ipad figcaption{text-align:left;font-size:15px;padding:0 4px}
 .shot.ipad figcaption b{display:block;margin-bottom:2px;font-size:18px;color:#FFFFFF}

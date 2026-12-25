@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"))
 os.makedirs(OUT, exist_ok=True)
 shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
-# Pictures made for the site. The demo screenshots (shots.py) go in the same folder.
+# Pictures made for the site, app screenshots included (made Dec 24, 2026; no longer taken from the demo on each build).
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
 VER = time.strftime("%Y%m%d%H%M", time.gmtime())  # new on every build, so browsers always fetch the latest styles and pictures
 DEMO = "https://demo.auctrail.com"
@@ -121,7 +121,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
 
 
 def shot(name, caption, alt):
-    """A screenshot from the live demo (made by shots.py into /img/)."""
+    """A real app screenshot with the sample city from the training videos (new-site/img/)."""
     return (f'<figure class="shot"><img src="/img/{name}.jpg?v={VER}" width="1440" height="900" loading="lazy" alt="{alt}">'
             f'<figcaption>{caption}</figcaption></figure>')
 
@@ -152,7 +152,7 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
      "Track surplus property from intake to council approval to disposal. Built for cities, counties and school districts, with approval memos and a full audit trail.",
      "Product", f"""
   <section class="hero">
-    <p class="chip mono">Ticket 26-00062 · Submitted → Approved</p>
+    <p class="chip mono">Ticket 26-00031 · Submitted → Sold</p>
     <h1>Surplus property, from first photo to final sign-off.</h1>
     <p class="lede">Surplus property management software for cities, counties and school districts. Log, approve and close out everything you no longer need, with council-ready memos included.</p>
     <div class="row">
@@ -173,197 +173,24 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
   </section>
 
   <section class="wrap">
-<!-- ===== Auctrail app animation (drop-in block for the front page) ===== -->
-<style>
-.atw{{max-width:1000px;margin:0 auto;padding:0}}
-.atw svg{{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #22415A;box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:"Inter Tight",system-ui,sans-serif}}
-.atw svg *{{transform-box:fill-box}}
-.atw .a{{animation-duration:20s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:ease-in-out}}
-.atw .steps{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}}
-.atw .steps span{{padding:9px 6px;border-radius:999px;border:1px solid #22415A;color:#7F8F9C;font-size:14px;font-weight:500;text-align:center;animation:20s infinite both}}
-.atw .steps b{{color:inherit;font-weight:700;margin-right:4px}}
-.atw .steps span:nth-child(1){{animation-name:p1}}.atw .steps span:nth-child(2){{animation-name:p2}}.atw .steps span:nth-child(3){{animation-name:p3}}.atw .steps span:nth-child(4){{animation-name:p4}}
-@keyframes sA{{0%,24.00%{{opacity:1}}25.25%,100%{{opacity:0}}}}
-.sA{{animation-name:sA}}
-@keyframes sB{{0%,22.75%{{opacity:0}}24.00%,33.00%{{opacity:1}}34.25%,100%{{opacity:0}}}}
-.sB{{animation-name:sB}}
-@keyframes sC{{0%,31.75%{{opacity:0}}33.00%,46.00%{{opacity:1}}47.25%,100%{{opacity:0}}}}
-.sC{{animation-name:sC}}
-@keyframes sD{{0%,44.75%{{opacity:0}}46.00%,60.00%{{opacity:1}}61.25%,100%{{opacity:0}}}}
-.sD{{animation-name:sD}}
-@keyframes sE{{0%,58.75%{{opacity:0}}60.00%,97.00%{{opacity:1}}98.25%,100%{{opacity:0}}}}
-.sE{{animation-name:sE}}
-@keyframes e1{{0%,59.25%{{opacity:0}}60.00%,74.00%{{opacity:1}}74.75%,100%{{opacity:0}}}}
-.e1{{animation-name:e1}}
-@keyframes e2{{0%,73.25%{{opacity:0}}74.00%,97.00%{{opacity:1}}97.75%,100%{{opacity:0}}}}
-.e2{{animation-name:e2}}
-@keyframes ty1{{0%,4.00%{{transform:translateX(0)}}8.00%,100%{{transform:translateX(150px)}}}}
-.ty1{{animation-name:ty1;animation-timing-function:steps(8,end)}}
-@keyframes ty2{{0%,9.00%{{transform:translateX(0)}}14.50%,100%{{transform:translateX(250px)}}}}
-.ty2{{animation-name:ty2;animation-timing-function:steps(22,end)}}
-@keyframes ty3{{0%,49.50%{{transform:translateX(0)}}54.00%,100%{{transform:translateX(120px)}}}}
-.ty3{{animation-name:ty3;animation-timing-function:steps(12,end)}}
-@keyframes fairOn{{0%,16.25%{{opacity:0}}16.50%,24.00%{{opacity:1}}24.25%,100%{{opacity:0}}}}
-.fairOn{{animation-name:fairOn}}
-@keyframes tickC{{0%,37.25%{{opacity:0}}37.50%,46.00%{{opacity:1}}46.25%,100%{{opacity:0}}}}
-.tickC{{animation-name:tickC}}
-@keyframes cnt0{{0%,37.50%{{opacity:1}}37.55%,100%{{opacity:0}}}}
-.cnt0{{animation-name:cnt0}}
-@keyframes cnt1{{0%,37.45%{{opacity:0}}37.50%,46.00%{{opacity:1}}46.05%,100%{{opacity:0}}}}
-.cnt1{{animation-name:cnt1}}
-@keyframes st1{{0%,23.75%{{opacity:0}}24.00%,33.00%{{opacity:1}}33.25%,100%{{opacity:0}}}}
-.st1{{animation-name:st1}}
-@keyframes st3{{0%,59.75%{{opacity:0}}60.00%,74.00%{{opacity:1}}74.25%,100%{{opacity:0}}}}
-.st3{{animation-name:st3}}
-@keyframes st4{{0%,73.75%{{opacity:0}}74.00%,97.00%{{opacity:1}}97.25%,100%{{opacity:0}}}}
-.st4{{animation-name:st4}}
-@keyframes p1{{0%,33.00%{{background:#009A5C;color:#fff;border-color:#009A5C}}34.00%,100%{{background:transparent;color:#7F8F9C;border-color:#22415A}}}}
-@keyframes p2{{0%,32.50%{{background:transparent;color:#7F8F9C;border-color:#22415A}}33.00%,60.00%{{background:#009A5C;color:#fff;border-color:#009A5C}}61.00%,100%{{background:transparent;color:#7F8F9C;border-color:#22415A}}}}
-@keyframes p3{{0%,59.50%{{background:transparent;color:#7F8F9C;border-color:#22415A}}60.00%,74.00%{{background:#009A5C;color:#fff;border-color:#009A5C}}75.00%,100%{{background:transparent;color:#7F8F9C;border-color:#22415A}}}}
-@keyframes p4{{0%,73.50%{{background:transparent;color:#7F8F9C;border-color:#22415A}}74.00%,97.00%{{background:#009A5C;color:#fff;border-color:#009A5C}}98.00%,100%{{background:transparent;color:#7F8F9C;border-color:#22415A}}}}
-@keyframes nav{{0.00%,31.50%{{transform:translateY(0px)}}32.50%,60.00%{{transform:translateY(40px)}}61.00%,100.00%{{transform:translateY(80px)}}}}
-.nav{{animation-name:nav}}
-@keyframes cur{{0.00%{{transform:translate(640px,420px)}}3.50%,8.00%{{transform:translate(420px,206px)}}8.75%,14.50%{{transform:translate(640px,206px)}}16.00%,16.75%{{transform:translate(478px,341px)}}20.50%,22.50%{{transform:translate(636px,430px)}}31.00%,32.50%{{transform:translate(78px,196px)}}36.50%,38.00%{{transform:translate(244px,214px)}}42.00%,43.75%{{transform:translate(844px,470px)}}49.00%,54.00%{{transform:translate(520px,404px)}}56.50%,58.00%{{transform:translate(836px,452px)}}69.50%,71.50%{{transform:translate(866px,96px)}}82.50%,100.00%{{transform:translate(700px,470px)}}}}
-.cur{{animation-name:cur}}
-.cur{{animation-timing-function:cubic-bezier(.45,0,.25,1)}}
-@keyframes clk{{0%{{opacity:0;transform:scale(.3)}}4.90%{{opacity:0;transform:scale(.3)}}5.00%{{opacity:.85;transform:scale(.5)}}6.75%{{opacity:0;transform:scale(1.5)}}6.80%{{opacity:0;transform:scale(.3)}}9.90%{{opacity:0;transform:scale(.3)}}10.00%{{opacity:.85;transform:scale(.5)}}11.75%{{opacity:0;transform:scale(1.5)}}11.80%{{opacity:0;transform:scale(.3)}}16.40%{{opacity:0;transform:scale(.3)}}16.50%{{opacity:.85;transform:scale(.5)}}18.25%{{opacity:0;transform:scale(1.5)}}18.30%{{opacity:0;transform:scale(.3)}}21.90%{{opacity:0;transform:scale(.3)}}22.00%{{opacity:.85;transform:scale(.5)}}23.75%{{opacity:0;transform:scale(1.5)}}23.80%{{opacity:0;transform:scale(.3)}}31.90%{{opacity:0;transform:scale(.3)}}32.00%{{opacity:.85;transform:scale(.5)}}33.75%{{opacity:0;transform:scale(1.5)}}33.80%{{opacity:0;transform:scale(.3)}}37.40%{{opacity:0;transform:scale(.3)}}37.50%{{opacity:.85;transform:scale(.5)}}39.25%{{opacity:0;transform:scale(1.5)}}39.30%{{opacity:0;transform:scale(.3)}}42.90%{{opacity:0;transform:scale(.3)}}43.00%{{opacity:.85;transform:scale(.5)}}44.75%{{opacity:0;transform:scale(1.5)}}44.80%{{opacity:0;transform:scale(.3)}}49.90%{{opacity:0;transform:scale(.3)}}50.00%{{opacity:.85;transform:scale(.5)}}51.75%{{opacity:0;transform:scale(1.5)}}51.80%{{opacity:0;transform:scale(.3)}}57.40%{{opacity:0;transform:scale(.3)}}57.50%{{opacity:.85;transform:scale(.5)}}59.25%{{opacity:0;transform:scale(1.5)}}59.30%{{opacity:0;transform:scale(.3)}}70.90%{{opacity:0;transform:scale(.3)}}71.00%{{opacity:.85;transform:scale(.5)}}72.75%{{opacity:0;transform:scale(1.5)}}72.80%{{opacity:0;transform:scale(.3)}}100%{{opacity:0}}}}.clk{{animation-name:clk;transform-origin:50% 50%}}
-@media(max-width:600px){{.atw{{padding:0}}.atw .steps{{grid-template-columns:repeat(2,minmax(0,1fr))}}.atw .steps span{{font-size:13px}}}}
-@media (prefers-reduced-motion:reduce){{.atw .sA,.atw .sB,.atw .sC,.atw .sD,.atw .e1,.atw .cur{{opacity:0}}.atw .sE,.atw .e2{{opacity:1}}}}
-</style>
-<figure class="atw" aria-label="Animation: an item is entered in Auctrail, put on an approval memo, approved by council and closed out at auction">
-<svg viewBox="0 0 960 560" role="img" aria-hidden="true">
-<style>
-.lb{{font-size:10.5px;fill:#A9B6C1;font-weight:500}} .val{{font-size:12px;fill:#E8EEF3}} .in{{fill:#0B1824;stroke:#2A4258}}
-.card{{fill:#111F2C;stroke:#22384C}} .ct{{font-size:13px;font-weight:600;fill:#2FBF7F}} .h1{{font-size:22px;font-weight:700;fill:#A9CBEF}}
-.sm{{font-size:11px;fill:#8FA0AE}} .crumb{{font-size:10.5px;fill:#8FA0AE}} .th text{{font-size:10px;fill:#8FA0AE;font-weight:600}}
-.td{{font-size:11.5px;fill:#E8EEF3}} .ln{{stroke:#1C3043}}
-</style>
-<rect width="960" height="560" fill="#0B141D"/>
-<rect width="960" height="34" fill="#13212E"/><circle cx="18" cy="17" r="4.5" fill="#35566F"/><circle cx="33" cy="17" r="4.5" fill="#35566F"/><circle cx="48" cy="17" r="4.5" fill="#35566F"/><rect x="330" y="9" width="300" height="16" rx="8" fill="#0B1824"/><text x="480" y="21" fill="#7F8F9C" font-size="9.5" text-anchor="middle">app.auctrail.com</text><rect x="196" y="40" width="240" height="0" /><rect y="34" width="176" height="526" fill="#0E1A26"/><line x1="176" y1="34" x2="176" y2="560" stroke="#1A2E40"/><text x="20" y="72" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="21">auctrail<tspan fill="#009A5C">.</tspan></text><g class="a nav"><rect x="10" y="140" width="156" height="32" rx="7" fill="#12283A"/><rect x="10" y="140" width="3" height="32" fill="#009A5C"/></g><rect x="26" y="109" width="13" height="13" rx="3" fill="none" stroke="#8FA0AE" stroke-width="1.4"/><text x="50" y="120" font-size="13" font-weight="500" fill="#C9D4DD">Home</text><rect x="26" y="149" width="13" height="13" rx="3" fill="none" stroke="#8FA0AE" stroke-width="1.4"/><text x="50" y="160" font-size="13" font-weight="500" fill="#C9D4DD">Intake</text><rect x="26" y="189" width="13" height="13" rx="3" fill="none" stroke="#8FA0AE" stroke-width="1.4"/><text x="50" y="200" font-size="13" font-weight="500" fill="#C9D4DD">Approvals</text><rect x="26" y="229" width="13" height="13" rx="3" fill="none" stroke="#8FA0AE" stroke-width="1.4"/><text x="50" y="240" font-size="13" font-weight="500" fill="#C9D4DD">Assets</text><rect x="26" y="269" width="13" height="13" rx="3" fill="none" stroke="#8FA0AE" stroke-width="1.4"/><text x="50" y="280" font-size="13" font-weight="500" fill="#C9D4DD">Close out</text><rect x="26" y="309" width="13" height="13" rx="3" fill="none" stroke="#8FA0AE" stroke-width="1.4"/><text x="50" y="320" font-size="13" font-weight="500" fill="#C9D4DD">Reports</text><rect x="26" y="349" width="13" height="13" rx="3" fill="none" stroke="#8FA0AE" stroke-width="1.4"/><text x="50" y="360" font-size="13" font-weight="500" fill="#C9D4DD">Settings</text><rect x="12" y="508" width="152" height="40" rx="8" fill="#0B1824" stroke="#1F3548"/><circle cx="32" cy="528" r="10" fill="#1E4A7A"/><text x="32" y="531.5" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="48" y="525" font-size="11" font-weight="600" fill="#E8EEF3">Brian Ensey</text><text x="48" y="538" font-size="9.5" fill="#7F8F9C">Tryon City</text>
-<g class="a sA"><text x="228" y="62" class="crumb">← Home</text>
-<text x="228" y="92" class="h1">New item</text>
-<text x="228" y="112" class="sm">Log an item a department no longer needs. Required fields are marked *.</text>
-<rect x="806" y="72" width="106" height="26" rx="6" fill="#1D3247"/><text x="859" y="89" font-size="10" fill="#E8EEF3" text-anchor="middle">Import from Excel</text>
-<line x1="228" y1="124" x2="912" y2="124" stroke="#4E7FA8" stroke-width="1.5"/>
-<rect x="228" y="138" width="456" height="350" rx="10" class="card"/>
-<text x="244" y="164" class="ct">The item</text>
-<text x="244" y="182" class="lb">Asset tag number *</text><rect x="244" y="190" width="206" height="34" rx="7" class="in"/><clipPath id="c244190"><rect x="245" y="191" width="204" height="32" rx="7"/></clipPath><g clip-path="url(#c244190)"><text x="256" y="212" class="val">PW-01482</text><rect class="a ty1" x="254" y="195" width="206" height="24" fill="#0B1824"/></g>
-<text x="462" y="182" class="lb">Item name *</text><rect x="462" y="190" width="206" height="34" rx="7" class="in"/><clipPath id="c462190"><rect x="463" y="191" width="204" height="32" rx="7"/></clipPath><g clip-path="url(#c462190)"><text x="474" y="212" class="val">2014 Ford F-250 pickup</text><rect class="a ty2" x="472" y="195" width="206" height="24" fill="#0B1824"/></g>
-<text x="244" y="240" font-size="9.5" fill="#7F8F9C">A ticket number (like 26-00001) is added when you save.</text>
-<text x="244" y="266" class="lb">Category *</text><rect x="244" y="274" width="140" height="34" rx="7" class="in"/><clipPath id="c244274"><rect x="245" y="275" width="138" height="32" rx="7"/></clipPath><g clip-path="url(#c244274)"><text x="256" y="296" class="val">Vehicles</text></g>
-<text x="396" y="266" class="lb">Quantity *</text><rect x="396" y="274" width="120" height="34" rx="7" class="in"/><clipPath id="c396274"><rect x="397" y="275" width="118" height="32" rx="7"/></clipPath><g clip-path="url(#c396274)"><text x="408" y="296" class="val">1</text></g>
-<text x="528" y="266" class="lb">Serial number or VIN</text><rect x="528" y="274" width="140" height="34" rx="7" class="in"/>
-<text x="244" y="328" class="lb">Condition *</text>
-<g font-size="10.5" text-anchor="middle">
-<rect x="244" y="334" width="46" height="24" rx="5" fill="#1D3247"/><text x="267" y="350" fill="#E8EEF3">Good</text>
-<rect x="296" y="334" width="40" height="24" rx="5" fill="#1D3247"/><text x="316" y="350" fill="#E8EEF3">Fair</text>
-<rect x="342" y="334" width="42" height="24" rx="5" fill="#1D3247"/><text x="363" y="350" fill="#E8EEF3">Poor</text>
-<rect x="390" y="334" width="54" height="24" rx="5" fill="#1D3247"/><text x="417" y="350" fill="#E8EEF3">Broken</text>
-<g class="a fairOn"><rect x="296" y="334" width="40" height="24" rx="5" fill="#2A5D8F"/><text x="316" y="350" fill="#fff" font-weight="600">Fair</text></g>
-</g>
-<text x="244" y="384" class="lb">Department *</text><rect x="244" y="392" width="206" height="34" rx="7" class="in"/><clipPath id="c244392"><rect x="245" y="393" width="204" height="32" rx="7"/></clipPath><g clip-path="url(#c244392)"><text x="256" y="414" class="val">Public Works</text></g>
-<text x="462" y="384" class="lb">Current location *</text><rect x="462" y="392" width="206" height="34" rx="7" class="in"/><clipPath id="c462392"><rect x="463" y="393" width="204" height="32" rx="7"/></clipPath><g clip-path="url(#c462392)"><text x="474" y="414" class="val">City yard</text></g>
-<rect x="586" y="442" width="82" height="30" rx="6" fill="#009A5C"/><text x="627" y="461" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">Save item</text>
-<rect x="700" y="138" width="212" height="196" rx="10" class="card"/>
-<text x="716" y="164" class="ct">What happens next</text>
-<g font-size="10.5" fill="#C9D4DD">
-<circle cx="724" cy="190" r="8" fill="#2A5D8F"/><text x="724" y="193.5" font-size="9" fill="#fff" text-anchor="middle">1</text><text x="740" y="194"><tspan font-weight="700" fill="#E8EEF3">Submitted</tspan> – you’re here</text>
-<circle cx="724" cy="222" r="8" fill="none" stroke="#4E6A82"/><text x="724" y="225.5" font-size="9" text-anchor="middle">2</text><text x="740" y="219"><tspan font-weight="700" fill="#E8EEF3">Pending</tspan> – a manager puts</text><text x="740" y="232">it on a memo sent to council</text>
-<circle cx="724" cy="258" r="8" fill="none" stroke="#4E6A82"/><text x="724" y="261.5" font-size="9" text-anchor="middle">3</text><text x="740" y="255"><tspan font-weight="700" fill="#E8EEF3">Approved</tspan> – council said yes;</text><text x="740" y="268">the memo is attached</text>
-<circle cx="724" cy="294" r="8" fill="none" stroke="#4E6A82"/><text x="724" y="297.5" font-size="9" text-anchor="middle">4</text><text x="740" y="291"><tspan font-weight="700" fill="#E8EEF3">Closed</tspan> – it’s gone; the item</text><text x="740" y="304">shows how it left</text>
-</g></g>
-<g class="a sB"><text x="228" y="62" class="crumb">← Assets</text>
-<text x="228" y="92" class="h1">2014 Ford F-250 pickup</text><rect x="500" y="76" width="66" height="18" rx="4" fill="#1D3A5C"/><text x="533" y="89" font-size="10.5" font-weight="600" fill="#9CC6F0" text-anchor="middle">Submitted</text>
-<text x="228" y="112" class="sm">Ticket 26-00063 · tag PW-01482 · Public Works · added by Brian Ensey</text>
-<line x1="228" y1="124" x2="912" y2="124" stroke="#4E7FA8" stroke-width="1.5"/>
-<rect x="228" y="136" width="684" height="62" rx="10" class="card"/><line x1="312" y1="158" x2="468" y2="158" stroke="#35566F" stroke-width="2"/><circle cx="300" cy="158" r="11" fill="#009A5C"/><text x="300" y="162" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="300" y="186" font-size="10.5" fill="#E8EEF3" font-weight="600" text-anchor="middle">Submitted</text><line x1="492" y1="158" x2="648" y2="158" stroke="#35566F" stroke-width="2"/><circle cx="480" cy="158" r="10" fill="none" stroke="#35566F" stroke-width="1.5"/><text x="480" y="162" font-size="10" fill="#7F8F9C" text-anchor="middle">2</text><text x="480" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Pending</text><line x1="672" y1="158" x2="828" y2="158" stroke="#35566F" stroke-width="2"/><circle cx="660" cy="158" r="10" fill="none" stroke="#35566F" stroke-width="1.5"/><text x="660" y="162" font-size="10" fill="#7F8F9C" text-anchor="middle">3</text><text x="660" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Approved</text><circle cx="840" cy="158" r="10" fill="none" stroke="#35566F" stroke-width="1.5"/><text x="840" y="162" font-size="10" fill="#7F8F9C" text-anchor="middle">4</text><text x="840" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Closed</text><rect x="228" y="210" width="440" height="130" rx="10" class="card"/>
-<text x="244" y="236" class="ct">Details</text>
-<text x="244" y="262" class="lb">Category</text><text x="244" y="278" class="val">Vehicles</text>
-<text x="390" y="262" class="lb">Condition</text><text x="390" y="278" class="val">Fair</text>
-<text x="520" y="262" class="lb">Quantity</text><text x="520" y="278" class="val">1</text>
-<text x="244" y="306" class="lb">Department</text><text x="244" y="322" class="val">Public Works</text>
-<text x="390" y="306" class="lb">Location</text><text x="390" y="322" class="val">City yard</text><rect x="684" y="210" width="228" height="74" rx="10" class="card"/><text x="700" y="236" class="ct">History</text><circle cx="710" cy="262" r="9" fill="#1E4A7A"/><text x="710" y="265.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="726" y="261" font-size="10.5" font-weight="600" fill="#E8EEF3">Submitted</text><text x="726" y="274" font-size="9.5" fill="#7F8F9C">Brian Ensey · Dec 20</text></g>
-<g class="a sC"><text x="228" y="62" class="crumb">← Approvals</text>
-<text x="228" y="92" class="h1">New approval memo</text>
-<text x="228" y="112" class="sm">Tick the items to put before council or your approval department.</text>
-<line x1="228" y1="124" x2="912" y2="124" stroke="#4E7FA8" stroke-width="1.5"/>
-<rect x="228" y="140" width="684" height="300" rx="10" class="card"/>
-<g class="th"><text x="270" y="164">Qty</text><text x="306" y="164">Item</text><text x="560" y="164">Ticket · tag</text><text x="660" y="164">Department</text><text x="760" y="164">Condition</text><text x="840" y="164">Status</text></g>
-<line x1="228" y1="174" x2="912" y2="174" class="ln"/><rect x="238" y="193" width="13" height="13" rx="3" fill="#0B1824" stroke="#4E6A82"/>
-<text x="270" y="204" class="td">1</text><text x="306" y="204" class="td">2009 International 7400 dump truck</text>
-<text x="560" y="199" class="td">26-00035</text><text x="560" y="213" font-size="9.5" fill="#7F8F9C">PW-00961</text>
-<text x="660" y="204" class="td">Public Works</text><text x="760" y="204" class="td">Poor</text><rect x="840" y="191" width="66" height="18" rx="4" fill="#1D3A5C"/><text x="873" y="204" font-size="10.5" font-weight="600" fill="#9CC6F0" text-anchor="middle">Submitted</text>
-<line x1="228" y1="226" x2="912" y2="226" class="ln"/><rect x="238" y="245" width="13" height="13" rx="3" fill="#0B1824" stroke="#4E6A82"/>
-<text x="270" y="256" class="td">1</text><text x="306" y="256" class="td">Bobcat S650 skid steer loader</text>
-<text x="560" y="251" class="td">26-00040</text><text x="560" y="265" font-size="9.5" fill="#7F8F9C">PW-01290</text>
-<text x="660" y="256" class="td">Public Works</text><text x="760" y="256" class="td">Good</text><rect x="840" y="243" width="66" height="18" rx="4" fill="#1D3A5C"/><text x="873" y="256" font-size="10.5" font-weight="600" fill="#9CC6F0" text-anchor="middle">Submitted</text>
-<line x1="228" y1="278" x2="912" y2="278" class="ln"/><rect x="238" y="297" width="13" height="13" rx="3" fill="#0B1824" stroke="#4E6A82"/>
-<text x="270" y="308" class="td">1</text><text x="306" y="308" class="td">2014 Ford F-250 pickup</text>
-<text x="560" y="303" class="td">26-00063</text><text x="560" y="317" font-size="9.5" fill="#7F8F9C">PW-01482</text>
-<text x="660" y="308" class="td">Public Works</text><text x="760" y="308" class="td">Fair</text><rect x="840" y="295" width="66" height="18" rx="4" fill="#1D3A5C"/><text x="873" y="308" font-size="10.5" font-weight="600" fill="#9CC6F0" text-anchor="middle">Submitted</text>
-<line x1="228" y1="330" x2="912" y2="330" class="ln"/><g class="a tickC"><rect x="228" y="279" width="684" height="50" fill="#2F7BEA" opacity=".10"/><rect x="238" y="297" width="13" height="13" rx="3" fill="#2F7BEA"/><path d="M241 303.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><rect x="238" y="349" width="13" height="13" rx="3" fill="#0B1824" stroke="#4E6A82"/>
-<text x="270" y="360" class="td">1</text><text x="306" y="360" class="td">HON 4-drawer file cabinets</text>
-<text x="560" y="355" class="td">26-00053</text><text x="560" y="369" font-size="9.5" fill="#7F8F9C">PW-01351</text>
-<text x="660" y="360" class="td">Public Works</text><text x="760" y="360" class="td">Good</text><rect x="840" y="347" width="66" height="18" rx="4" fill="#1D3A5C"/><text x="873" y="360" font-size="10.5" font-weight="600" fill="#9CC6F0" text-anchor="middle">Submitted</text>
-<line x1="228" y1="382" x2="912" y2="382" class="ln"/><rect x="238" y="401" width="13" height="13" rx="3" fill="#0B1824" stroke="#4E6A82"/>
-<text x="270" y="412" class="td">1</text><text x="306" y="412" class="td">Steelcase Leap office chairs</text>
-<text x="560" y="407" class="td">26-00052</text><text x="560" y="421" font-size="9.5" fill="#7F8F9C">PW-01350</text>
-<text x="660" y="412" class="td">Public Works</text><text x="760" y="412" class="td">Fair</text><rect x="840" y="399" width="66" height="18" rx="4" fill="#1D3A5C"/><text x="873" y="412" font-size="10.5" font-weight="600" fill="#9CC6F0" text-anchor="middle">Submitted</text>
-<line x1="228" y1="434" x2="912" y2="434" class="ln"/><g class="a cnt0"><text x="228" y="474" class="sm">0 of 24 items selected</text></g>
-<g class="a cnt1"><text x="228" y="474" class="sm" fill="#E8EEF3">1 of 24 items selected</text></g>
-<rect x="804" y="456" width="108" height="30" rx="6" fill="#2A5D8F"/><text x="858" y="475" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">Create memo</text></g>
-<g class="a sD"><text x="228" y="62" class="crumb">← Approvals</text>
-<text x="228" y="92" class="h1">Memo 2026-03</text><rect x="398" y="76" width="53" height="18" rx="4" fill="#3A2E12"/><text x="424" y="89" font-size="10.5" font-weight="600" fill="#F2C35E" text-anchor="middle">Pending</text>
-<text x="228" y="112" class="sm">1 item · created Dec 20, 2026 by Brian Ensey</text>
-<line x1="228" y1="124" x2="912" y2="124" stroke="#4E7FA8" stroke-width="1.5"/>
-<rect x="228" y="138" width="684" height="52" rx="10" class="card"/>
-<rect x="244" y="150" width="90" height="28" rx="6" fill="#2A5D8F"/><text x="289" y="168" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">Email Sign</text>
-<rect x="342" y="150" width="58" height="28" rx="6" fill="#1D3247"/><text x="371" y="168" font-size="11" fill="#E8EEF3" text-anchor="middle">Print</text>
-<rect x="408" y="150" width="80" height="28" rx="6" fill="#1D3247"/><text x="448" y="168" font-size="11" fill="#E8EEF3" text-anchor="middle">Save PDF</text>
-<rect x="228" y="204" width="684" height="282" rx="10" class="card"/>
-<text x="244" y="230" class="ct">Record council’s decision</text>
-<text x="244" y="250" class="sm">Ticked items move to Approved, with this memo attached to each.</text>
-<g class="th"><text x="244" y="280">Approved</text><text x="330" y="280">Item</text><text x="640" y="280">Department</text></g>
-<line x1="228" y1="290" x2="912" y2="290" class="ln"/>
-<rect x="264" y="306" width="13" height="13" rx="3" fill="#2F7BEA"/><path d="M267 312.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<text x="330" y="312" class="td">2014 Ford F-250 pickup</text><text x="330" y="326" font-size="9.5" fill="#7F8F9C">Ticket 26-00063 · tag PW-01482</text>
-<text x="640" y="318" class="td">Public Works</text>
-<line x1="228" y1="340" x2="912" y2="340" class="ln"/>
-<text x="244" y="372" class="lb">Approved by *</text><rect x="244" y="380" width="340" height="34" rx="7" class="in"/><clipPath id="c244380"><rect x="245" y="381" width="338" height="32" rx="7"/></clipPath><g clip-path="url(#c244380)"><text x="256" y="402" class="val">City Council</text><rect class="a ty3" x="254" y="385" width="340" height="24" fill="#0B1824"/></g>
-<rect x="770" y="438" width="126" height="30" rx="6" fill="#009A5C"/><text x="833" y="457" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">Record decision</text></g>
-<g class="a sE"><g class="a e1"><text x="228" y="62" class="crumb">← Assets</text>
-<text x="228" y="92" class="h1">2014 Ford F-250 pickup</text><rect x="500" y="76" width="59" height="18" rx="4" fill="#0E3B2A"/><text x="530" y="89" font-size="10.5" font-weight="600" fill="#4FD39A" text-anchor="middle">Approved</text>
-<text x="228" y="112" class="sm">Ticket 26-00063 · tag PW-01482 · Public Works · added by Brian Ensey</text>
-<line x1="228" y1="124" x2="912" y2="124" stroke="#4E7FA8" stroke-width="1.5"/>
-<rect x="228" y="136" width="684" height="62" rx="10" class="card"/><line x1="312" y1="158" x2="468" y2="158" stroke="#009A5C" stroke-width="2"/><circle cx="300" cy="158" r="11" fill="#009A5C"/><path d="M295 158l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="300" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Submitted</text><line x1="492" y1="158" x2="648" y2="158" stroke="#009A5C" stroke-width="2"/><circle cx="480" cy="158" r="11" fill="#009A5C"/><path d="M475 158l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="480" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Pending</text><line x1="672" y1="158" x2="828" y2="158" stroke="#35566F" stroke-width="2"/><circle cx="660" cy="158" r="11" fill="#009A5C"/><text x="660" y="162" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="660" y="186" font-size="10.5" fill="#E8EEF3" font-weight="600" text-anchor="middle">Approved</text><circle cx="840" cy="158" r="10" fill="none" stroke="#35566F" stroke-width="1.5"/><text x="840" y="162" font-size="10" fill="#7F8F9C" text-anchor="middle">4</text><text x="840" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Closed</text><rect x="808" y="80" width="104" height="28" rx="6" fill="#2A5D8F"/><text x="860" y="98" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">Close item</text><rect x="228" y="210" width="440" height="32" rx="8" fill="#0E3B2A"/><text x="244" y="230" font-size="11.5" fill="#4FD39A">Approved for surplus on <tspan font-weight="700" text-decoration="underline">memo 2026-03</tspan> · City Council</text><rect x="228" y="256" width="440" height="130" rx="10" class="card"/>
-<text x="244" y="282" class="ct">Details</text>
-<text x="244" y="308" class="lb">Category</text><text x="244" y="324" class="val">Vehicles</text>
-<text x="390" y="308" class="lb">Condition</text><text x="390" y="324" class="val">Fair</text>
-<text x="520" y="308" class="lb">Quantity</text><text x="520" y="324" class="val">1</text>
-<text x="244" y="352" class="lb">Department</text><text x="244" y="368" class="val">Public Works</text>
-<text x="390" y="352" class="lb">Location</text><text x="390" y="368" class="val">City yard</text><rect x="684" y="210" width="228" height="142" rx="10" class="card"/><text x="700" y="236" class="ct">History</text><circle cx="710" cy="262" r="9" fill="#1E4A7A"/><text x="710" y="265.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="726" y="261" font-size="10.5" font-weight="600" fill="#E8EEF3">Approved for surplus</text><text x="726" y="274" font-size="9.5" fill="#7F8F9C">Brian Ensey · Dec 20</text><circle cx="710" cy="296" r="9" fill="#1E4A7A"/><text x="710" y="299.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="726" y="295" font-size="10.5" font-weight="600" fill="#E8EEF3">Added to approval memo 2026-03</text><text x="726" y="308" font-size="9.5" fill="#7F8F9C">Brian Ensey · Dec 20</text><circle cx="710" cy="330" r="9" fill="#1E4A7A"/><text x="710" y="333.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="726" y="329" font-size="10.5" font-weight="600" fill="#E8EEF3">Submitted</text><text x="726" y="342" font-size="9.5" fill="#7F8F9C">Brian Ensey · Dec 20</text></g><g class="a e2"><text x="228" y="62" class="crumb">← Assets</text>
-<text x="228" y="92" class="h1">2014 Ford F-250 pickup</text><rect x="500" y="76" width="46" height="18" rx="4" fill="#2E343A"/><text x="523" y="89" font-size="10.5" font-weight="600" fill="#D5DCE2" text-anchor="middle">Closed</text>
-<text x="228" y="112" class="sm">Ticket 26-00063 · tag PW-01482 · Public Works · added by Brian Ensey</text>
-<line x1="228" y1="124" x2="912" y2="124" stroke="#4E7FA8" stroke-width="1.5"/>
-<rect x="228" y="136" width="684" height="62" rx="10" class="card"/><line x1="312" y1="158" x2="468" y2="158" stroke="#009A5C" stroke-width="2"/><circle cx="300" cy="158" r="11" fill="#009A5C"/><path d="M295 158l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="300" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Submitted</text><line x1="492" y1="158" x2="648" y2="158" stroke="#009A5C" stroke-width="2"/><circle cx="480" cy="158" r="11" fill="#009A5C"/><path d="M475 158l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="480" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Pending</text><line x1="672" y1="158" x2="828" y2="158" stroke="#009A5C" stroke-width="2"/><circle cx="660" cy="158" r="11" fill="#009A5C"/><path d="M655 158l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="660" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Approved</text><circle cx="840" cy="158" r="11" fill="#009A5C"/><path d="M835 158l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="840" y="186" font-size="10.5" fill="#7F8F9C" font-weight="400" text-anchor="middle">Closed</text><rect x="228" y="210" width="440" height="96" rx="10" class="card"/>
-<text x="244" y="234" class="ct">Closed · how it left</text><rect x="610" y="221" width="53" height="18" rx="4" fill="#0E3B2A"/><text x="636" y="234" font-size="10.5" font-weight="600" fill="#4FD39A" text-anchor="middle">Auction</text>
-<text x="244" y="258" class="lb">Date left</text><text x="244" y="276" class="val">Dec 20, 2026</text>
-<text x="390" y="258" class="lb">Sale price</text><text x="390" y="276" class="val">$8,450.00</text>
-<text x="520" y="258" class="lb">Recorded by</text><text x="520" y="276" class="val">Brian Ensey</text><rect x="684" y="210" width="228" height="176" rx="10" class="card"/><text x="700" y="236" class="ct">History</text><circle cx="710" cy="262" r="9" fill="#1E4A7A"/><text x="710" y="265.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="726" y="261" font-size="10.5" font-weight="600" fill="#E8EEF3">Closed: Auction</text><text x="726" y="274" font-size="9.5" fill="#7F8F9C">Brian Ensey · Dec 20</text><circle cx="710" cy="296" r="9" fill="#1E4A7A"/><text x="710" y="299.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="726" y="295" font-size="10.5" font-weight="600" fill="#E8EEF3">Approved for surplus</text><text x="726" y="308" font-size="9.5" fill="#7F8F9C">Brian Ensey · Dec 20</text><circle cx="710" cy="330" r="9" fill="#1E4A7A"/><text x="710" y="333.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="726" y="329" font-size="10.5" font-weight="600" fill="#E8EEF3">Added to approval memo 2026-03</text><text x="726" y="342" font-size="9.5" fill="#7F8F9C">Brian Ensey · Dec 20</text><circle cx="710" cy="364" r="9" fill="#1E4A7A"/><text x="710" y="367.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">BE</text><text x="726" y="363" font-size="10.5" font-weight="600" fill="#E8EEF3">Submitted</text><text x="726" y="376" font-size="9.5" fill="#7F8F9C">Brian Ensey · Dec 20</text></g></g>
-<g class="a cur"><circle class="a clk" cx="0" cy="0" r="15" fill="#009A5C"/><path d="M0 0v19l4.6-4.4 3.8 8.4 3.6-1.6-3.8-8.3H14z" fill="#fff" stroke="#0A2239" stroke-width="1.4" stroke-linejoin="round"/></g>
-</svg>
-<div class="steps"><span><b>1</b>Enter it</span><span><b>2</b>Memo to council</span><span><b>3</b>Approved</span><span><b>4</b>Closed out</span></div>
-<figcaption style="margin-top:12px;font-size:14px;line-height:1.5;color:#A9B6C1;text-align:center">An item from entry to close-out: entered, put on a memo, approved by council, sold at auction. Sample city.</figcaption>
+<!-- Front-page animation: real Auctrail screens of one truck, from Submitted to Sold (Dec 24, 2026). Silent. -->
+<figure class="tour">
+<video id="tour" autoplay muted loop playsinline preload="metadata" width="1280" height="808" poster="/img/front-page.jpg?v={VER}" aria-label="Animation of real Auctrail screens: a truck is submitted, reviewed, signed for by the Approval Officer, checked in and sold at auction"><source src="/img/front-page.mp4?v={VER}" type="video/mp4"></video>
+<figcaption>One truck, from first entry to final sale. Real Auctrail screens with a sample city.</figcaption>
 </figure>
-<!-- ===== end of animation block ===== -->
+<script>
+(function(){{var v=document.getElementById("tour");if(matchMedia("(prefers-reduced-motion: reduce)").matches){{v.removeAttribute("autoplay");v.controls=true;v.pause();}}}})();
+</script>
   </section>
 
   <section class="wrap">
     <h2>See it in action</h2>
-    <p class="sub">Real screens from the demo. <a href="{DEMO}" target="_blank" rel="noopener">Open it yourself</a>: the sample city is already filled in.</p>
+    <p class="sub">Real screens with a sample city. <a href="{DEMO}" target="_blank" rel="noopener">Open the demo yourself</a>: it’s already filled in.</p>
     <div class="shots2" style="margin-top:32px">
       {shot("assets", "Assets: every item, filtered by stage, with ticket numbers and departments.", "Auctrail assets list")}
       {shot("item", "An item’s page: details, approval, how it left and its full history.", "Auctrail item page with history")}
+      {shot("sign", "Your Approval Officer looks over each item and signs, with no account needed.", "Auctrail approval memo page with item photos and Approve buttons")}
+      {shot("dashboard", "Home: how many items are in each stage, and what just happened.", "Auctrail Home page")}
     </div>
   </section>
 
@@ -378,7 +205,7 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
 
   <section class="wrap">
     <div class="next">
-      <a href="/how-it-works/"><h3>How it works</h3><p>Four stages, your approval rule, and council memos in one click.</p><span class="go">How it works →</span></a>
+      <a href="/how-it-works/"><h3>How it works</h3><p>Five stages, your approval rule, and approval memos in one click.</p><span class="go">How it works →</span></a>
       <a href="/security/"><h3>Security</h3><p>Department walls, a full audit trail and encrypted nightly backups.</p><span class="go">Security →</span></a>
       <a href="/contact/"><h3>Contact</h3><p>Ask a question about Auctrail for your agency.</p><span class="go">Contact →</span></a>
     </div>
@@ -396,36 +223,39 @@ BELL = icon('<g transform="translate(-6)"><path d="M32 5v5M14 46c4-4 5-9 5-18a13
 
 # ---------- How it works ----------
 page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout | Auctrail",
-     "Replace paper disposal forms. Staff submit surplus items, council approves them on one memo, and each record shows how the item was sold, donated or scrapped.",
+     "Replace paper disposal forms. Departments submit surplus items, one memo approves them, and each record shows how the item was sold, donated or scrapped.",
      "How it works", f"""
   <section class="pagehead">
     <h1>Built around how councils actually approve surplus.</h1>
-    <p class="lede">Set your rule once: a memo for every item, a memo only above a dollar amount, or direct approval. Auctrail does the paperwork from there.</p>
+    <p class="lede">Set your rule once: a memo for every item, a memo only above a dollar amount, or internal approval. Auctrail does the paperwork from there.</p>
   </section>
 
   <section class="wrap split">
     <div>
-      <h2>Four stages. One ticket number.</h2>
+      <h2>Five stages. One ticket number.</h2>
       <p class="sub">Every item gets a permanent ticket number the moment it’s logged, and keeps it until the day it leaves.</p>
       <ol class="stages">
-        <li><b>Submitted</b> Staff log the item with photos, condition, location and why it’s surplus.</li>
-        <li><b>Pending</b> A manager adds it to an approval memo for council.</li>
-        <li><b>Approved</b> Council declares it surplus, and the memo stays attached to the item.</li>
-        <li><b>Closed</b> It’s gone, and the disposal record shows exactly how it left.</li>
+        <li><b>Submitted</b> A department logs the item with photos, condition, location and why it’s surplus.</li>
+        <li><b>Pending</b> The Surplus Manager reviews it and puts it on an approval memo.</li>
+        <li><b>Approved</b> Your Approval Officer signs, digitally or on paper, and the memo stays attached to the item.</li>
+        <li><b>Received</b> The item is brought in and checked in, so you know what’s really in the yard.</li>
+        <li><b>Sold / Closed</b> It’s gone, and the record shows how it left and what it brought in.</li>
       </ol>
     </div>
     <div class="cards">
-      <div class="card">{MEMO}<h3>Memo in one click</h3><p>Print it, save a PDF, email it, or sign it digitally.</p></div>
-      <div class="card">{SIGN}<h3>One sign-off approves the batch</h3><p>A signed memo approves every item on it and tells the right people.</p></div>
+      <div class="card">{MEMO}<h3>Memo in one click</h3><p>Auctrail writes the letter with your seal and wording. Email it, print it or save the PDF.</p></div>
+      <div class="card">{SIGN}<h3>One signature, many items</h3><p>Your Approval Officer approves or turns down each item, then signs with a typed name and an emailed code. No account needed.</p></div>
       <div class="card">{SCAN}<h3>Scan the tag, open the record</h3><p>QR asset tags link straight to the item on an iPad or iPhone. See our <a href="/hardware/">recommended hardware</a>.</p></div>
-      <div class="card">{BELL}<h3>Alerts that don’t flood</h3><p>Managers hear about new items, staff hear when theirs move. Grouped every few minutes, and anyone can switch them off.</p></div>
+      <div class="card">{BELL}<h3>Alerts that don’t flood</h3><p>The Surplus Manager hears about new items, and departments hear when theirs move. Alerts are grouped every few minutes.</p></div>
     </div>
   </section>
 
   <section class="wrap">
     <div class="shots2">
-      {shot("intake", "Log an item in a minute: photos, condition, location and why it’s surplus.", "Auctrail new item form")}
-      {shot("dispositions", "Close it out: how each item left, who got it and what it brought in.", "Auctrail dispositions page")}
+      {shot("intake", "Log an item: the VIN fills in a vehicle’s year, make and model.", "Auctrail new item form with a truck filled in")}
+      {shot("approvals", "Review what departments submitted, then send it to be signed.", "Auctrail approvals page")}
+      {shot("received", "Check in approved items when they arrive.", "Auctrail received page")}
+      {shot("dispositions", "Close it out: how each item left, who got it and what it brought in.", "Auctrail close out page")}
     </div>
   </section>
 
@@ -433,9 +263,9 @@ page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout
     <h2>Common questions</h2>
     <div class="cards two" style="margin-top:28px">
       <div class="card"><h3>What is surplus property?</h3><p>Equipment, vehicles, furniture and other things a public agency owns and no longer needs. Many agencies must have it declared surplus before it can be sold, donated or thrown away.</p></div>
-      <div class="card"><h3>Does every item need council approval?</h3><p>That depends on your state law and local policy. Auctrail follows the rule you set: every item, only items above a dollar amount, or approval by a manager.</p></div>
+      <div class="card"><h3>Does every item need council approval?</h3><p>That depends on your state law and local policy. Auctrail follows the rule you set: every item, only items above a dollar amount, or approval by your Surplus Manager.</p></div>
       <div class="card"><h3>Does Auctrail sell the items?</h3><p>No. You sell them wherever you do now, such as GovDeals, Public Surplus or Municibid. Auctrail keeps the approval and the record of the sale.</p></div>
-      <div class="card"><h3>Can it replace our asset disposal form?</h3><p>Yes. Staff enter the same details on a screen, with photos, and the approval memo is made for you. Only have one or two items? Use our <a href="/surplus-property-disposal-form/">free disposal form</a>.</p></div>
+      <div class="card"><h3>Can it replace our asset disposal form?</h3><p>Yes. Departments enter the same details on a screen, with photos, and the approval memo is made for you. Only have one or two items? Use our <a href="/surplus-property-disposal-form/">free disposal form</a>.</p></div>
       <div class="card"><h3>How do we declare property surplus?</h3><p>Most agencies do it by a resolution or recorded vote. See our <a href="/guides/how-to-declare-surplus-property/">step-by-step guide</a> and <a href="/guides/surplus-resolution-template/">sample resolution</a>.</p></div>
     </div>
   </section>
@@ -451,7 +281,7 @@ page("security/index.html", "Security, Audit Trail and Backups | Auctrail",
   </section>
 
   <section class="wrap four">
-    <div><p class="mono green">01</p><h3>Department walls</h3><p>Staff and managers see only their own departments. Admins see everything.</p></div>
+    <div><p class="mono green">01</p><h3>Department walls</h3><p>Department Managers see only their own departments. The Surplus Manager sees everything.</p></div>
     <div><p class="mono green">02</p><h3>Full audit trail</h3><p>Every step saved with who and when, ready for audits and records requests.</p></div>
     <div><p class="mono green">03</p><h3>Encrypted nightly backups</h3><p>Off-site copies, checked every night.</p></div>
     <div><p class="mono green">04</p><h3>Excel import</h3><p>Bring your current spreadsheet in on day one, with nothing retyped.</p></div>
@@ -460,7 +290,7 @@ page("security/index.html", "Security, Audit Trail and Backups | Auctrail",
   <section class="wrap">
     <div class="shots2">
       {shot("item", "Every item keeps its history: who entered, approved and closed it, and when.", "Auctrail item history")}
-      {shot("reports", "Reports for council, budget season and auditors, in Excel or PDF.", "Auctrail reports page")}
+      {shot("reports", "Reports for meetings, budget season and auditors, in Excel or PDF.", "Auctrail reports page")}
     </div>
   </section>
 {CTA}""")
@@ -477,7 +307,7 @@ IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Auc
 PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing an Auctrail asset tag, beside a roll of labels")
 def ipad(name, step, caption, alt):
     """A real screen of the iPad app with a sample item (new-site/img/)."""
-    return (f'<figure class="shot ipad"><img src="/img/{name}.jpg?v={VER}" width="1400" height="935" loading="lazy" alt="{alt}">'
+    return (f'<figure class="shot ipad"><img src="/img/{name}.jpg?v={VER}" width="1400" height="933" loading="lazy" alt="{alt}">'
             f'<figcaption><b>{step}</b>{caption}</figcaption></figure>')
 
 
@@ -526,10 +356,12 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
     <h2>Auctrail on the iPad</h2>
     <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. These are screens from the iPad app we’re building now. Until it’s ready, <a href="/ipad/">add Auctrail to your iPad’s Home Screen</a> and scan from there.</p>
     <div class="shots2 ipads">
-      {ipad("ipad-add-photos", "Add an item: photos", "Take them on the spot, or pick them from the photo library.", "Auctrail iPad app, adding an item: a Take a photo button beside two photos of file cabinets")}
-      {ipad("ipad-add-details", "Add an item: name and tag", "A few big fields, one step at a time. Condition is one tap.", "Auctrail iPad app, adding an item: name, asset tag, category, quantity and condition")}
-      {ipad("ipad-scan", "Scan the tag", "Point the camera at the tag. If it won’t scan, type the number.", "Auctrail iPad app scanning the QR tag on a file cabinet drawer")}
-      {ipad("ipad-item", "See the item right away", "Its photos, where it is in the process, and what you can do next.", "Auctrail iPad app showing the scanned item with its photo, stage and buttons")}
+      {ipad("ipad-scan", "Scan the tag", "Point the camera at the tag. If it won’t scan, type the number.", "Auctrail iPad app scanning the QR tag on a truck door")}
+      {ipad("ipad-item", "See the item right away", "Its photos, where it is in the process, and what you can do next.", "Auctrail iPad app showing a pickup truck with its photo, stage and buttons")}
+      {ipad("ipad-add-photos", "Add an item: photos", "Take them on the spot, or pick them from the photo library.", "Auctrail iPad app, adding an item: a Take a photo button beside two photos of a truck")}
+      {ipad("ipad-add-details", "Add an item: what it is", "The VIN fills in the year, make and model. One step at a time.", "Auctrail iPad app, adding an item: category, VIN, year, make, model and tag")}
+      {ipad("ipad-check-in", "Check in what arrives", "Tick what was brought in, right in the yard.", "Auctrail iPad app, Received page with a truck ticked")}
+      {ipad("ipad-close-out", "Close it out on the spot", "How it left and who got it. The net is worked out for you.", "Auctrail iPad app, closing out a truck sold at auction")}
     </div>
   </section>
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Draws the simple step pictures for /ipad/ (Dec 20, 2026). Simplified drawings, not real screenshots.
 Run once: python3 make_ipad_steps.py  -> img/ipad-step-1.svg ... img/ipad-step-5.svg"""
+import base64
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,12 +41,14 @@ def safari_bar(url="app.auctrail.com"):
             f'<text x="28" y="40" font-size="26" fill="#007AFF">‹  ›</text>{share}')
 
 
+def screen(name, x, y, w, h):
+    """A real Auctrail screen (new-site/steps/), placed inside the drawing."""
+    data = base64.b64encode(open(os.path.join(HERE, "steps", name + ".jpg"), "rb").read()).decode()
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMin slice" href="data:image/jpeg;base64,{data}"/>'
+
+
 def auctrail_page():
-    rows = "".join(f'<rect x="250" y="{150+i*52}" width="540" height="40" rx="8" fill="#FFFFFF" stroke="#E5E5EA"/>' for i in range(6))
-    return (f'<rect x="0" y="65" width="210" height="{SH-65}" fill="#FFFFFF"/><line x1="210" y1="65" x2="210" y2="{SH}" stroke="#E5E5EA"/>'
-            f'<text x="24" y="110" font-size="26" font-weight="800" fill="#0A2239">auctrail<tspan fill="{GREEN}">.</tspan></text>'
-            + "".join(f'<text x="28" y="{160+i*40}" font-size="17" fill="#54585A">{t}</text>' for i, t in enumerate(["Home", "Intake", "Approvals", "Assets", "Close out", "Reports"]))
-            + f'<text x="250" y="122" font-size="24" font-weight="700" fill="#0A2239">Home</text>{rows}')
+    return screen("home", 0, 65, SW, SH - 65)
 
 
 def step1():
@@ -111,23 +114,8 @@ def step4():
 
 
 def step5():
-    nav = ["Home", "Intake", "Scan", "Approvals", "Assets", "Close out", "Reports", "Settings"]
-    links = ""
-    for i, t in enumerate(nav):
-        y = 140 + i * 44
-        if t == "Scan":
-            links += f'<rect x="12" y="{y-28}" width="186" height="40" rx="8" fill="#E8F5EE"/><text x="28" y="{y}" font-size="18" font-weight="700" fill="#0A2239">Scan</text>'
-            links += ring(8, y - 32, 194, 48, 10) + badge(5, 230, y - 8)
-        else:
-            links += f'<text x="28" y="{y}" font-size="17" fill="#54585A">{t}</text>'
-    cam = (f'<rect x="300" y="110" width="360" height="360" rx="14" fill="#111"/>'
-           f'<rect x="360" y="170" width="240" height="240" rx="18" fill="none" stroke="#fff" stroke-width="5" opacity=".85"/>'
-           f'<g fill="#fff"><rect x="430" y="240" width="30" height="30"/><rect x="500" y="240" width="30" height="30"/><rect x="430" y="310" width="30" height="30"/><rect x="480" y="290" width="14" height="14"/><rect x="505" y="315" width="14" height="14"/></g>'
-           f'<text x="300" y="92" font-size="24" font-weight="700" fill="#0A2239">Scan</text>'
-           f'<text x="300" y="500" font-size="15" fill="#54585A">Point the camera at an Auctrail tag to open the item.</text>')
-    inner = (f'<rect width="{SW}" height="{SH}" fill="#F7F8FA"/><rect width="210" height="{SH}" fill="#FFFFFF"/><line x1="210" y1="0" x2="210" y2="{SH}" stroke="#E5E5EA"/>'
-             f'<text x="24" y="70" font-size="26" font-weight="800" fill="#0A2239">auctrail<tspan fill="{GREEN}">.</tspan></text>' + links + cam)
-    return frame(inner)
+    # Scan is the third link in the menu when Auctrail is opened from its icon.
+    return frame(screen("scan", 0, 0, SW, SH) + ring(6, 111, 163, 39, 9) + badge(5, 200, 130))
 
 
 for n, f in enumerate([step1, step2, step3, step4, step5], 1):
