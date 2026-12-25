@@ -10,7 +10,7 @@ Everything is recorded from a private copy of the app (v2 build, PostgreSQL on p
 iPad pictures: push branch layout-check on auctrail-ipad; results land on layout-check-result.
 The "photos" of the truck, generator and switches are computer-drawn (`pretend-photos.html`).
 
-Video 11, Pickup (Dec 25): `app.sh seed`, `app.sh run`, `seed11.py`, then `go.py 11` and `ren.py 11`. Its script is `scripts3.py`. It needs app version 2.49.0 or later. The voice is "Heart" (af_heart) at normal speed for all videos.
+Video 11, Pickup (Dec 25): `app.sh seed`, `app.sh run`, `seed11.py`, then `go.py 11` and `ren.py 11`. Its script is `scripts3.py`. It needs app version 2.51.0 or later (Buyer never came). The voice is "Heart" (af_heart) at normal speed for all videos.
 
 ## Remade Dec 25, 2026 for app version 2.50.0 (new menu order), all 11 videos
 
