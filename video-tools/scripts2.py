@@ -22,7 +22,7 @@ def v3(b):
     v.chapter(3)
     v.say("|Next, open Options. |These are the lists people choose from: categories, locations, departments, auction sites and more.",lambda:v.click(v.p.locator('main nav a',has_text='Options').first,'nav'),lambda:v.ring('main nav'),hint='The choices people pick from')
     v.say("Under Categories, |pick one to see the types inside it. |You can add several types at once, with commas between them.",lambda:v.pick('main select','Vehicles'),lambda:v.type('main input[placeholder^="Add types"]','Fire engine, Golf cart',per=2),hint='Categories and types')
-    v.say("|Click Add, and they're ready to use. Every other list works the same way.",lambda:v.click(v.p.locator('main input[placeholder^="Add types"] >> xpath=following::button[1]'),wait=900),hint='Add as many as you like')
+    v.say("|Click Add, and they're ready to use. For the other lists, type a name, and click Add.",lambda:v.click(v.p.locator('main input[placeholder^="Add types"] >> xpath=following::button[1]'),wait=900),hint='Add as many as you like')
     v.chapter(4)
     v.say("Last, the approval memo. |Open Approval. The rule you chose during setup is here, if it ever needs to change.",lambda:v.click(v.p.locator('main nav a',has_text='Approval').first,'nav'),hint='Settings, then Approval')
     v.say("|Under Logo or seal, |upload your city seal. It's printed at the top of every new memo.",lambda:v.click(lnk(v,'Logo or seal'),'nav'),lambda:(v.move(v.p.locator('main label',has_text='Upload logo').first),v.op('click'),v.files('main input[type=file]',ROOT+'seal.png',2200)),hint='Printed on every memo')
@@ -74,13 +74,13 @@ def v5(b):
     v.say("It goes to the one address you saved in Settings. |Add a note if you like, |then send the link and the PDF.",lambda:v.type(v.p.locator('main textarea:visible,main input[name=note]:visible').first,'The truck is in bay 3 if you want to see it.',per=4),lambda:v.click(btn(v,'Send link and PDF'),wait=2500),hint='The link and the PDF go together')
     v.outro("The memo is on its way. You've learned how to |review items, |put them on one memo, |and send it to be signed. |Next, we'll see what the Approval Officer sees.",['Review items as they come in','Put several items on one memo','Email it, print it or save it'],'Approve and sign the memo')
     v.save()
-def pdf(v):
+def pdf(v,scroll=True):
     d=sql("select id from documents order by created_at desc limit 1") if sql("select to_regclass('auctrail_v2.documents') is not null")=='t' else ''
     u=v.p.locator('main a',has_text='Save PDF').first.get_attribute('href'); r=v.c.request.get(B+u); open(v.dir+'m.pdf','wb').write(r.body())
     subprocess.run(['pdftoppm','-r','150','-png','-f','1','-l','1',v.dir+'m.pdf',v.dir+'m'],check=True); f=[x for x in sorted(os.listdir(v.dir)) if x.startswith('m-')][0]
     im=cv2.imread(v.dir+f); s=np.full((VH*2,VW*2,3),(29,20,13),'uint8'); h=int(im.shape[0]*1700/im.shape[1]); im=cv2.resize(im,(1700,h),interpolation=cv2.INTER_AREA if h<im.shape[0] else cv2.INTER_CUBIC); x=(VW*2-1700)//2; fr=[]
     for i in range(26):
-        t=i/25; e=t*t*(3-2*t); y0=int(90-(max(0,h-1560))*e); c=s.copy(); a=max(0,y0); z=min(VH*2,y0+h); c[a:z,x:x+1700]=im[a-y0:z-y0]; v.n+=1; g=f'{v.dir}{v.n:04d}.jpg'; cv2.imwrite(g,c,[1,94]); fr.append(g)
+        t=i/25; e=t*t*(3-2*t); y0=int(90-(max(0,h-1560) if scroll else 0)*e); c=s.copy(); a=max(0,y0); z=min(VH*2,y0+h); c[a:z,x:x+1700]=im[a-y0:z-y0]; v.n+=1; g=f'{v.dir}{v.n:04d}.jpg'; cv2.imwrite(g,c,[1,94]); fr.append(g)
     v.op('ring',None); v.op('img',fr[0],.25); v.op('wait',2.6); v.op('frames',fr,2.6/FPS)
 
 import time
@@ -136,7 +136,7 @@ def v7(b):
     v.say("|It moves down to the received list, and Marcus gets an email saying his truck has arrived.",lambda:v.ring(sec(v,'Received, being prepped')),hint='The department is emailed')
     v.chapter(2)
     v.say("Some things are too big to move, like this generator. |For those, click Not coming in,",lambda:v.click(v.p.locator('main tr',has_text='Generac').locator('a,button',has_text='Not coming in').first,'nav',wait=900),hint='For things too big to move')
-    v.say("|give the reason, |and save. It stays where it is, and can still be sold from there.",lambda:v.type(v.p.locator('#check-in input[type=text]:visible,#check-in textarea:visible,#check-in input:not([type]):visible').first,'Too big to move. The buyer picks it up at the water plant.',per=3),lambda:v.click(v.p.locator('#check-in button:visible').last,wait=1500),hint='The reason goes in its history')
+    v.say("|give the reason, |and click Skip check-in. It stays where it is, and can still be sold from there.",lambda:v.type(v.p.locator('#check-in input[type=text]:visible,#check-in textarea:visible,#check-in input:not([type]):visible').first,'Too big to move. The buyer picks it up at the water plant.',per=3),lambda:v.click(v.p.locator('#check-in button:visible').last,wait=1500),hint='The reason goes in its history')
     v.chapter(3)
     v.say("|Now both items show as Received. |The history keeps who checked it in, or why it stayed.",lambda:v.ring(v.p.locator('main ol,main .stage-track').first),lambda:v.ring(sec(v,'History')),hint='Stage four: Received')
     v.outro("Checking in takes a few seconds, and it saves a lot of searching later. |Tick what arrived, |give a reason for what stays, |and only received items can be sold. |Next, we'll close one out.",['Tick what arrived and check it in','Give a reason for anything that stays put','Only received items can be sold'],'Close out an item')
@@ -160,8 +160,8 @@ def v8(b):
     v.say("|The truck is now Sold, and closed. Marcus gets an email with the total. |The sale is on the record,",lambda:(v.p.evaluate('scrollTo(0,0)'),v.p.wait_for_timeout(250),v.show(),v.ring(v.p.locator('main ol,main .stage-track').first)),lambda:v.ring(v.p.locator('main .card,main section',has_text='18,450').last),hint='Stage five: Sold / Closed')
     v.say("|and so is its whole story: who submitted it, who approved it, and who closed it, each with a date.",lambda:v.ring(sec(v,'History')),hint='The full trail, for good')
     v.chapter(4)
-    v.say("Sold a whole group at one auction? |Open Assets, |show the Received items, |tick them,",lambda:v.click(nav(v,'Assets'),'nav'),lambda:v.click(v.p.locator('main a',has_text=re.compile('^Received$')).first,'nav'),lambda:[v.click(v.p.locator('main tbody input[type=checkbox]').nth(i),wait=120) for i in range(3)],hint='Tick a whole group')
-    v.say("|and click Close items. |You enter the date and buyer once, and a price for each.",lambda:v.click(v.p.locator('button:visible,a:visible',has_text='Close items').first,'nav',wait=900),lambda:v.ring(v.p.locator('main table').first),hint='One form for all of them')
+    v.say("Sold a whole group at one auction? |Go back to Close out, |and tick the ones that left together,",lambda:v.click(nav(v,'Close out'),'nav'),lambda:[v.click(v.p.locator('main input[name=itemId]').nth(i),wait=120) for i in range(3)],hint='Tick a whole group')
+    v.say("then |click Close ticked items. |You enter the date and buyer once, and a price for each.",lambda:v.click(btn(v,'Close ticked items'),'nav',wait=900),lambda:v.ring(v.p.locator('main table').first),hint='One form for all of them')
     v.card(H('When a department keeps it after all','Choose Removal, and give the reason.')+f'<div style="position:absolute;left:150px;right:150px;top:380px;display:flex;gap:30px">'+''.join(f'<div class=r{i+1} style="{BOX}flex:1;padding:46px;min-height:330px">{ic(k,64)}<div style="font-size:42px;font-weight:720;margin-top:26px;color:#fff">{a}</div><div style="font-size:30px;color:#A9B6C1;margin-top:12px;line-height:1.35">{c}</div></div>' for i,(a,c,k) in enumerate([('Sold or given away','Pick the method, and who got it.','cash'),('Kept by the department','Pick Removal. A reason is required.','box')]))+'</div>',"One more thing. |Most items leave through a sale, a transfer or a donation. |But if a department decides to keep an approved item, choose Removal, and give the reason.")
     v.outro("The trail is complete. You can now |record how an item left, |let Auctrail work out the net, |and close a whole group at once. |Next, spreadsheets and reports.",['Record how, when and who','The net is worked out for you','Close a whole group at once'],'Import a spreadsheet and run reports')
     v.save()
@@ -190,11 +190,13 @@ def v9(b):
     v.say("|Everything looks good, so import them. |Each one starts as Submitted, with its own ticket number.",lambda:v.click(v.p.locator('main button',has_text=re.compile('^(Import|Add)',re.I)).last,wait=2500),lambda:v.unring(),hint='Each gets a ticket number')
     v.chapter(2)
     v.say("Now, reports. |Click Reports. |Choose the period, the department, or the person.",lambda:v.click(nav(v,'Reports'),'nav'),lambda:v.ring(v.p.locator('main form').first),hint='Period, department, person')
-    v.say("There are five. |Money by department, |closed by method, items submitted, surplus reasons, |and the audit history: every change to every item.",lambda:v.ring(v.p.locator('main .card,main section',has_text='Money by department').filter(has_text='net returned').last),lambda:v.ring(v.p.locator('main .card,main section',has_text='Closed by method').filter(has_text='with counts and totals').last),lambda:v.ring(v.p.locator('main .card,main section',has_text='Audit history').filter(has_text='who, what and when').last),hint='Five reports')
-    v.say("|Click View to see one here. |Then download it to Excel, or |print it, or save it as a PDF.",lambda:v.click(v.p.locator('main .card,main section',has_text='Closed by method').filter(has_text='with counts and totals').last.locator('a,button',has_text='View').first,'nav',wait=700),lambda:v.ring(v.p.locator('main a,main button',has_text=re.compile('^Excel$')).last,6),lambda:v.ring(v.p.locator('main a,main button',has_text='Print or save as PDF').last,6),hint='On screen, Excel or PDF')
+    R=lambda t,x:v.p.locator('main .card,main section',has_text=t).filter(has_text=x).last
+    v.say("There are six. |Money by department, |items sold, |closed by method, items submitted, surplus reasons, |and the audit history: every change to every item.",lambda:v.ring(R('Money by department','net returned')),lambda:v.ring(R('Items sold','tag, item, date')),lambda:v.ring(R('Closed by method','with counts and totals')),lambda:v.ring(R('Audit history','who, what and when')),hint='Six reports')
+    v.say("|Click View to see one here. |Then download it to Excel, |save it as a PDF, or |print it.",lambda:v.click(R('Items sold','tag, item, date').locator('a,button',has_text='View').first,'nav',wait=700),lambda:v.ring(v.p.locator('main a',has_text=re.compile('^Excel$')).last,6),lambda:v.ring(v.p.locator('main a',has_text='Save PDF').last,6),lambda:(v.move(v.p.locator('main a',has_text='Print').last),v.op('click')),hint='On screen, Excel or PDF')
+    v.say("|The printed copy is ready for a meeting, with your seal, the period, who prepared it, and the total.",lambda:(v.op('cam',None),pdf(v,False)),hint='Your seal, the period, the total')
     v.chapter(3)
-    v.say("And if you ever need a hand, |click your name, for the help center, or to reach our support team.",lambda:v.click(v.p.locator('button:visible',has_text='Dana Ortiz').last,wait=500) or v.cam([20,560,300,850],10,1.6),hint='Click your name')
-    v.outro("You've learned |to import a spreadsheet, |run any of the five reports, |and get help when you need it. |Last, we'll take Auctrail out to the yard, on an iPad.",['Import items from Excel','Run five kinds of reports','Find help from your name in the menu'],'Print tags and use the iPad app')
+    v.say("|And if you ever need a hand, |click your name, for the help center, or to reach our support team.",lambda:v.show(.3),lambda:v.click(v.p.locator('button:visible',has_text='Dana Ortiz').last,wait=500) or v.cam([20,560,300,850],10,1.6),hint='Click your name')
+    v.outro("You've learned |to import a spreadsheet, |run any of the six reports, |and get help when you need it. |Last, we'll take Auctrail out to the yard, on an iPad.",['Import items from Excel','Run six kinds of reports','Find help from your name in the menu'],'Print tags and use the iPad app')
     v.save()
 SX,SY,SW,SH=203,38,1130,784
 def padpic(v,name):
@@ -217,7 +219,7 @@ def v10(b):
     v.say("Each tag has a |QR code, the tag number, and the ticket number. Print it, and stick it on the item. For just one item, use Print tag on its own page.",lambda:v.ring(v.p.locator('.tag').first.locator('xpath=../..'),6),hint='One tag for each item')
     v.chapter(1)
     v.say("|This is the Auctrail app on an iPad. |You sign in with the same email and password. |Home shows what needs you today,",lambda:pad(v,'home'),lambda:None,lambda:pring(v,140,270,1610,610),hint='Same account, same items')
-    v.say("and the |menu is down the side: Home, new item, Scan, Approvals, Received, Assets, and Sold items.",lambda:pring(v,4,150,98,680,1.15),hint='The menu is on the left')
+    v.say("and the |menu is down the side: Home, new item, Scan, Approvals, Received, Assets, and what's been sold or closed.",lambda:pring(v,4,150,98,680,1.15),hint='The menu is on the left')
     v.chapter(2)
     v.say("|Tap Scan, |and point the camera at a tag. |You don't press anything; it opens the item by itself.",lambda:(v.cam(),tap(v,50,336)),lambda:(pad(v,'scan'),pring(v,305,290,955,945)),lambda:v.wait(.4),hint='Line the tag up in the frame')
     v.say("|And there it is: photos, details, |its stage, and |the buttons for what you can do next.",lambda:pad(v,'item-truck'),lambda:pring(v,990,440,1612,630),lambda:pring(v,985,900,1615,1070),hint='The whole record, in your hand')
