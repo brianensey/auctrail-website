@@ -154,7 +154,7 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
   <section class="hero">
     <p class="chip mono">Ticket 26-00031 · Submitted → Sold</p>
     <h1>Surplus property, from first photo to final sign-off.</h1>
-    <p class="lede">Surplus property management software for cities, counties and school districts. Log, approve and close out everything you no longer need, with council-ready memos included.</p>
+    <p class="lede">Surplus property management software for cities, counties and school districts. Log, approve and dispose of everything you no longer need, with council-ready memos included.</p>
     <div class="row">
       <a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a>
       <a class="btn btn-dark" href="/how-it-works/">See how it works</a>
@@ -187,10 +187,10 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
     <h2>See it in action</h2>
     <p class="sub">Real screens with a sample city. <a href="{DEMO}" target="_blank" rel="noopener">Open the demo yourself</a>: it’s already filled in.</p>
     <div class="shots2" style="margin-top:32px">
-      {shot("assets", "Assets: every item, filtered by stage, with ticket numbers and departments.", "Auctrail assets list")}
+      {shot("assets", "Overview: every item, filtered by stage, with ticket numbers and departments.", "Auctrail Overview page")}
       {shot("item", "An item’s page: details, approval, how it left and its full history.", "Auctrail item page with history")}
       {shot("sign", "Your Approval Officer looks over each item and signs, with no account needed.", "Auctrail approval memo page with item photos and Approve buttons")}
-      {shot("dashboard", "Home: how many items are in each stage, and what just happened.", "Auctrail Home page")}
+      {shot("dashboard", "Home: what needs you, and how many items are in each stage.", "Auctrail Home page")}
     </div>
   </section>
 
@@ -205,7 +205,7 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
 
   <section class="wrap">
     <div class="next">
-      <a href="/how-it-works/"><h3>How it works</h3><p>Five stages, your approval rule, and approval memos in one click.</p><span class="go">How it works →</span></a>
+      <a href="/how-it-works/"><h3>How it works</h3><p>Six stages, your approval rule, and approval memos in one click.</p><span class="go">How it works →</span></a>
       <a href="/security/"><h3>Security</h3><p>Department walls, a full audit trail and encrypted nightly backups.</p><span class="go">Security →</span></a>
       <a href="/contact/"><h3>Contact</h3><p>Ask a question about Auctrail for your agency.</p><span class="go">Contact →</span></a>
     </div>
@@ -222,7 +222,7 @@ SCAN = icon('<g transform="translate(-3)"><path d="M4 16V4h12M48 4h12v12M60 48v1
 BELL = icon('<g transform="translate(-6)"><path d="M32 5v5M14 46c4-4 5-9 5-18a13 18 0 0 1 26 0c0 9 1 14 5 18zM26 51a6 6 0 0 0 12 0M10 17c-2 3-3 7-3 11M54 17c2 3 3 7 3 11"/></g>')
 
 # ---------- How it works ----------
-page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout | Auctrail",
+page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pickup | Auctrail",
      "Replace paper disposal forms. Departments submit surplus items, one memo approves them, and each record shows how the item was sold, donated or scrapped.",
      "How it works", f"""
   <section class="pagehead">
@@ -232,14 +232,15 @@ page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout
 
   <section class="wrap split">
     <div>
-      <h2>Five stages. One ticket number.</h2>
+      <h2>Six stages. One ticket number.</h2>
       <p class="sub">Every item gets a permanent ticket number the moment it’s logged, and keeps it until the day it leaves.</p>
       <ol class="stages">
         <li><b>Submitted</b> A department logs the item with photos, condition, location and why it’s surplus.</li>
         <li><b>Pending</b> The Surplus Manager reviews it and puts it on an approval memo.</li>
         <li><b>Approved</b> Your Approval Officer signs, digitally or on paper, and the memo stays attached to the item.</li>
-        <li><b>Received</b> The item is brought in and checked in, so you know what’s really in the yard.</li>
-        <li><b>Sold / Closed</b> It’s gone, and the record shows how it left and what it brought in.</li>
+        <li><b>Received</b> The item is checked in at surplus, so you know what’s really in the yard.</li>
+        <li><b>Pickup</b> A sold item waits here until the buyer has it. Anything that isn’t sold skips this step.</li>
+        <li><b>Sold/Closed</b> It’s gone, and the record shows how it left and what it brought in.</li>
       </ol>
     </div>
     <div class="cards">
@@ -252,10 +253,12 @@ page("how-it-works/index.html", "Surplus Property Disposal: Approval to Closeout
 
   <section class="wrap">
     <div class="shots2">
-      {shot("intake", "Log an item: the VIN fills in a vehicle’s year, make and model.", "Auctrail new item form with a truck filled in")}
-      {shot("approvals", "Review what departments submitted, then send it to be signed.", "Auctrail approvals page")}
-      {shot("received", "Check in approved items when they arrive.", "Auctrail received page")}
-      {shot("dispositions", "Close it out: how each item left, who got it and what it brought in.", "Auctrail close out page")}
+      {shot("intake", "Intake: log an item. The VIN fills in a vehicle’s year, make and model.", "Auctrail new item form with a truck filled in")}
+      {shot("approvals", "Approvals: review what departments submitted, then send it to the Approval Officer.", "Auctrail approvals page")}
+      {shot("received", "Receiving: check in items when they arrive, and record the disposal when they leave.", "Auctrail Receiving page")}
+      {shot("pickup", "Pickup: sold items wait here until the buyer has them.", "Auctrail Pickup page")}
+      {shot("dispositions", "Closed: how each item left, who got it and what it brought in.", "Auctrail Closed page")}
+      {shot("reports", "Reports: money, sales, closed items and history, in Excel or PDF.", "Auctrail Reports page")}
     </div>
   </section>
 
@@ -452,13 +455,14 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
     <ul class="feats">
       <li>Item intake with photos, condition and location</li>
       <li>Permanent ticket numbers for every item</li>
-      <li>Submitted, Pending, Approved, Closed tracking</li>
-      <li>Your own approval rule: memo for every item, above a dollar amount, or direct</li>
+      <li>Every stage tracked: Submitted, Pending, Approved, Received, Pickup, Sold/Closed</li>
+      <li>Your own approval rule: memo for every item, only above a dollar amount, or internal approval</li>
       <li>Council-ready PDF approval memos: email, print or save</li>
       <li>QR asset tags that open the item record</li>
-      <li>Department walls: staff and managers see only their departments</li>
-      <li>Email alerts for managers and staff, grouped and easy to switch off</li>
-      <li>Closing records: how each item left, buyer, sale price and fees</li>
+      <li>Department walls: Department Managers see only their own departments</li>
+      <li>Email alerts for Surplus Managers and Department Managers, grouped and easy to turn off</li>
+      <li>Disposal records: how each item left, buyer, sale price and fees</li>
+      <li>Pickup records: who took each sold item, and when</li>
       <li>Reports and a full audit trail of every step</li>
       <li>Excel import of your current spreadsheet</li>
       <li>Encrypted nightly backups, stored off-site</li>

@@ -8,7 +8,7 @@ import os
 import sys
 
 OUT = os.path.join(os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "out"), "img")
-need = ["dashboard", "assets", "item", "sign", "intake", "approvals", "received", "dispositions", "reports", "front-page"]
+need = ["dashboard", "assets", "item", "sign", "intake", "approvals", "received", "pickup", "dispositions", "reports", "front-page"]
 missing = [n for n in need if not os.path.exists(os.path.join(OUT, n + ".jpg"))]
 if missing or not os.path.exists(os.path.join(OUT, "front-page.mp4")):
     sys.exit("STOP: pictures missing: " + ", ".join(missing or ["front-page.mp4"]))

@@ -115,7 +115,7 @@ def step4():
 
 def step5():
     # Scan is the third link in the menu when Auctrail is opened from its icon.
-    return frame(screen("scan", 0, 0, SW, SH) + ring(6, 111, 163, 39, 9) + badge(5, 200, 130))
+    return frame(screen("scan", 0, 0, SW, SH) + ring(2, 109, 113, 37, 9) + badge(5, 146, 128))
 
 
 for n, f in enumerate([step1, step2, step3, step4, step5], 1):
