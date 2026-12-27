@@ -32,7 +32,7 @@ def badge(n, x, y):
 SW, SH = W - 68, H - 68  # screen size
 
 
-def safari_bar(url="app.auctrail.com"):
+def safari_bar(url="app.surtrail.com"):
     share = (f'<g transform="translate({SW-70},14)"><rect x="0" y="10" width="26" height="24" rx="4" fill="none" stroke="#007AFF" stroke-width="3"/>'
              f'<rect x="8" y="4" width="10" height="12" fill="#F9F9F9"/><path d="M13 0v20M6 7l7-7 7 7" fill="none" stroke="#007AFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>')
     return (f'<rect width="{SW}" height="64" fill="#F9F9F9"/><line x1="0" y1="64" x2="{SW}" y2="64" stroke="#D1D1D6"/>'
@@ -42,7 +42,7 @@ def safari_bar(url="app.auctrail.com"):
 
 
 def screen(name, x, y, w, h):
-    """A real Auctrail screen (new-site/steps/), placed inside the drawing."""
+    """A real Surtrail screen (new-site/steps/), placed inside the drawing."""
     data = base64.b64encode(open(os.path.join(HERE, "steps", name + ".jpg"), "rb").read()).decode()
     return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMin slice" href="data:image/jpeg;base64,{data}"/>'
 
@@ -65,8 +65,8 @@ def step2():
         f'<rect x="{SW-84}" y="{134+i*52}" width="24" height="24" rx="5" fill="none" stroke="#8E8E93" stroke-width="2"/>'
         for i, t in enumerate(items))
     head = (f'<rect x="{SW-400}" y="70" width="360" height="50" rx="14" fill="#FFFFFF"/>'
-            f'<text x="{SW-380}" y="101" font-size="17" font-weight="600" fill="#1C1C1E">Auctrail</text>'
-            f'<text x="{SW-290}" y="101" font-size="15" fill="#8E8E93">app.auctrail.com</text>')
+            f'<text x="{SW-380}" y="101" font-size="17" font-weight="600" fill="#1C1C1E">Surtrail</text>'
+            f'<text x="{SW-290}" y="101" font-size="15" fill="#8E8E93">app.surtrail.com</text>')
     plus = f'<path d="M{SW-78} {146+4*52}h12M{SW-72} {140+4*52}v12" stroke="#8E8E93" stroke-width="2"/>'
     inner = (safari_bar() + auctrail_page() + f'<rect width="{SW}" height="{SH}" fill="#000" opacity=".25"/>'
              + f'<rect x="{SW-410}" y="62" width="380" height="440" rx="16" fill="#F2F2F7"/>' + head + menu + plus
@@ -77,7 +77,7 @@ def step2():
 def step3():
     sheet_x, sheet_w = SW/2-260, 520
     icon = (f'<rect x="{sheet_x+30}" y="150" width="72" height="72" rx="16" fill="#071827"/>'
-            f'<text x="{sheet_x+52}" y="200" font-size="40" font-weight="800" fill="#fff">a</text><circle cx="{sheet_x+82}" cy="196" r="5" fill="{GREEN}"/>')
+            f'<text x="{sheet_x+52}" y="200" font-size="40" font-weight="800" fill="#fff">s</text><circle cx="{sheet_x+82}" cy="196" r="5" fill="{GREEN}"/>')
     toggle = (f'<rect x="{sheet_x+sheet_w-90}" y="270" width="56" height="32" rx="16" fill="#34C759"/>'
               f'<circle cx="{sheet_x+sheet_w-50}" cy="286" r="13" fill="#fff"/>')
     inner = (f'<rect width="{SW}" height="{SH}" fill="#C7C7CC"/>'
@@ -86,8 +86,8 @@ def step3():
              f'<text x="{SW/2}" y="104" text-anchor="middle" font-size="18" font-weight="600" fill="#1C1C1E">Add to Home Screen</text>'
              f'<text x="{sheet_x+sheet_w-24}" y="104" text-anchor="end" font-size="18" font-weight="700" fill="#007AFF">Add</text>'
              f'<rect x="{sheet_x+16}" y="130" width="{sheet_w-32}" height="112" rx="12" fill="#FFFFFF"/>' + icon
-             + f'<text x="{sheet_x+124}" y="180" font-size="20" fill="#1C1C1E">Auctrail</text>'
-             f'<text x="{sheet_x+124}" y="206" font-size="15" fill="#8E8E93">app.auctrail.com</text>'
+             + f'<text x="{sheet_x+124}" y="180" font-size="20" fill="#1C1C1E">Surtrail</text>'
+             f'<text x="{sheet_x+124}" y="206" font-size="15" fill="#8E8E93">app.surtrail.com</text>'
              f'<rect x="{sheet_x+16}" y="256" width="{sheet_w-32}" height="60" rx="12" fill="#FFFFFF"/>'
              f'<text x="{sheet_x+36}" y="293" font-size="18" fill="#1C1C1E">Open as Web App</text>' + toggle
              + ring(sheet_x+sheet_w-76, 78, 64, 36, 8) + badge(3, sheet_x+sheet_w+30, 96)
@@ -102,8 +102,8 @@ def step4():
             x, y = 70 + c * 104, 70 + r * 130
             if (r, c) == (1, 3):
                 icons.append(f'<rect x="{x}" y="{y}" width="72" height="72" rx="16" fill="#071827"/>'
-                             f'<text x="{x+22}" y="{y+50}" font-size="40" font-weight="800" fill="#fff">a</text><circle cx="{x+52}" cy="{y+46}" r="5" fill="{GREEN}"/>'
-                             f'<text x="{x+36}" y="{y+96}" text-anchor="middle" font-size="14" fill="#fff">Auctrail</text>'
+                             f'<text x="{x+22}" y="{y+50}" font-size="40" font-weight="800" fill="#fff">s</text><circle cx="{x+52}" cy="{y+46}" r="5" fill="{GREEN}"/>'
+                             f'<text x="{x+36}" y="{y+96}" text-anchor="middle" font-size="14" fill="#fff">Surtrail</text>'
                              + ring(x-10, y-10, 92, 116, 18) + badge(4, x+100, y+10))
             else:
                 icons.append(f'<rect x="{x}" y="{y}" width="72" height="72" rx="16" fill="#FFFFFF" opacity=".35"/>')
@@ -114,7 +114,7 @@ def step4():
 
 
 def step5():
-    # Scan is the third link in the menu when Auctrail is opened from its icon.
+    # Scan is the third link in the menu when Surtrail is opened from its icon.
     return frame(screen("scan", 0, 0, SW, SH) + ring(2, 109, 113, 37, 9) + badge(5, 146, 128))
 
 

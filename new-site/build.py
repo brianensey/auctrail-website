@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the static auctrail.com pages from one shared header and footer (Dec 13, 2026)."""
+"""Builds the static surtrail.com pages from one shared header and footer (Dec 13, 2026)."""
 import json
 import os
 import shutil
@@ -14,35 +14,35 @@ shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site, app screenshots included (made Dec 24, 2026; no longer taken from the demo on each build).
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
 VER = time.strftime("%Y%m%d%H%M", time.gmtime())  # new on every build, so browsers always fetch the latest styles and pictures
-DEMO = "https://demo.auctrail.com"
+DEMO = "https://demo.surtrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
-SIGNUP = "https://app.auctrail.com/signup?plan="
-# Change to True when v2 and live Stripe payments are on at app.auctrail.com. Until then the buttons can't be used.
+SIGNUP = "https://app.surtrail.com/signup?plan="
+# Change to True when v2 and live Stripe payments are on at app.surtrail.com. Until then the buttons can't be used.
 # Closed again Dec 23, 2026 while the new flow is built (Brian). True opens the plan buttons and takes the bar off every page.
-# The live signup page is closed separately: Cloudflare redirect rule "Signup closed until launch" on app.auctrail.com/signup.
+# The live signup page is closed separately: Cloudflare redirect rule "Signup closed until launch" on app.surtrail.com/signup.
 SIGNUP_OPEN = False
-DEV_BAR = "" if SIGNUP_OPEN else """  <div class="devbar" role="status"><b>Under development</b> Auctrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
+DEV_BAR = "" if SIGNUP_OPEN else """  <div class="devbar" role="status"><b>Under development</b> Surtrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
 """
 
-SITE = "https://auctrail.com"
+SITE = "https://surtrail.com"
 # IndexNow (Bing, DuckDuckGo's source, Yandex and others): this key only proves we own the site, and it is public by design.
 INDEXNOW_KEY = "e510063958366dfb23623a6b170cd362"
-# Visit counts come from Cloudflare Web Analytics, turned on for auctrail.com in the Cloudflare dashboard
+# Visit counts come from Cloudflare Web Analytics, turned on for surtrail.com in the Cloudflare dashboard
 # (Brian, Dec 18, 2026; replaced Google Analytics after Coalition's privacy scan). It sets no cookies and
 # Cloudflare adds its small script itself, so nothing is needed in these pages for it.
 # Umami (Brian, Dec 21, 2026) also counts visits: our own copy on the Coolify server, no cookies.
 # The website ID is public by design. data-domains keeps previews and test copies out of the counts.
 ANALYTICS = ('<script defer src="https://stats.alderbrim.net/script.js" '
              'data-website-id="c7e38eaa-1c17-49bf-903d-04aaf5028f1f" '
-             'data-domains="auctrail.com,www.auctrail.com"></script>')
-# Google Search Console now verifies auctrail.com by this public meta tag (it used to verify through Google Analytics).
+             'data-domains="surtrail.com,www.surtrail.com"></script>')
+# Google Search Console now verifies surtrail.com by this public meta tag (it used to verify through Google Analytics).
 INDEXED = []  # every page that belongs in the sitemap
 # Tells search engines who we are and what the product is. Only says what the pages say.
 ABOUT = json.dumps({"@context": "https://schema.org", "@graph": [
-    {"@type": "Organization", "@id": SITE + "/#org", "name": "Auctrail", "legalName": "Auctrail LLC", "url": SITE + "/", "email": "info@auctrail.com",
+    {"@type": "Organization", "@id": SITE + "/#org", "name": "Surtrail", "legalName": "Auctrail LLC", "url": SITE + "/", "email": "info@surtrail.com",
      "address": {"@type": "PostalAddress", "postOfficeBoxNumber": "1111", "addressLocality": "Choctaw", "addressRegion": "OK", "postalCode": "73020", "addressCountry": "US"}},
-    {"@type": "WebSite", "@id": SITE + "/#site", "name": "Auctrail", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
-    {"@type": "SoftwareApplication", "name": "Auctrail", "url": SITE + "/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser",
+    {"@type": "WebSite", "@id": SITE + "/#site", "name": "Surtrail", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
+    {"@type": "SoftwareApplication", "name": "Surtrail", "url": SITE + "/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser",
      "description": "Surplus property management software for cities, counties, school districts and other public agencies.", "publisher": {"@id": SITE + "/#org"}},
 ]})
 
@@ -62,7 +62,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
         seo = f'''<link rel="canonical" href="{url}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Auctrail">
+<meta property="og:site_name" content="Surtrail">
 <meta property="og:image" content="{SITE}/img/dashboard.jpg">
 <meta name="twitter:card" content="summary_large_image">'''
         if path == "index.html":
@@ -87,7 +87,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
 </head>
 <body>
 {DEV_BAR}{bar}  <header class="top">
-    <a class="logo" href="/" aria-label="Auctrail home">auctrail<span>.</span><sup>TM</sup></a>
+    <a class="logo" href="/" aria-label="Surtrail home">surtrail<span>.</span><sup>TM</sup></a>
     <nav class="pills" id="mainnav" aria-label="Main">
       {links}
     </nav>
@@ -95,11 +95,11 @@ def page(path, title, desc, active, body, ld=None, bar=""):
   </header>
 {body}
   <footer class="foot">
-    <a class="logo small" href="/">auctrail<span>.</span><sup>TM</sup></a>
+    <a class="logo small" href="/">surtrail<span>.</span><sup>TM</sup></a>
     <nav aria-label="Footer">
       <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
     </nav>
-    <span>© 2026 Auctrail LLC</span>
+    <span>© 2026 Auctrail LLC, doing business as Surtrail</span>
   </footer>
 <script>
   (function () {{
@@ -148,7 +148,7 @@ BOOKS = icon('<g transform="translate(-3)"><path d="M8 10h12v44H8zM8 18h12M8 46h
 BADGE = icon('<g transform="translate(-7)"><path d="M32 4c5 4 11 5.500 17 4l6 9c-3 5-3 9-1 15 2 13-8 22-22 28C18 54 8 45 10 32c2-6 2-10-1-15l6-9c6 1.500 12 0 17-4z"/><path d="M32 19l3.500 7.700 8.400.9-6.300 5.600 1.800 8.300L32 37.300l-7.400 4.200 1.800-8.300-6.300-5.600 8.400-.9z"/></g>')
 
 # ---------- Product (home) ----------
-page("index.html", "Surplus Property Management Software for Government | Auctrail",
+page("index.html", "Surplus Property Management Software for Government | Surtrail",
      "Track surplus property from intake to council approval to disposal. Built for cities, counties and school districts, with approval memos and a full audit trail.",
      "Product", f"""
   <section class="hero">
@@ -165,7 +165,7 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
     <div class="offer">
       <div>
         <p class="mono green">Two spots</p>
-        <h2>Get Auctrail free for a year.</h2>
+        <h2>Get Surtrail free for a year.</h2>
         <p>We’re choosing two organizations to use the Basic plan free for 12 months. All we ask is your honest feedback along the way.</p>
       </div>
       <a class="btn btn-green" href="/free-year/">Apply for a free year</a>
@@ -173,10 +173,10 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
   </section>
 
   <section class="wrap">
-<!-- Front-page animation: real Auctrail screens of one truck, from Submitted to Sold (Dec 24, 2026). Silent. -->
+<!-- Front-page animation: real Surtrail screens of one truck, from Submitted to Sold (Dec 24, 2026). Silent. -->
 <figure class="tour">
-<video id="tour" autoplay muted loop playsinline preload="metadata" width="1280" height="808" poster="/img/front-page.jpg?v={VER}" aria-label="Animation of real Auctrail screens: a truck is submitted, reviewed, signed for by the Approval Officer, checked in and sold at auction"><source src="/img/front-page.mp4?v={VER}" type="video/mp4"></video>
-<figcaption>One truck, from first entry to final sale. Real Auctrail screens with a sample city.</figcaption>
+<video id="tour" autoplay muted loop playsinline preload="metadata" width="1280" height="808" poster="/img/front-page.jpg?v={VER}" aria-label="Animation of real Surtrail screens: a truck is submitted, reviewed, signed for by the Approval Officer, checked in and sold at auction"><source src="/img/front-page.mp4?v={VER}" type="video/mp4"></video>
+<figcaption>One truck, from first entry to final sale. Real Surtrail screens with a sample city.</figcaption>
 </figure>
 <script>
 (function(){{var v=document.getElementById("tour");if(matchMedia("(prefers-reduced-motion: reduce)").matches){{v.removeAttribute("autoplay");v.controls=true;v.pause();}}}})();
@@ -187,10 +187,10 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
     <h2>See it in action</h2>
     <p class="sub">Real screens with a sample city. <a href="{DEMO}" target="_blank" rel="noopener">Open the demo yourself</a>: it’s already filled in.</p>
     <div class="shots2" style="margin-top:32px">
-      {shot("assets", "Overview: every item, filtered by stage, with ticket numbers and departments.", "Auctrail Overview page")}
-      {shot("item", "An item’s page: details, approval, how it left and its full history.", "Auctrail item page with history")}
-      {shot("sign", "Your Approval Officer looks over each item and signs, with no account needed.", "Auctrail approval memo page with item photos and Approve buttons")}
-      {shot("dashboard", "Home: what needs you, and how many items are in each stage.", "Auctrail Home page")}
+      {shot("assets", "Overview: every item, filtered by stage, with ticket numbers and departments.", "Surtrail Overview page")}
+      {shot("item", "An item’s page: details, approval, how it left and its full history.", "Surtrail item page with history")}
+      {shot("sign", "Your Approval Officer looks over each item and signs, with no account needed.", "Surtrail approval memo page with item photos and Approve buttons")}
+      {shot("dashboard", "Home: what needs you, and how many items are in each stage.", "Surtrail Home page")}
     </div>
   </section>
 
@@ -207,7 +207,7 @@ page("index.html", "Surplus Property Management Software for Government | Auctra
     <div class="next">
       <a href="/how-it-works/"><h3>How it works</h3><p>Six stages, your approval rule, and approval memos in one click.</p><span class="go">How it works →</span></a>
       <a href="/security/"><h3>Security</h3><p>Department walls, a full audit trail and encrypted nightly backups.</p><span class="go">Security →</span></a>
-      <a href="/contact/"><h3>Contact</h3><p>Ask a question about Auctrail for your agency.</p><span class="go">Contact →</span></a>
+      <a href="/contact/"><h3>Contact</h3><p>Ask a question about Surtrail for your agency.</p><span class="go">Contact →</span></a>
     </div>
   </section>
 {CTA}""")
@@ -222,12 +222,12 @@ SCAN = icon('<g transform="translate(-3)"><path d="M4 16V4h12M48 4h12v12M60 48v1
 BELL = icon('<g transform="translate(-6)"><path d="M32 5v5M14 46c4-4 5-9 5-18a13 18 0 0 1 26 0c0 9 1 14 5 18zM26 51a6 6 0 0 0 12 0M10 17c-2 3-3 7-3 11M54 17c2 3 3 7 3 11"/></g>')
 
 # ---------- How it works ----------
-page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pickup | Auctrail",
+page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pickup | Surtrail",
      "Replace paper disposal forms. Departments submit surplus items, one memo approves them, and each record shows how the item was sold, donated or scrapped.",
      "How it works", f"""
   <section class="pagehead">
     <h1>Built around how councils actually approve surplus.</h1>
-    <p class="lede">Set your rule once: a memo for every item, a memo only above a dollar amount, or internal approval. Auctrail does the paperwork from there.</p>
+    <p class="lede">Set your rule once: a memo for every item, a memo only above a dollar amount, or internal approval. Surtrail does the paperwork from there.</p>
   </section>
 
   <section class="wrap split">
@@ -244,7 +244,7 @@ page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pic
       </ol>
     </div>
     <div class="cards">
-      <div class="card">{MEMO}<h3>Memo in one click</h3><p>Auctrail writes the letter with your seal and wording. Email it, print it or save the PDF.</p></div>
+      <div class="card">{MEMO}<h3>Memo in one click</h3><p>Surtrail writes the letter with your seal and wording. Email it, print it or save the PDF.</p></div>
       <div class="card">{SIGN}<h3>One signature, many items</h3><p>Your Approval Officer approves or turns down each item, then signs with a typed name and an emailed code. No account needed.</p></div>
       <div class="card">{SCAN}<h3>Scan the tag, open the record</h3><p>QR asset tags link straight to the item on an iPad or iPhone. See our <a href="/hardware/">recommended hardware</a>.</p></div>
       <div class="card">{BELL}<h3>Alerts that don’t flood</h3><p>The Surplus Manager hears about new items, and departments hear when theirs move. Alerts are grouped every few minutes.</p></div>
@@ -253,12 +253,12 @@ page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pic
 
   <section class="wrap">
     <div class="shots2">
-      {shot("intake", "Intake: log an item. The VIN fills in a vehicle’s year, make and model.", "Auctrail new item form with a truck filled in")}
-      {shot("approvals", "Approvals: review what departments submitted, then send it to the Approval Officer.", "Auctrail approvals page")}
-      {shot("received", "Receiving: check in items when they arrive, and record the disposal when they leave.", "Auctrail Receiving page")}
-      {shot("pickup", "Pickup: sold items wait here until the buyer has them.", "Auctrail Pickup page")}
-      {shot("dispositions", "Closed: how each item left, who got it and what it brought in.", "Auctrail Closed page")}
-      {shot("reports", "Reports: money, sales, closed items and history, in Excel or PDF.", "Auctrail Reports page")}
+      {shot("intake", "Intake: log an item. The VIN fills in a vehicle’s year, make and model.", "Surtrail new item form with a truck filled in")}
+      {shot("approvals", "Approvals: review what departments submitted, then send it to the Approval Officer.", "Surtrail approvals page")}
+      {shot("received", "Receiving: check in items when they arrive, and record the disposal when they leave.", "Surtrail Receiving page")}
+      {shot("pickup", "Pickup: sold items wait here until the buyer has them.", "Surtrail Pickup page")}
+      {shot("dispositions", "Closed: how each item left, who got it and what it brought in.", "Surtrail Closed page")}
+      {shot("reports", "Reports: money, sales, closed items and history, in Excel or PDF.", "Surtrail Reports page")}
     </div>
   </section>
 
@@ -266,8 +266,8 @@ page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pic
     <h2>Common questions</h2>
     <div class="cards two" style="margin-top:28px">
       <div class="card"><h3>What is surplus property?</h3><p>Equipment, vehicles, furniture and other things a public agency owns and no longer needs. Many agencies must have it declared surplus before it can be sold, donated or thrown away.</p></div>
-      <div class="card"><h3>Does every item need council approval?</h3><p>That depends on your state law and local policy. Auctrail follows the rule you set: every item, only items above a dollar amount, or approval by your Surplus Manager.</p></div>
-      <div class="card"><h3>Does Auctrail sell the items?</h3><p>No. You sell them wherever you do now, such as GovDeals, Public Surplus or Municibid. Auctrail keeps the approval and the record of the sale.</p></div>
+      <div class="card"><h3>Does every item need council approval?</h3><p>That depends on your state law and local policy. Surtrail follows the rule you set: every item, only items above a dollar amount, or approval by your Surplus Manager.</p></div>
+      <div class="card"><h3>Does Surtrail sell the items?</h3><p>No. You sell them wherever you do now, such as GovDeals, Public Surplus or Municibid. Surtrail keeps the approval and the record of the sale.</p></div>
       <div class="card"><h3>Can it replace our asset disposal form?</h3><p>Yes. Departments enter the same details on a screen, with photos, and the approval memo is made for you. Only have one or two items? Use our <a href="/surplus-property-disposal-form/">free disposal form</a>.</p></div>
       <div class="card"><h3>How do we declare property surplus?</h3><p>Most agencies do it by a resolution or recorded vote. See our <a href="/guides/how-to-declare-surplus-property/">step-by-step guide</a> and <a href="/guides/surplus-resolution-template/">sample resolution</a>.</p></div>
     </div>
@@ -275,12 +275,12 @@ page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pic
 {CTA}""")
 
 # ---------- Security ----------
-page("security/index.html", "Security, Audit Trail and Backups | Auctrail",
-     "How Auctrail protects government surplus property records: access by department, a full audit trail of every change, and encrypted nightly backups.",
+page("security/index.html", "Security, Audit Trail and Backups | Surtrail",
+     "How Surtrail protects government surplus property records: access by department, a full audit trail of every change, and encrypted nightly backups.",
      "Security", f"""
   <section class="pagehead">
     <h1>Your records, kept separate, traceable and safe.</h1>
-    <p class="lede">Surplus records are public business. Auctrail keeps them organized, limited to the right people, and recoverable.</p>
+    <p class="lede">Surplus records are public business. Surtrail keeps them organized, limited to the right people, and recoverable.</p>
   </section>
 
   <section class="wrap four">
@@ -292,8 +292,8 @@ page("security/index.html", "Security, Audit Trail and Backups | Auctrail",
 
   <section class="wrap">
     <div class="shots2">
-      {shot("item", "Every item keeps its history: who entered, approved and closed it, and when.", "Auctrail item history")}
-      {shot("reports", "Reports for meetings, budget season and auditors, in Excel or PDF.", "Auctrail reports page")}
+      {shot("item", "Every item keeps its history: who entered, approved and closed it, and when.", "Surtrail item history")}
+      {shot("reports", "Reports for meetings, budget season and auditors, in Excel or PDF.", "Surtrail reports page")}
     </div>
   </section>
 {CTA}""")
@@ -304,18 +304,18 @@ def art(name, alt):
     return f'<img class="hw-art" src="/img/{name}.jpg?v={VER}" width="1200" height="900" alt="{alt}">'
 
 
-IPAD_BAR = """  <div class="devbar" role="status"><b>iPad app in development</b> Our Apple iPad app is on its way. You can use Auctrail on an iPad today, scanning included. <a href="/ipad/">See how to add it to your iPad</a>.</div>
+IPAD_BAR = """  <div class="devbar" role="status"><b>iPad app in development</b> Our Apple iPad app is on its way. You can use Surtrail on an iPad today, scanning included. <a href="/ipad/">See how to add it to your iPad</a>.</div>
 """
-IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Auctrail right after its tag was scanned")
-PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing an Auctrail asset tag, beside a roll of labels")
+IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Surtrail right after its tag was scanned")
+PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing a Surtrail asset tag, beside a roll of labels")
 def ipad(name, step, caption, alt):
     """A real screen of the iPad app with a sample item (new-site/img/)."""
     return (f'<figure class="shot ipad"><img src="/img/{name}.jpg?v={VER}" width="1400" height="933" loading="lazy" alt="{alt}">'
             f'<figcaption><b>{step}</b>{caption}</figcaption></figure>')
 
 
-page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | Auctrail",
-     "The hardware we recommend for Auctrail: an Apple iPad and a Brother QL-820NWBc label printer, which labels hold up outdoors, and why there is no Android version.",
+page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | Surtrail",
+     "The hardware we recommend for Surtrail: an Apple iPad and a Brother QL-820NWBc label printer, which labels hold up outdoors, and why there is no Android version.",
      "Hardware", f"""
   <section class="pagehead">
     <h1>Two pieces of hardware. That’s all most agencies need.</h1>
@@ -335,8 +335,8 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
       <ul class="ticks">
         <li>Any iPad that still gets updates from Apple. The standard model is plenty.</li>
         <li>The built-in camera takes the photos and reads the tags. No separate scanner.</li>
-        <li>Add Auctrail to the Home Screen and it opens full screen, like an app.</li>
-        <li>Auctrail needs an internet connection, so choose a cellular iPad if your yard has no Wi-Fi.</li>
+        <li>Add Surtrail to the Home Screen and it opens full screen, like an app.</li>
+        <li>Surtrail needs an internet connection, so choose a cellular iPad if your yard has no Wi-Fi.</li>
       </ul>
       <p class="small">An iPhone works too.</p>
     </div>
@@ -356,15 +356,15 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
   </section>
 
   <section class="wrap" id="ipad-app">
-    <h2>Auctrail on the iPad</h2>
-    <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. These are screens from the iPad app we’re building now. Until it’s ready, <a href="/ipad/">add Auctrail to your iPad’s Home Screen</a> and scan from there.</p>
+    <h2>Surtrail on the iPad</h2>
+    <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. These are screens from the iPad app we’re building now. Until it’s ready, <a href="/ipad/">add Surtrail to your iPad’s Home Screen</a> and scan from there.</p>
     <div class="shots2 ipads">
-      {ipad("ipad-scan", "Scan the tag", "Point the camera at the tag. If it won’t scan, type the number.", "Auctrail iPad app scanning the QR tag on a truck door")}
-      {ipad("ipad-item", "See the item right away", "Its photos, where it is in the process, and what you can do next.", "Auctrail iPad app showing a pickup truck with its photo, stage and buttons")}
-      {ipad("ipad-add-photos", "Add an item: photos", "Take them on the spot, or pick them from the photo library.", "Auctrail iPad app, adding an item: a Take a photo button beside two photos of a truck")}
-      {ipad("ipad-add-details", "Add an item: what it is", "The VIN fills in the year, make and model. One step at a time.", "Auctrail iPad app, adding an item: category, VIN, year, make, model and tag")}
-      {ipad("ipad-check-in", "Check in what arrives", "Tick what was brought in, right in the yard.", "Auctrail iPad app, Received page with a truck ticked")}
-      {ipad("ipad-close-out", "Close it out on the spot", "How it left and who got it. The net is worked out for you.", "Auctrail iPad app, closing out a truck sold at auction")}
+      {ipad("ipad-scan", "Scan the tag", "Point the camera at the tag. If it won’t scan, type the number.", "Surtrail iPad app scanning the QR tag on a truck door")}
+      {ipad("ipad-item", "See the item right away", "Its photos, where it is in the process, and what you can do next.", "Surtrail iPad app showing a pickup truck with its photo, stage and buttons")}
+      {ipad("ipad-add-photos", "Add an item: photos", "Take them on the spot, or pick them from the photo library.", "Surtrail iPad app, adding an item: a Take a photo button beside two photos of a truck")}
+      {ipad("ipad-add-details", "Add an item: what it is", "The VIN fills in the year, make and model. One step at a time.", "Surtrail iPad app, adding an item: category, VIN, year, make, model and tag")}
+      {ipad("ipad-check-in", "Check in what arrives", "Tick what was brought in, right in the yard.", "Surtrail iPad app, Received page with a truck ticked")}
+      {ipad("ipad-close-out", "Close it out on the spot", "How it left and who got it. The net is worked out for you.", "Surtrail iPad app, closing out a truck sold at auction")}
     </div>
   </section>
 
@@ -374,14 +374,14 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
     <div class="where">
       <div class="card"><p class="mono green">Indoors</p><h3>Brother DK-1209 paper labels</h3><p>2.4 × 1.1 inches, for the QL-820NWBc. Good for offices, storerooms and shops. Paper labels fade in sunlight and don’t hold up in rain.</p></div>
       <div class="card"><p class="mono green">Vehicles</p><h3>The same label, out of the weather</h3><p>Put it inside the cab or the door frame, where sun and rain can’t reach it. No extra hardware needed.</p></div>
-      <div class="card"><p class="mono green">Left outside</p><h3>Brother TZe laminated tape</h3><p>Made to resist water, scuffs and fading from the sun. Choose the extra-strength adhesive, like TZeS261, for painted metal and rough surfaces.</p><p class="small">Needs a different printer, the Brother PT-P950NW. Auctrail doesn’t have a tag size for this tape yet. <a href="/contact/">Tell us</a> if you need it.</p></div>
+      <div class="card"><p class="mono green">Left outside</p><h3>Brother TZe laminated tape</h3><p>Made to resist water, scuffs and fading from the sun. Choose the extra-strength adhesive, like TZeS261, for painted metal and rough surfaces.</p><p class="small">Needs a different printer, the Brother PT-P950NW. Surtrail doesn’t have a tag size for this tape yet. <a href="/contact/">Tell us</a> if you need it.</p></div>
     </div>
   </section>
 
   <section class="wrap split">
     <div>
       <h2>Why there’s no Android version</h2>
-      <p class="sub">We chose this on purpose. Surplus records have to hold up in an audit, so we build Auctrail for proven hardware and keep the list short.</p>
+      <p class="sub">We chose this on purpose. Surplus records have to hold up in an audit, so we build Surtrail for proven hardware and keep the list short.</p>
     </div>
     <div class="cards">
       <div class="card"><h3>Android runs on almost anything</h3><p>Any company can put Android on a device, including very low-cost hardware. Cameras, screens and speed vary widely, and we can’t test them all.</p></div>
@@ -394,11 +394,11 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | A
   <section class="wrap">
     <h2>Good to know</h2>
     <div class="four" style="margin-top:28px">
-      <div><h3>Do I have to buy anything?</h3><p>No. Auctrail works in a web browser on a Mac or Windows computer. The iPad and printer make work away from the desk faster.</p></div>
-      <div><h3>We already have Android tablets.</h3><p>We don’t test or support Auctrail on Android. Use a computer, an iPad or an iPhone instead.</p></div>
-      <div><h3>Where do we buy them?</h3><p>From the store or vendor your agency already uses. Auctrail doesn’t sell hardware.</p></div>
+      <div><h3>Do I have to buy anything?</h3><p>No. Surtrail works in a web browser on a Mac or Windows computer. The iPad and printer make work away from the desk faster.</p></div>
+      <div><h3>We already have Android tablets.</h3><p>We don’t test or support Surtrail on Android. Use a computer, an iPad or an iPhone instead.</p></div>
+      <div><h3>Where do we buy them?</h3><p>From the store or vendor your agency already uses. Surtrail doesn’t sell hardware.</p></div>
     </div>
-    <p class="tm">Product pictures are illustrations; the actual products look different. The iPad screens show a sample item. Apple, iPad, iPhone, Mac and AirPrint are trademarks of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Auctrail isn’t affiliated with or endorsed by these companies.</p>
+    <p class="tm">Product pictures are illustrations; the actual products look different. The iPad screens show a sample item. Apple, iPad, iPhone, Mac and AirPrint are trademarks of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Surtrail isn’t affiliated with or endorsed by these companies.</p>
   </section>
 {CTA}""", bar=IPAD_BAR)
 
@@ -420,7 +420,7 @@ cards = "\n".join(
     f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>10 daily backups</li><li>iPad app</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
     for n, pr, u, st, fo in PLANS
 )
-page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month | Auctrail",
+page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month | Surtrail",
      "Published prices for public agencies: $19, $39, $79 or $149 a month, or a dedicated VPS for $299. Every plan includes every feature.",
      "Pricing", f"""
   <section class="pagehead">
@@ -431,11 +431,11 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
   <section class="wrap plans">
 {cards}
     <div class="plan wide">
-      <div><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">Auctrail on a virtual private server (VPS) of your own.</p></div>
+      <div><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">Surtrail on a virtual private server (VPS) of your own.</p></div>
       <ul class="two"><li>Unlimited users</li><li>4 cores</li><li>8 GB RAM</li><li>100 GB MaxIOPS high-performance storage</li><li>1000 Mbps internet and IPv4 included</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app</li><li>A server just for your agency</li><li>Every feature included</li></ul>
       <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
     </div>
-    <p class="pay">Card payments are handled by Stripe. Your card number never reaches Auctrail.</p>
+    <p class="pay">Card payments are handled by Stripe. Your card number never reaches Surtrail.</p>
     <p class="pay">Need to pay by purchase order or check? <a href="/contact/#po">Contact us</a>.</p>
   </section>
 
@@ -482,7 +482,7 @@ def form_script(action, done):
       id = turnstile.render("#check", { sitekey: "0x4AAAAAAEvd7BG-w1BMGrHJ", action: "{action}", theme: "dark",
         callback: function (t) { token = t; b.disabled = false; },
         "expired-callback": function () { token = ""; b.disabled = true; },
-        "error-callback": function () { token = ""; b.disabled = true; say("The spam check couldn’t load. Reload the page, or email beta@auctrail.com.", "bad"); } });
+        "error-callback": function () { token = ""; b.disabled = true; say("The spam check couldn’t load. Reload the page, or email beta@surtrail.com.", "bad"); } });
     };
     f.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -495,7 +495,7 @@ def form_script(action, done):
           if (!r.ok) throw r;{done}
         })
         .catch(function (r) {
-          say(r && r.message && "ok" in r ? r.message : "We couldn’t confirm it was sent. Please email beta@auctrail.com.", "bad");
+          say(r && r.message && "ok" in r ? r.message : "We couldn’t confirm it was sent. Please email beta@surtrail.com.", "bad");
           b.textContent = label; token = "";
           if (window.turnstile) turnstile.reset(id);
         });
@@ -508,11 +508,11 @@ def form_script(action, done):
 # ---------- Free year ----------
 # The form goes to the auctrail-website-email Worker (workers/website-email), which puts it in Chatwoot, inbox "Free year applications".
 ORG_TYPES = ["City or town", "County", "School or college", "Police, fire or public safety", "State or other government", "Nonprofit", "Business", "Something else"]
-page("free-year/index.html", "Free Surplus Property Software for a Year: Apply | Auctrail",
-     "Auctrail is choosing two organizations to use the Basic plan free for 12 months in return for feedback. Apply in a minute.",
+page("free-year/index.html", "Free Surplus Property Software for a Year: Apply | Surtrail",
+     "Surtrail is choosing two organizations to use the Basic plan free for 12 months in return for feedback. Apply in a minute.",
      "", """
   <section class="pagehead">
-    <h1>Use Auctrail free for a year.</h1>
+    <h1>Use Surtrail free for a year.</h1>
     <p class="lede">We’re choosing two organizations to use the Basic plan free for 12 months. In return, you tell us what works and what doesn’t.</p>
   </section>
 
@@ -529,14 +529,14 @@ page("free-year/index.html", "Free Surplus Property Software for a Year: Apply |
       <div id="check"></div>
       <button class="btn btn-green" type="submit" disabled>Send application</button>
       <p class="formnote" id="formstatus" role="status">We only use this to choose the two organizations and to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
-      <noscript><p class="formnote">This form needs JavaScript. You can email <a href="mailto:beta@auctrail.com">beta@auctrail.com</a> instead.</p></noscript>
+      <noscript><p class="formnote">This form needs JavaScript. You can email <a href="mailto:beta@surtrail.com">beta@surtrail.com</a> instead.</p></noscript>
     </form>
     <div class="cards">
       <div class="card"><h3>What you get</h3><p>The <a href="/pricing/">Basic plan</a> for 12 months: 2 users, 10 GB of photo storage, 10 daily backups and every feature. It’s normally $39 a month.</p></div>
       <div class="card"><h3>What we ask</h3><p>Use it for your real surplus property, and give us your feedback as you go.</p></div>
-      <div class="card"><h3>How we choose</h3><p>We read every application and pick the two that are the best match for Auctrail. It isn’t a drawing, and it isn’t first come, first served.</p></div>
+      <div class="card"><h3>How we choose</h3><p>We read every application and pick the two that are the best match for Surtrail. It isn’t a drawing, and it isn’t first come, first served.</p></div>
       <div class="card"><h3>If you’re chosen</h3><p>We’ll email you a code. Sign up for Basic, enter the code, and your first 12 months are free. No card needed. Two weeks before the year is up, we’ll email you to add a card if you want to keep going at $39 a month.</p></div>
-      <div class="card"><h3>Questions?</h3><p>Email <a href="mailto:beta@auctrail.com">beta@auctrail.com</a>.</p></div>
+      <div class="card"><h3>Questions?</h3><p>Email <a href="mailto:beta@surtrail.com">beta@surtrail.com</a>.</p></div>
     </div>
   </section>
 {script}
@@ -552,7 +552,7 @@ def options(*names):
 
 SHEET_ROWS = [("organization", "City or business"), ("department", "Department"), ("name", "Submitted by"), ("email", "Email"), ("item", "Item"), ("tag", "Asset tag or serial number"),
               ("condition", "Condition"), ("value", "Estimated value"), ("reason", "Why it’s surplus"), ("method", "How it should leave")]
-page("surplus-property-disposal-form/index.html", "Free Surplus Property Disposal Form to Fill In and Print | Auctrail",
+page("surplus-property-disposal-form/index.html", "Free Surplus Property Disposal Form to Fill In and Print | Surtrail",
      "Fill in a surplus property disposal form online, then print it or save it as a PDF for approval. Free for cities, counties and schools, or print it blank.",
      "", """
   <section class="pagehead">
@@ -577,13 +577,13 @@ page("surplus-property-disposal-form/index.html", "Free Surplus Property Disposa
       <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div id="check"></div>
       <button class="btn btn-green" type="submit" disabled>Get my form</button>
-      <p class="formnote" id="formstatus" role="status">Auctrail keeps a copy of what you enter and may email you about it. Please don’t enter confidential information. See our <a href="/privacy/">privacy policy</a>.</p>
+      <p class="formnote" id="formstatus" role="status">Surtrail keeps a copy of what you enter and may email you about it. Please don’t enter confidential information. See our <a href="/privacy/">privacy policy</a>.</p>
       <noscript><p class="formnote">This form needs JavaScript.</p></noscript>
     </form>
     <div class="cards">
       <div class="card"><h3>What you get</h3><p>A one-page form with everything you typed, ready for a signature from your department head and your council or board.</p></div>
       <div class="card"><h3>Check your own rules</h3><p>State law and local policy decide who has to approve. Some places need their own form. Oklahoma counties, for example, use the state’s Declaration of Surplus (SA&amp;I Form 397A).</p></div>
-      <div class="card"><h3>More than a few items?</h3><p>Auctrail does this for every item, with photos, one approval memo for the whole batch, and a record of how each one left. <a href="/how-it-works/">See how it works</a>.</p></div>
+      <div class="card"><h3>More than a few items?</h3><p>Surtrail does this for every item, with photos, one approval memo for the whole batch, and a record of how each one left. <a href="/how-it-works/">See how it works</a>.</p></div>
     </div>
   </section>
 
@@ -591,7 +591,7 @@ page("surplus-property-disposal-form/index.html", "Free Surplus Property Disposa
     <h2>Surplus Property Disposal Form</h2>
     <table>{rows}</table>
     <div class="signs"><p>Department head</p><p>Date</p><p>Approved by (council, board or manager)</p><p>Date</p></div>
-    <p class="small">Free form from auctrail.com</p>
+    <p class="small">Free form from surtrail.com</p>
   </section>
 <script>
   (function () {
@@ -618,55 +618,55 @@ page("surplus-property-disposal-form/index.html", "Free Surplus Property Disposa
           f.querySelector("h2").focus();""")))
 
 # ---------- Contact ----------
-page("contact/index.html", "Contact Auctrail | Surplus Property Software",
-     "Contact Auctrail about a demo, pricing or your agency's surplus process.",
+page("contact/index.html", "Contact Surtrail | Surplus Property Software",
+     "Contact Surtrail about a demo, pricing or your agency's surplus process.",
      "Contact", f"""
   <section class="pagehead">
     <h1>Let’s talk about your surplus process.</h1>
-    <p class="lede">Ask a question about Auctrail for your agency. Please don’t send confidential records by email.</p>
+    <p class="lede">Ask a question about Surtrail for your agency. Please don’t send confidential records by email.</p>
   </section>
 
   <section class="wrap contact">
-    <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}" target="_blank" rel="noopener">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a></p></div>
-    <div class="card" id="po"><h3>Purchase orders and checks</h3><p>Need to pay by purchase order or check? Email <a href="mailto:info@auctrail.com">info@auctrail.com</a> with your agency’s name and the plan you want. We’ll send a quote for your PO, then an invoice you can pay by check or bank transfer.</p><p>Need our W-9? Ask and we’ll email it with your quote.</p></div>
-    <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
+    <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@surtrail.com">info@surtrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}" target="_blank" rel="noopener">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a></p></div>
+    <div class="card" id="po"><h3>Purchase orders and checks</h3><p>Need to pay by purchase order or check? Email <a href="mailto:info@surtrail.com">info@surtrail.com</a> with your agency’s name and the plan you want. We’ll send a quote for your PO, then an invoice you can pay by check or bank transfer.</p><p>Need our W-9? Ask and we’ll email it with your quote.</p></div>
+    <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC, doing business as Surtrail<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
     <div class="card"><h3>Office</h3><p>We’re a fully remote company and don’t host visitors or walk-ins at this address. Please reach out by email.</p></div>
   </section>
 """)
 
 # ---------- Privacy ----------
-page("privacy/index.html", "Privacy Policy | Auctrail",
-     "How Auctrail handles information on its public website.",
+page("privacy/index.html", "Privacy Policy | Surtrail",
+     "How Surtrail handles information on its public website.",
      "", """
   <section class="pagehead">
     <h1>Privacy, explained clearly.</h1>
-    <p class="lede">Effective December 22, 2026. This policy covers the public Auctrail website.</p>
+    <p class="lede">Effective December 22, 2026. This policy covers the public Surtrail website.</p>
   </section>
 
   <section class="wrap legal">
     <h2>Information you provide</h2>
-    <p>When you email Auctrail, we receive the information you choose to send, such as your name, organization, email address and message. When you apply for a free year, the form sends us your name, email address, city or business name, and type of organization. When you fill in the surplus property disposal form, it sends us what you enter about yourself and the item, and we keep a copy.</p>
+    <p>When you email Surtrail, we receive the information you choose to send, such as your name, organization, email address and message. When you apply for a free year, the form sends us your name, email address, city or business name, and type of organization. When you fill in the surplus property disposal form, it sends us what you enter about yourself and the item, and we keep a copy.</p>
     <h2>How information is used</h2>
-    <p>We use it to answer questions, arrange demos, choose organizations for the free year, follow up on forms you send us, understand product interest, and communicate about Auctrail. Please don’t send confidential records or account information by email.</p>
+    <p>We use it to answer questions, arrange demos, choose organizations for the free year, follow up on forms you send us, understand product interest, and communicate about Surtrail. Please don’t send confidential records or account information by email.</p>
     <h2>Service providers</h2>
-    <p>Auctrail uses service providers to host the website, deliver email, keep business records, count website visits and block spam. Our forms use Cloudflare Turnstile to check that they aren’t being filled in by a bot. They process information only as needed to provide those services.</p>
+    <p>Surtrail uses service providers to host the website, deliver email, keep business records, count website visits and block spam. Our forms use Cloudflare Turnstile to check that they aren’t being filled in by a bot. They process information only as needed to provide those services.</p>
     <h2>Website analytics and cookies</h2>
     <p>We count website visits with two tools: Cloudflare Web Analytics, and Umami, which we run on our own server. Neither one uses cookies, follows you across other websites or collects what you type into our forms. They tell us things like which pages are read, which website or search a visit came from, the type of device and browser, and roughly where visits come from, such as the city or region. Umami uses your IP address to work out that rough location, but doesn’t store it. We don’t use advertising trackers or tracking pixels, and this website sets no tracking cookies.</p>
     <h2>Sharing and retention</h2>
     <p>We do not sell or share personal information for advertising. Information may be kept as long as reasonably needed to respond to a request, maintain business records, meet legal obligations, or protect the service.</p>
     <h2>Your choices</h2>
-    <p>You can ask a privacy question, or ask us to tell you what information we have about you, correct it or delete it, by emailing <a href="mailto:privacy@auctrail.com">privacy@auctrail.com</a>.</p>
+    <p>You can ask a privacy question, or ask us to tell you what information we have about you, correct it or delete it, by emailing <a href="mailto:privacy@surtrail.com">privacy@surtrail.com</a>.</p>
     <h2>Children</h2>
-    <p>Auctrail is a service for government agencies and businesses. It isn’t meant for children, and we don’t knowingly collect information from anyone under 16. If you believe a child has sent us information, email <a href="mailto:privacy@auctrail.com">privacy@auctrail.com</a> and we’ll delete it.</p>
+    <p>Surtrail is a service for government agencies and businesses. It isn’t meant for children, and we don’t knowingly collect information from anyone under 16. If you believe a child has sent us information, email <a href="mailto:privacy@surtrail.com">privacy@surtrail.com</a> and we’ll delete it.</p>
     <h2>Policy updates</h2>
     <p>If this policy changes, the updated version and effective date will be published on this page.</p>
   </section>
 """)
 
 # ---------- Terms ----------
-# Terms of Service (Brian, Dec 18, 2026). Source: the "Auctrail Terms of Service" doc. The app's signup links here.
-page("terms/index.html", "Terms of Service | Auctrail",
-     "The terms for using Auctrail, the surplus property software for public agencies.",
+# Terms of Service (Brian, Dec 18, 2026). Source: the "Surtrail Terms of Service" doc. The app's signup links here.
+page("terms/index.html", "Terms of Service | Surtrail",
+     "The terms for using Surtrail, the surplus property software for public agencies.",
      "", """
   <section class="pagehead">
     <h1>Terms of Service</h1>
@@ -674,14 +674,14 @@ page("terms/index.html", "Terms of Service | Auctrail",
   </section>
 
   <section class="wrap legal">
-    <p>These terms are the agreement between Auctrail LLC (“Auctrail”, “we”) and the agency or organization that signs up (“you”). By creating an account or using Auctrail, you agree to them. If you sign up for an organization, you confirm you’re allowed to agree for it.</p>
+    <p>These terms are the agreement between Auctrail LLC, doing business as Surtrail (“Surtrail”, “we”), and the agency or organization that signs up (“you”). By creating an account or using Surtrail, you agree to them. If you sign up for an organization, you confirm you’re allowed to agree for it.</p>
     <h2>1. The service</h2>
-    <p>Auctrail is online software for tracking surplus property, from intake to approval to disposal. We may improve and change it over time.</p>
+    <p>Surtrail is online software for tracking surplus property, from intake to approval to disposal. We may improve and change it over time.</p>
     <h2>2. Your account</h2>
     <ul>
       <li>Each person needs their own sign-in. Keep passwords private.</li>
       <li>You’re responsible for what happens in your account and for removing users who leave.</li>
-      <li>Tell us at <a href="mailto:info@auctrail.com">info@auctrail.com</a> if you think your account has been misused.</li>
+      <li>Tell us at <a href="mailto:info@surtrail.com">info@surtrail.com</a> if you think your account has been misused.</li>
     </ul>
     <h2>3. Plans and payment</h2>
     <ul>
@@ -697,21 +697,21 @@ page("terms/index.html", "Terms of Service | Auctrail",
     <p>You can cancel anytime in Settings. Your plan stays active until the end of the month you’ve paid for, and then it won’t renew. We don’t give refunds for partial months.</p>
     <h2>6. Your data</h2>
     <ul>
-      <li><b>Your data belongs to you.</b> We use it only to run Auctrail for you and to help when you ask for support.</li>
+      <li><b>Your data belongs to you.</b> We use it only to run Surtrail for you and to help when you ask for support.</li>
       <li>We don’t sell your data or use it for advertising.</li>
       <li>You can export your records while your account is active.</li>
       <li>We delete your data 30 days after your account closes. Backup copies are removed on their normal schedule after that.</li>
-      <li>Please don’t store Social Security numbers, card numbers or health records in Auctrail.</li>
+      <li>Please don’t store Social Security numbers, card numbers or health records in Surtrail.</li>
       <li>Your agency is still responsible for its own public records and retention rules, and for following its own approval and disposal rules.</li>
     </ul>
     <h2>7. Fair use</h2>
-    <p>Don’t use Auctrail to break the law, try to get into other accounts, attack or overload the service, copy or resell it, or upload harmful files. We may suspend accounts that do.</p>
+    <p>Don’t use Surtrail to break the law, try to get into other accounts, attack or overload the service, copy or resell it, or upload harmful files. We may suspend accounts that do.</p>
     <h2>8. Security and uptime</h2>
-    <p>We protect your data with reasonable safeguards, including encrypted connections and nightly encrypted backups. We’ll tell you if a security problem affects your data. We work to keep Auctrail running, but we can’t promise it will never be down or have errors.</p>
+    <p>We protect your data with reasonable safeguards, including encrypted connections and nightly encrypted backups. We’ll tell you if a security problem affects your data. We work to keep Surtrail running, but we can’t promise it will never be down or have errors.</p>
     <h2>9. No warranties</h2>
-    <p>Auctrail is provided “as is” and “as available,” without warranties of any kind, to the extent the law allows.</p>
+    <p>Surtrail is provided “as is” and “as available,” without warranties of any kind, to the extent the law allows.</p>
     <h2>10. Limit of liability</h2>
-    <p>To the extent the law allows, Auctrail isn’t liable for indirect or consequential damages, lost profits or lost data. Our total liability is limited to what you paid us in the 12 months before the claim.</p>
+    <p>To the extent the law allows, Surtrail isn’t liable for indirect or consequential damages, lost profits or lost data. Our total liability is limited to what you paid us in the 12 months before the claim.</p>
     <h2>11. Government agencies</h2>
     <p>If a law that applies to your agency doesn’t allow one of these terms, that term applies only as far as the law allows, and the rest still apply.</p>
     <h2>12. Ending the agreement</h2>
@@ -721,7 +721,7 @@ page("terms/index.html", "Terms of Service | Auctrail",
     <h2>14. Governing law</h2>
     <p>These terms are governed by Oklahoma law.</p>
     <h2>15. Contact</h2>
-    <p>Auctrail LLC<br>P.O. Box 1111<br>Choctaw, OK 73020<br><a href="mailto:info@auctrail.com">info@auctrail.com</a></p>
+    <p>Auctrail LLC, doing business as Surtrail<br>P.O. Box 1111<br>Choctaw, OK 73020<br><a href="mailto:info@surtrail.com">info@surtrail.com</a></p>
   </section>
 """)
 
@@ -756,7 +756,7 @@ GUIDE_CTA = """
   <section class="wrap">
     <div class="cta">
       <h2>Tired of chasing paper for every surplus item?</h2>
-      <a class="btn btn-ink" href="/how-it-works/">See how Auctrail handles it</a>
+      <a class="btn btn-ink" href="/how-it-works/">See how Surtrail handles it</a>
     </div>
   </section>
 """
@@ -778,7 +778,7 @@ HOW_FAQ = [
 ]
 HOW_DESC = ("How cities, counties and school districts declare surplus property: list the items, approve them by resolution, "
             "dispose of them and keep the record.")
-page("guides/how-to-declare-surplus-property/index.html", "How to Declare Surplus Property: Step-by-Step Guide | Auctrail",
+page("guides/how-to-declare-surplus-property/index.html", "How to Declare Surplus Property: Step-by-Step Guide | Surtrail",
      HOW_DESC, "", f"""
   <section class="pagehead">
     <p class="mono green">Guide</p>
@@ -847,7 +847,7 @@ RES_FAQ = [
 ]
 RES_DESC = ("A free sample resolution declaring property surplus for a city council, county commission or school board. "
             "Copy it, fill in the blanks and attach your list of items.")
-page("guides/surplus-resolution-template/index.html", "Sample Surplus Property Resolution (Free Template) | Auctrail",
+page("guides/surplus-resolution-template/index.html", "Sample Surplus Property Resolution (Free Template) | Surtrail",
      RES_DESC, "", f"""
   <section class="pagehead">
     <p class="mono green">Guide</p>
@@ -915,7 +915,7 @@ OK_FAQ = [
 ]
 OK_DESC = ("Oklahoma surplus property rules for counties (SA&amp;I Form 397A and 397), cities and towns, and school districts, "
            "with the statutes and official sources.")
-page("guides/oklahoma-surplus-property/index.html", "Oklahoma Surplus Property Rules: Counties, Cities, Schools | Auctrail",
+page("guides/oklahoma-surplus-property/index.html", "Oklahoma Surplus Property Rules: Counties, Cities, Schools | Surtrail",
      OK_DESC, "", f"""
   <section class="pagehead">
     <p class="mono green">Guide · Oklahoma</p>
@@ -987,7 +987,7 @@ page("guides/oklahoma-surplus-property/index.html", "Oklahoma Surplus Property R
 {GUIDE_CTA}""", ld=guide_ld("/guides/oklahoma-surplus-property/", "Oklahoma surplus property rules", OK_DESC, OK_FAQ))
 
 # --- Guides index ---
-page("guides/index.html", "Surplus Property Guides for Public Agencies | Auctrail",
+page("guides/index.html", "Surplus Property Guides for Public Agencies | Surtrail",
      "Free guides for cities, counties and school districts: how to declare surplus property, a sample surplus resolution, Oklahoma rules and a disposal form.",
      "", """
   <section class="pagehead">
@@ -1000,7 +1000,7 @@ page("guides/index.html", "Surplus Property Guides for Public Agencies | Auctrai
       <div class="card"><h3><a href="/guides/how-to-declare-surplus-property/">How to declare surplus property</a></h3><p>The six usual steps from listing an item to closing its record, and the mistakes that cause audit trouble.</p></div>
       <div class="card"><h3><a href="/guides/surplus-resolution-template/">Sample surplus resolution</a></h3><p>A fill-in-the-blanks resolution for a council, commission or school board, ready to print.</p></div>
       <div class="card"><h3><a href="/guides/oklahoma-surplus-property/">Oklahoma surplus property rules</a></h3><p>Counties (Forms 397A and 397), cities and towns, school districts and state agencies, with sources.</p></div>
-      <div class="card"><h3><a href="/ipad/">Use Auctrail on an iPad</a></h3><p>Add Auctrail to your iPad’s Home Screen in four taps and scan tags with the camera.</p></div>
+      <div class="card"><h3><a href="/ipad/">Use Surtrail on an iPad</a></h3><p>Add Surtrail to your iPad’s Home Screen in four taps and scan tags with the camera.</p></div>
       <div class="card"><h3><a href="/surplus-property-disposal-form/">Free disposal form</a></h3><p>Fill in a surplus property disposal form online, then print it or save it as a PDF for approval.</p></div>
     </div>
   </section>
@@ -1009,27 +1009,27 @@ page("guides/index.html", "Surplus Property Guides for Public Agencies | Auctrai
 # ---------- iPad how-to (Dec 20, 2026) ----------
 # Until the App Store app is out, the website app on the Home Screen is how agencies scan on an iPad.
 IPAD_STEPS = [
-    ("Open Auctrail in Safari", "On the iPad, open <b>app.auctrail.com</b> in Safari and sign in. Then tap the <b>Share</b> button at the top (the square with an arrow)."),
+    ("Open Surtrail in Safari", "On the iPad, open <b>app.surtrail.com</b> in Safari and sign in. Then tap the <b>Share</b> button at the top (the square with an arrow)."),
     ("Tap Add to Home Screen", "Scroll the Share menu if you need to, and tap <b>Add to Home Screen</b>."),
-    ("Keep Open as Web App on, then tap Add", "Leave the name as Auctrail. On iPadOS 26 and later, make sure <b>Open as Web App</b> is on (it is by default). Tap <b>Add</b>."),
-    ("Open Auctrail from its new icon", "Auctrail now has its own icon on the Home Screen. Always open it from there: it runs full screen, like an app."),
-    ("Tap Scan", "<b>Scan</b> is in the menu when Auctrail is opened from its icon. Allow the camera the first time, then point it at an Auctrail tag to open the item. After each item, <b>Scan next</b> takes you straight to the next tag."),
+    ("Keep Open as Web App on, then tap Add", "Leave the name as Surtrail. On iPadOS 26 and later, make sure <b>Open as Web App</b> is on (it is by default). Tap <b>Add</b>."),
+    ("Open Surtrail from its new icon", "Surtrail now has its own icon on the Home Screen. Always open it from there: it runs full screen, like an app."),
+    ("Tap Scan", "<b>Scan</b> is in the menu when Surtrail is opened from its icon. Allow the camera the first time, then point it at a Surtrail tag to open the item. After each item, <b>Scan next</b> takes you straight to the next tag."),
 ]
 ipad_steps = "\n".join(
     f'''    <div class="step"><img src="/img/ipad-step-{n}.svg?v={VER}" width="960" height="680" loading="lazy" alt="Simplified drawing of step {n}: {t}">
       <div><p class="mono green">Step {n}</p><h3>{t}</h3><p>{d}</p></div></div>'''
     for n, (t, d) in enumerate(IPAD_STEPS, 1))
 IPAD_FAQ = [
-    ("Why don't I see Scan?", "Scan only shows when Auctrail is opened from its Home Screen icon, not in a normal Safari tab. Close Safari and open Auctrail from the icon."),
-    ("Is this the iPad app?", "Not yet. Our Apple iPad app is in development. Until it's in the App Store, the Home Screen version gives you the same Auctrail with scanning."),
+    ("Why don't I see Scan?", "Scan only shows when Surtrail is opened from its Home Screen icon, not in a normal Safari tab. Close Safari and open Surtrail from the icon."),
+    ("Is this the iPad app?", "Not yet. Our Apple iPad app is in development. Until it's in the App Store, the Home Screen version gives you the same Surtrail with scanning."),
     ("Does it work on an iPhone?", "Yes. The steps are the same on an iPhone."),
     ("Which printer makes the tags?", "Tags print on letter-size label sheets from any printer, or on a Brother label printer. See our <a href=\"/hardware/\">recommended hardware</a>."),
 ]
-IPAD_DESC = "How to add Auctrail to your iPad's Home Screen in four taps and scan surplus property tags with the camera, while our App Store app is in development."
-page("ipad/index.html", "Use Auctrail on an iPad, Scanning Included | Auctrail", IPAD_DESC, "", f"""
+IPAD_DESC = "How to add Surtrail to your iPad's Home Screen in four taps and scan surplus property tags with the camera, while our App Store app is in development."
+page("ipad/index.html", "Use Surtrail on an iPad, Scanning Included | Surtrail", IPAD_DESC, "", f"""
   <section class="pagehead">
-    <h1>Use Auctrail on your iPad today.</h1>
-    <p class="lede">Our Apple iPad app is in development. Until it’s in the App Store, add Auctrail to your iPad’s Home Screen. It opens full screen like an app, and you can scan tags with the camera.</p>
+    <h1>Use Surtrail on your iPad today.</h1>
+    <p class="lede">Our Apple iPad app is in development. Until it’s in the App Store, add Surtrail to your iPad’s Home Screen. It opens full screen like an app, and you can scan tags with the camera.</p>
   </section>
 
   <section class="wrap">
@@ -1046,16 +1046,16 @@ page("ipad/index.html", "Use Auctrail on an iPad, Scanning Included | Auctrail",
 {CTA}""", ld=None)
 
 # ---------- 404 ----------
-page("404.html", "Page not found | Auctrail", "This page doesn't exist.", "", """
+page("404.html", "Page not found | Surtrail", "This page doesn't exist.", "", """
   <section class="pagehead">
     <h1>That page isn’t here.</h1>
-    <p class="lede">The Auctrail website was rebuilt and some old pages are gone.</p>
+    <p class="lede">The Surtrail website was rebuilt and some old pages are gone.</p>
     <div class="row" style="justify-content:flex-start"><a class="btn btn-green" href="/">Go to the home page</a></div>
   </section>
 """)
 
 with open(os.path.join(OUT, "favicon.svg"), "w") as f:
-    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#071827"/><path fill="#FFFFFF" d="M24.02 46.0Q20.92 46.0 18.65 45.0Q16.39 44.0 15.18 42.13Q13.97 40.26 13.97 37.68Q13.97 35.26 15.07 33.39Q16.18 31.52 18.47 30.26Q20.76 29.00 24.18 28.47L32.97 27.05V32.84L25.60 34.15Q23.92 34.47 23.02 35.23Q22.13 36.0 22.13 37.42Q22.13 38.73 23.13 39.47Q24.13 40.21 25.60 40.21Q27.55 40.21 29.02 39.36Q30.5 38.52 31.31 37.07Q32.13 35.63 32.13 33.89V26.42Q32.13 24.78 30.84 23.68Q29.55 22.57 27.34 22.57Q25.23 22.57 23.63 23.73Q22.02 24.89 21.28 26.78L14.97 23.78Q15.81 21.36 17.65 19.63Q19.5 17.89 22.07 16.94Q24.65 16.00 27.71 16.00Q31.34 16.00 34.13 17.31Q36.92 18.63 38.47 20.97Q40.02 23.31 40.02 26.42V45.36H32.65V40.73L34.44 40.42Q33.18 42.31 31.65 43.55Q30.13 44.78 28.23 45.39Q26.34 46.0 24.02 46.0Z"/><circle cx="47" cy="43" r="4.5" fill="#009A5C"/></svg>\n')
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#071827"/><path fill="#FFFFFF" d="M26.79 46Q22.06 46 18.56 43.76Q15.06 41.53 13.79 37.74L19.58 35Q20.69 37.32 22.58 38.63Q24.48 39.95 26.79 39.95Q28.48 39.95 29.37 39.26Q30.27 38.58 30.27 37.37Q30.27 36.74 29.95 36.29Q29.64 35.84 29.01 35.47Q28.37 35.11 27.43 34.84L22.53 33.47Q19.01 32.47 17.11 30.24Q15.22 28 15.22 24.95Q15.22 22.26 16.58 20.26Q17.95 18.26 20.43 17.13Q22.9 16 26.11 16Q30.32 16 33.51 17.97Q36.69 19.95 38.01 23.53L32.16 26.26Q31.53 24.47 29.87 23.39Q28.22 22.32 26.11 22.32Q24.58 22.32 23.72 22.95Q22.85 23.58 22.85 24.68Q22.85 25.26 23.16 25.74Q23.48 26.21 24.19 26.58Q24.9 26.95 25.95 27.26L30.53 28.63Q34.11 29.68 36.01 31.82Q37.9 33.95 37.9 37.05Q37.9 39.74 36.51 41.74Q35.11 43.74 32.64 44.87Q30.16 46 26.79 46Z"/><circle cx="45.71" cy="41.5" r="4.5" fill="#009A5C"/></svg>\n')
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:

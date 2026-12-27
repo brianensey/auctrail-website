@@ -22,7 +22,7 @@ try:
     site = os.path.dirname(OUT)
     urls = re.findall(r"<loc>(.*?)</loc>", open(os.path.join(site, "sitemap.xml")).read())
     key = next(n[:-4] for n in os.listdir(site) if re.fullmatch(r"[0-9a-f]{32}[.]txt", n))
-    body = json.dumps({"host": "auctrail.com", "key": key, "urlList": urls}).encode()
+    body = json.dumps({"host": "surtrail.com", "key": key, "urlList": urls}).encode()
     request = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
     print("SEARCH_ENGINES_TOLD", urllib.request.urlopen(request, timeout=20).status, len(urls), "pages")
 except Exception as error:
