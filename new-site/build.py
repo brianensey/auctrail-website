@@ -363,8 +363,8 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | S
       {ipad("ipad-item", "See the item right away", "Its photos, where it is in the process, and what you can do next.", "Surtrail iPad app showing a pickup truck with its photo, stage and buttons")}
       {ipad("ipad-add-photos", "Add an item: photos", "Take them on the spot, or pick them from the photo library.", "Surtrail iPad app, adding an item: a Take a photo button beside two photos of a truck")}
       {ipad("ipad-add-details", "Add an item: what it is", "The VIN fills in the year, make and model. One step at a time.", "Surtrail iPad app, adding an item: category, VIN, year, make, model and tag")}
-      {ipad("ipad-check-in", "Check in what arrives", "Tick what was brought in, right in the yard.", "Surtrail iPad app, Received page with a truck ticked")}
-      {ipad("ipad-close-out", "Close it out on the spot", "How it left and who got it. The net is worked out for you.", "Surtrail iPad app, closing out a truck sold at auction")}
+      {ipad("ipad-check-in", "Check in what arrives", "Tick what was brought in, right in the yard.", "Surtrail iPad app, Receiving page with a truck ticked to check in")}
+      {ipad("ipad-close-out", "Record its disposal on the spot", "How it left and who got it. The net is worked out for you.", "Surtrail iPad app, recording the disposal of a truck sold at auction")}
     </div>
   </section>
 
