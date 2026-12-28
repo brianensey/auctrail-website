@@ -29,6 +29,15 @@ def badge(n, x, y):
             f'<text x="{x}" y="{y+8}" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">{n}</text>')
 
 
+# The app icon's "s." as shapes (same as app/icon.svg in the app), on a 64 by 64 square.
+ICON = '<path fill="#FFFFFF" d="M25.8 45.5Q22.1 45.5 19.6 44.3Q17 43.1 15 40.9L19.3 36.5Q20.6 38.1 22.3 38.9Q24 39.8 26.1 39.8Q28.2 39.8 29.1 39.2Q29.9 38.5 29.9 37.4Q29.9 36.4 29.3 35.9Q28.7 35.4 27.3 35.2L24.5 34.9Q21.6 34.5 19.7 33.5Q17.7 32.5 16.8 30.9Q15.8 29.2 15.8 26.9Q15.8 23.2 18.5 20.9Q21.2 18.5 25.8 18.5Q28.5 18.5 30.4 19Q32.3 19.5 33.7 20.4Q35.1 21.3 36.3 22.6L32.2 26.8Q30.9 25.6 29.4 24.9Q27.9 24.2 26.2 24.2Q24.4 24.2 23.6 24.8Q22.8 25.4 22.8 26.3Q22.8 27.4 23.4 27.9Q23.9 28.5 25.5 28.7L28.4 29.1Q32.6 29.7 34.7 31.6Q36.9 33.5 36.9 36.9Q36.9 39.3 35.5 41.3Q34.1 43.3 31.7 44.4Q29.2 45.5 25.8 45.5Z"/><path fill="#009A5C" d="M44.7 45.4Q42.5 45.4 41.4 44.3Q40.4 43.2 40.4 41.5V40.5Q40.4 38.8 41.4 37.7Q42.5 36.6 44.7 36.6Q46.9 36.6 47.9 37.7Q49 38.8 49 40.5V41.5Q49 43.2 47.9 44.3Q46.9 45.4 44.7 45.4Z"/>'
+
+
+def app_icon(x, y, size=72):
+    return (f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="16" fill="#071827"/>'
+            f'<g transform="translate({x} {y}) scale({size / 64})">{ICON}</g>')
+
+
 SW, SH = W - 68, H - 68  # screen size
 
 
@@ -76,8 +85,7 @@ def step2():
 
 def step3():
     sheet_x, sheet_w = SW/2-260, 520
-    icon = (f'<rect x="{sheet_x+30}" y="150" width="72" height="72" rx="16" fill="#071827"/>'
-            f'<text x="{sheet_x+52}" y="200" font-size="40" font-weight="800" fill="#fff">s</text><circle cx="{sheet_x+82}" cy="196" r="5" fill="{GREEN}"/>')
+    icon = app_icon(sheet_x + 30, 150)
     toggle = (f'<rect x="{sheet_x+sheet_w-90}" y="270" width="56" height="32" rx="16" fill="#34C759"/>'
               f'<circle cx="{sheet_x+sheet_w-50}" cy="286" r="13" fill="#fff"/>')
     inner = (f'<rect width="{SW}" height="{SH}" fill="#C7C7CC"/>'
@@ -101,9 +109,8 @@ def step4():
         for c in range(cols):
             x, y = 70 + c * 104, 70 + r * 130
             if (r, c) == (1, 3):
-                icons.append(f'<rect x="{x}" y="{y}" width="72" height="72" rx="16" fill="#071827"/>'
-                             f'<text x="{x+22}" y="{y+50}" font-size="40" font-weight="800" fill="#fff">s</text><circle cx="{x+52}" cy="{y+46}" r="5" fill="{GREEN}"/>'
-                             f'<text x="{x+36}" y="{y+96}" text-anchor="middle" font-size="14" fill="#fff">Surtrail</text>'
+                icons.append(app_icon(x, y)
+                             + f'<text x="{x+36}" y="{y+96}" text-anchor="middle" font-size="14" fill="#fff">Surtrail</text>'
                              + ring(x-10, y-10, 92, 116, 18) + badge(4, x+100, y+10))
             else:
                 icons.append(f'<rect x="{x}" y="{y}" width="72" height="72" rx="16" fill="#FFFFFF" opacity=".35"/>')
