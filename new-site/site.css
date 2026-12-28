@@ -22,6 +22,8 @@ p{margin:0}
 .logo{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:700;font-size:32px;letter-spacing:-0.02em;color:#FFFFFF;text-decoration:none}
 .logo span{color:#009A5C}
 .logo:hover{color:#FFFFFF}
+/* The logo is a drawing fitted to whole pixels at 134 x 26, so it is sharp on ordinary screens: keep that size (Brian, Dec 28). */
+.logo img{display:block;width:134px;height:26px}
 .logo.small{font-size:18px}
 .pills{display:flex;flex-wrap:wrap;gap:4px;background:#10273A;border:1px solid #1E3A52;padding:5px;border-radius:999px;font-size:14px;font-weight:600}
 .pills a{color:#C2CDD6;text-decoration:none;padding:9px 16px;border-radius:999px}
