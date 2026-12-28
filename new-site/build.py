@@ -14,7 +14,7 @@ shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site, app screenshots included (made Dec 24, 2026; no longer taken from the demo on each build).
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
 VER = time.strftime("%Y%m%d%H%M", time.gmtime())  # new on every build, so browsers always fetch the latest styles and pictures
-DEMO = "https://demo.surtrail.com"
+DEMO = "https://demo.auctrail.com"  # until demo.surtrail.com is turned on
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.surtrail.com/signup?plan="
 # Change to True when v2 and live Stripe payments are on at app.surtrail.com. Until then the buttons can't be used.
@@ -99,7 +99,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
     <nav aria-label="Footer">
       <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
     </nav>
-    <span>© 2026 Auctrail LLC, doing business as Surtrail</span>
+    <span>© 2026 Auctrail LLC. Surtrail is a product of Auctrail LLC</span>
   </footer>
 <script>
   (function () {{
@@ -629,7 +629,7 @@ page("contact/index.html", "Contact Surtrail | Surplus Property Software",
   <section class="wrap contact">
     <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@surtrail.com">info@surtrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}" target="_blank" rel="noopener">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a></p></div>
     <div class="card" id="po"><h3>Purchase orders and checks</h3><p>Need to pay by purchase order or check? Email <a href="mailto:info@surtrail.com">info@surtrail.com</a> with your agency’s name and the plan you want. We’ll send a quote for your PO, then an invoice you can pay by check or bank transfer.</p><p>Need our W-9? Ask and we’ll email it with your quote.</p></div>
-    <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC, doing business as Surtrail<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
+    <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC (Surtrail)<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
     <div class="card"><h3>Office</h3><p>We’re a fully remote company and don’t host visitors or walk-ins at this address. Please reach out by email.</p></div>
   </section>
 """)
@@ -674,7 +674,7 @@ page("terms/index.html", "Terms of Service | Surtrail",
   </section>
 
   <section class="wrap legal">
-    <p>These terms are the agreement between Auctrail LLC, doing business as Surtrail (“Surtrail”, “we”), and the agency or organization that signs up (“you”). By creating an account or using Surtrail, you agree to them. If you sign up for an organization, you confirm you’re allowed to agree for it.</p>
+    <p>These terms are the agreement between Auctrail LLC, which provides Surtrail (“Surtrail”, “we”), and the agency or organization that signs up (“you”). By creating an account or using Surtrail, you agree to them. If you sign up for an organization, you confirm you’re allowed to agree for it.</p>
     <h2>1. The service</h2>
     <p>Surtrail is online software for tracking surplus property, from intake to approval to disposal. We may improve and change it over time.</p>
     <h2>2. Your account</h2>
@@ -721,7 +721,7 @@ page("terms/index.html", "Terms of Service | Surtrail",
     <h2>14. Governing law</h2>
     <p>These terms are governed by Oklahoma law.</p>
     <h2>15. Contact</h2>
-    <p>Auctrail LLC, doing business as Surtrail<br>P.O. Box 1111<br>Choctaw, OK 73020<br><a href="mailto:info@surtrail.com">info@surtrail.com</a></p>
+    <p>Auctrail LLC (Surtrail)<br>P.O. Box 1111<br>Choctaw, OK 73020<br><a href="mailto:info@surtrail.com">info@surtrail.com</a></p>
   </section>
 """)
 

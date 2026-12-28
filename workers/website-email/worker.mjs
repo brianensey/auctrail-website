@@ -1,5 +1,5 @@
 // Contact-form endpoint. Credentials are Cloudflare Worker secrets, never browser variables.
-const ORIGINS = new Set(['https://auctrail.com', 'https://www.auctrail.com']);
+const ORIGINS = new Set(['https://surtrail.com', 'https://www.surtrail.com', 'https://auctrail.com', 'https://www.auctrail.com']);
 const TOPICS = new Set(['Product question', 'Pricing and availability', 'Onboarding', 'Integration', 'Something else']);
 const MAX_BYTES = 32768;
 class RequestError extends Error {
@@ -55,7 +55,7 @@ async function call(fetcher, url, options) {
 // The inbox identifier only lets someone write into that inbox, so it isn't a secret.
 const CHATWOOT = 'https://chat.auctrail.com/public/api/v1/inboxes/';
 const ORG_TYPES = ['City or town', 'County', 'School or college', 'Police, fire or public safety', 'State or other government', 'Nonprofit', 'Business', 'Something else'];
-const NOT_SAVED = 'We could not confirm it was saved. Please email beta@auctrail.com.';
+const NOT_SAVED = 'We could not confirm it was saved. Please email beta@surtrail.com.';
 // key, label in Chatwoot, longest allowed text, required, allowed choices
 const CHATWOOT_FORMS = {
   '/api/free-year': { inbox: 'qUisAE2YLWa5vdHwHs3hvbWE', action: 'free-year', title: 'Free year application', fields: [
@@ -99,7 +99,7 @@ export async function handleChatwootForm(request, env, setup, fetcher = fetch) {
     const verification = await call(fetcher, 'https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: challenge }) });
     if (!verification.ok) throw new RequestError(503, 'Verification is temporarily unavailable.');
     const verified = await verification.json();
-    if (!verified.success || !['auctrail.com', 'www.auctrail.com'].includes(verified.hostname) || verified.action !== setup.action) throw new RequestError(400, 'Please complete the spam check again.');
+    if (!verified.success || !['surtrail.com', 'www.surtrail.com', 'auctrail.com', 'www.auctrail.com'].includes(verified.hostname) || verified.action !== setup.action) throw new RequestError(400, 'Please complete the spam check again.');
     const contact = await send('/contacts', { name, email });
     if (typeof contact.source_id !== 'string' || !contact.source_id) throw new RequestError(503, NOT_SAVED);
     const person = `/contacts/${encodeURIComponent(contact.source_id)}`;
@@ -149,7 +149,7 @@ export async function handle(request, env, fetcher = fetch) {
     });
     if (!verification.ok) throw new RequestError(503, 'Verification is temporarily unavailable.');
     const verified = await verification.json();
-    if (!verified.success || !['auctrail.com', 'www.auctrail.com'].includes(verified.hostname) || verified.action !== 'contact') {
+    if (!verified.success || !['surtrail.com', 'www.surtrail.com', 'auctrail.com', 'www.auctrail.com'].includes(verified.hostname) || verified.action !== 'contact') {
       throw new RequestError(400, 'Please complete the spam check again.');
     }
     const tokenResponse = await call(fetcher, 'https://oauth2.googleapis.com/token', {
