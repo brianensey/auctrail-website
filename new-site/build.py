@@ -1061,6 +1061,9 @@ with open(os.path.join(OUT, "robots.txt"), "w") as f:
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{u}</loc></url>\n" for u in INDEXED) + "</urlset>\n")
+# Google Search Console proves surtrail.com is ours with this file (brianensey@me.com). Keep it.
+with open(os.path.join(OUT, "google18e46b25516d1fdb.html"), "w") as f:
+    f.write("google-site-verification: google18e46b25516d1fdb.html")
 with open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w") as f:
     f.write(INDEXNOW_KEY)
 print("built:", sorted(os.path.relpath(os.path.join(r, n), OUT) for r, _, fs in os.walk(OUT) for n in fs))
