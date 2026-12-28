@@ -14,7 +14,7 @@ shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 # Pictures made for the site, app screenshots included (made Dec 24, 2026; no longer taken from the demo on each build).
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
 VER = time.strftime("%Y%m%d%H%M", time.gmtime())  # new on every build, so browsers always fetch the latest styles and pictures
-DEMO = "https://demo.auctrail.com"  # until demo.surtrail.com is turned on
+DEMO = "https://demo.surtrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.surtrail.com/signup?plan="
 # Change to True when v2 and live Stripe payments are on at app.surtrail.com. Until then the buttons can't be used.

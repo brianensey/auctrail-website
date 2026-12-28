@@ -53,7 +53,7 @@ async function call(fetcher, url, options) {
 }
 // Website forms that go to Chatwoot, one inbox per form and one conversation per submission.
 // The inbox identifier only lets someone write into that inbox, so it isn't a secret.
-const CHATWOOT = 'https://chat.auctrail.com/public/api/v1/inboxes/';
+const CHATWOOT = 'https://chat.surtrail.com/public/api/v1/inboxes/';
 const ORG_TYPES = ['City or town', 'County', 'School or college', 'Police, fire or public safety', 'State or other government', 'Nonprofit', 'Business', 'Something else'];
 const NOT_SAVED = 'We could not confirm it was saved. Please email beta@surtrail.com.';
 // key, label in Chatwoot, longest allowed text, required, allowed choices
