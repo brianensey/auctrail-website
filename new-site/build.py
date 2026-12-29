@@ -31,9 +31,9 @@ INDEXNOW_KEY = "e510063958366dfb23623a6b170cd362"
 # (Brian, Dec 18, 2026; replaced Google Analytics after Coalition's privacy scan). It sets no cookies and
 # Cloudflare adds its small script itself, so nothing is needed in these pages for it.
 # Umami (Brian, Dec 21, 2026) also counts visits: our own copy on the Coolify server, no cookies.
-# The website ID is public by design. data-domains keeps previews and test copies out of the counts.
+# The website ID is public by design (surtrail.com's own since Dec 29; auctrail.com's was c7e38eaa-…). data-domains keeps previews and test copies out of the counts.
 ANALYTICS = ('<script defer src="https://stats.alderbrim.net/script.js" '
-             'data-website-id="c7e38eaa-1c17-49bf-903d-04aaf5028f1f" '
+             'data-website-id="973ab550-d1f9-4ba5-ac27-b848583e11e0" '
              'data-domains="surtrail.com,www.surtrail.com"></script>')
 # Google Search Console now verifies surtrail.com by this public meta tag (it used to verify through Google Analytics).
 INDEXED = []  # every page that belongs in the sitemap
