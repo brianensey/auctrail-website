@@ -675,7 +675,7 @@ page("terms/index.html", "Terms of Service | Surtrail",
      "", """
   <section class="pagehead">
     <h1>Terms of Service</h1>
-    <p class="lede">Effective December 20, 2026.</p>
+    <p class="lede">Effective December 30, 2026.</p>
   </section>
 
   <section class="wrap legal">
@@ -705,7 +705,7 @@ page("terms/index.html", "Terms of Service | Surtrail",
       <li><b>Your data belongs to you.</b> We use it only to run Surtrail for you and to help when you ask for support.</li>
       <li>We don’t sell your data or use it for advertising.</li>
       <li>You can export your records while your account is active.</li>
-      <li>We delete your data 30 days after your account closes. Backup copies are removed on their normal schedule after that.</li>
+      <li>We delete your data 30 days after your account closes. Encrypted backup copies can be kept longer, and we use them only to recover from a problem.</li>
       <li>Please don’t store Social Security numbers, card numbers or health records in Surtrail.</li>
       <li>Your agency is still responsible for its own public records and retention rules, and for following its own approval and disposal rules.</li>
     </ul>
