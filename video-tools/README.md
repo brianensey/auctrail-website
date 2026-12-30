@@ -20,3 +20,6 @@ Not real in the videos, on purpose: the VIN lookup's answer, the open drop-down 
 
 ## 4K (Dec 29, 2026)
 Screens are recorded at 3x (4608x2592) and drawn at 3840x2160 (K in ren.py). If media/cap1080 and media/out hold an earlier version, ren.py keeps its timing and sound, so its captions still fit, and writes to media/out4k. Zooms keep the page's whole column in view. About 4 to 9 minutes a video. The commercial in 4K: commercial/scene4.html and film4.py, pictures in im4.
+
+## Front-page animation (Dec 30, 2026)
+After `seed.py`: `python3 hero.py`, `python3 ren.py 99`, `./hero_web.sh /path/to/new-site/img` (writes front-page.mp4 and front-page.jpg, 43 seconds, 1600x1010). Dark look, silent, six stages. LOGO in eng.py points at video-tools/logo-dark.svg; no voice files are needed.
