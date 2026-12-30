@@ -158,7 +158,7 @@ def v6(b):
     v.say("|Select the box, to confirm that you've reviewed the memo, |and ask for your code.",lambda:v.click(v.p.locator('main input[type=checkbox]').first,wait=200),lambda:v.click(btn(v,'Email Me A Code'),wait=1500),hint='Then ask for your code')
     c=mails('code'); code=re.search(r'\b(\d{6})\b',c['text'])[1]; pg=v.p; v2p=v.c.new_page()
     def show_code():
-        v.p=v2p; inbox(v,c,'Grace Holloway'); v.op('ring',None); v.cam(); v.show(.25); v.cam([430,130,1106,510],0,1.45); v.p=pg
+        v.p=v2p; inbox(v,c,'Grace Holloway'); v.op('ring',None); v.cam(); v.show(.25); v.cam([330,130,1010,510],0,1.45); v.p=pg
     v.say("|A six digit code arrives at the same address. It proves that it's really you.",show_code,hint='Sent to the same address')
     v.say("|Type the code, |and click Sign Memo.",lambda:(v.cam(),v.show(.25),v.type(v.p.locator('main label',has_text='6-digit code').locator('input').last,code,per=1)),lambda:v.click(btn(v,'Sign Memo'),wait=3500),hint='Type the code, then sign')
     v.chapter(3)

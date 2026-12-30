@@ -17,3 +17,6 @@ Everything is recorded from a private copy of the app with a made-up city (City 
 - `shot.py SNAP /page ...` takes pictures of pages; `tag:PW-01482` opens an asset.
 
 Not real in the videos, on purpose: the VIN lookup's answer, the open drop-down lists, the mail window around the real emails, the Excel picture and the Scan picture.
+
+## 4K (Dec 29, 2026)
+Screens are recorded at 3x (4608x2592) and drawn at 3840x2160 (K in ren.py). If media/cap1080 and media/out hold an earlier version, ren.py keeps its timing and sound, so its captions still fit, and writes to media/out4k. Zooms keep the page's whole column in view. About 4 to 9 minutes a video. The commercial in 4K: commercial/scene4.html and film4.py, pictures in im4.

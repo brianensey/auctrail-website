@@ -1,7 +1,7 @@
 """Records the private Auctrail copy step by step and turns it into a narrated video. Times come from the voice."""
 import os,re,json,math,subprocess,shutil,numpy as np,cv2,soundfile as sf
 from lib import *; from tts import say as speak
-FPS=30; W,H=1920,1080; AX,AY,AW,AH=144,30,1632,918; VW,VH=1536,864; DPR=2; G=(127,191,47) # BGR green
+FPS=30; W,H=1920,1080; AX,AY,AW,AH=144,30,1632,918; VW,VH=1536,864; DPR=3; G=(127,191,47) # BGR green
 ROOT='/home/claude/media/'
 CSS='''<style>@font-face{font-family:IT;src:url(file:///home/claude/t/node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2);font-weight:100 900}
 *{box-sizing:border-box;margin:0}html{--p:1}body{width:1920px;height:1080px;overflow:hidden;font-family:IT;color:#E8EEF3;background:#070C12;-webkit-font-smoothing:antialiased}
@@ -13,7 +13,7 @@ class V:
     def __init__(s,num,title,steps,b,role='admin'):
         s.num,s.title,s.steps=num,title,steps; s.b=b; s.dir=f'{ROOT}cap/v{num:02d}/'; shutil.rmtree(s.dir,ignore_errors=True); os.makedirs(s.dir)
         s.view=None; s.n=0; s.beats=[]; s.cur=[VW*.55,VH*.55]; s.step=0; s.ops=None; s.kind='app'; s.scale=1; s.zoom=1.3
-        s.cp=b.new_context(viewport={'width':W,'height':H}).new_page(); s.role(role) if role else None
+        s.cp=b.new_context(viewport={'width':W,'height':H},device_scale_factor=2).new_page(); s.role(role) if role else None
     def role(s,r,**k):
         s.c=ctx(s.b,r,VW,VH,DPR,**k); s.p=s.c.new_page(); s.p.set_default_timeout(9000)
         s.c.route('**/api/vin*',lambda r:r.fulfill(json={'found':{'year':'2014','make':'Ford','model':'F-250','warning':None}}))
@@ -48,14 +48,21 @@ class V:
         fr[-1]=s.snap(); s.op('frames',fr,1.5/FPS)
     def ring(s,sel,pad=6):
         l=s.loc(sel); s.into(l); r=s.rect(l,pad); s.op('ring',r)
-        if r[2]-r[0]<VW*.72 and r[3]-r[1]<VH*.7: s.cam(r,0,s.zoom)
+        if r[2]-r[0]<VW*.72 and r[3]-r[1]<VH*.7: s.cam(r,0,s.zoom,True)
         else: s.cam()
     def unring(s): s.op('ring',None)
-    def cam(s,sel=None,pad=40,z=1.6):
+    def whole(s,r,x,w):
+        """Slides a zoom sideways so it shows the page's whole column (or pop-up) and doesn't cut words off."""
+        u=s.p.evaluate('''()=>{const d=document.querySelector('dialog[open],[role=dialog]');const m=[...document.querySelectorAll('main > *')],L=document.querySelector('nav[aria-label=Main]')||!d?m:[d];let a=1e9,b=-1e9;for(const e of L){const q=e.getBoundingClientRect();if(q.width>40&&q.height>4){a=Math.min(a,q.left);b=Math.max(b,q.right)}}return b>a?[a,b]:null}''')
+        if not u or not(u[0]-30<=(r[0]+r[2])/2<=u[1]+30): return x
+        k=u[1]-u[0]
+        return min(max(u[0]-(w-k)/2,0),VW-w) if k<=w else min(max(x,0),VW-w)
+    def cam(s,sel=None,pad=40,z=1.6,fit=None):
+        fit=fit if fit is not None else not isinstance(sel,(list,tuple))
         r=None if sel is None else (list(sel) if isinstance(sel,(list,tuple)) else s.rect(sel,pad))
         if r is None and s.view is None: return
         if r:
-            w=min(VW,max(r[2]-r[0]+60,VW/z,(r[3]-r[1]+60)*VW/VH)); h=w*VH/VW; x=min(max((r[0]+r[2])/2-w/2,0),VW-w); y=min(max((r[1]+r[3])/2-h/2,0),VH-h); r=[x,y,x+w,y+h]
+            want=r; w=min(VW,max(r[2]-r[0]+60,VW/z,(r[3]-r[1]+60)*VW/VH)); h=w*VH/VW; x=min(max((r[0]+r[2])/2-w/2,0),VW-w); y=min(max((r[1]+r[3])/2-h/2,0),VH-h); x=s.whole(want,x,w) if fit else x; r=[x,y,x+w,y+h]
         s.view=r; s.op('cam',r)
     def move(s,l,fx=.5):
         s.into(l); b=l.bounding_box(); x,y=b['x']+min(b['width']*fx,b['width']-6),b['y']+b['height']/2
