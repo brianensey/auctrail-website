@@ -23,3 +23,6 @@ Screens are recorded at 3x (4608x2592) and drawn at 3840x2160 (K in ren.py). If 
 
 ## Front-page animation (Dec 30, 2026)
 After `seed.py`: `python3 hero.py`, `python3 ren.py 99`, `./hero_web.sh /path/to/new-site/img` (writes front-page.mp4 and front-page.jpg, 43 seconds, 1600x1010). Dark look, silent, six stages. LOGO in eng.py points at video-tools/logo-dark.svg; no voice files are needed.
+
+## Website pictures (Dec 30, 2026)
+After `seed.py`: `python3 web_shots.py OUTDIR` takes all 11 app pictures for new-site/img (2160x1350, dark look). iPad pictures: shots/land-*.png on layout-check-result in auctrail-ipad, rows 642 to 2149.
