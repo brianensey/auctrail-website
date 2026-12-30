@@ -187,10 +187,10 @@ page("index.html", "Surplus Property Management Software for Government | Surtra
     <h2>See it in action</h2>
     <p class="sub">Real screens with a sample city. <a href="{DEMO}" target="_blank" rel="noopener">Open the demo yourself</a>: it’s already filled in.</p>
     <div class="shots2" style="margin-top:32px">
-      {shot("assets", "Overview: every item, filtered by stage, with ticket numbers and departments.", "Surtrail Overview page")}
-      {shot("item", "An item’s page: details, approval, how it left and its full history.", "Surtrail item page with history")}
-      {shot("sign", "Your Approval Officer looks over each item and signs, with no account needed.", "Surtrail approval memo page with item photos and Approve buttons")}
-      {shot("dashboard", "Home: what needs you, and how many items are in each stage.", "Surtrail Home page")}
+      {shot("assets", "Overview: every asset, filtered by stage, with ticket numbers and departments.", "Surtrail Overview page")}
+      {shot("item", "An asset’s page: its stage, its disposition record and the full audit trail.", "Surtrail item page with history")}
+      {shot("sign", "Your Approval Officer looks over each asset and signs, with no account needed.", "Surtrail approval memo page with item photos and Approve buttons")}
+      {shot("dashboard", "Home: how many assets are in each stage, and what’s waiting on you.", "Surtrail Home page")}
     </div>
   </section>
 
@@ -253,12 +253,14 @@ page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pic
 
   <section class="wrap">
     <div class="shots2">
-      {shot("intake", "Intake: log an item. The VIN fills in a vehicle’s year, make and model.", "Surtrail new item form with a truck filled in")}
+      {shot("intake", "Intake: log an asset. The VIN fills in a vehicle’s year, make and model.", "Surtrail new item form with a truck filled in")}
       {shot("approvals", "Approvals: review what departments submitted, then send it to the Approval Officer.", "Surtrail approvals page")}
-      {shot("received", "Receiving: check in items when they arrive, and record the disposal when they leave.", "Surtrail Receiving page")}
-      {shot("pickup", "Pickup: sold items wait here until the buyer has them.", "Surtrail Pickup page")}
-      {shot("dispositions", "Closed: how each item left, who got it and what it brought in.", "Surtrail Closed page")}
-      {shot("reports", "Reports: money, sales, closed items and history, in Excel or PDF.", "Surtrail Reports page")}
+      {shot("received", "Receiving: mark assets received when they arrive.", "Surtrail Receiving page")}
+      {shot("disposal", "Disposal: choose how each asset leaves, then record the sale or transfer.", "Surtrail Disposal page")}
+      {shot("pickup", "Pickup: sold assets wait here until they’re released to the purchaser.", "Surtrail Pickup page")}
+      {shot("dispositions", "Closed: the disposal method, the recipient and the net proceeds.", "Surtrail Closed page")}
+      {shot("reports", "Reports: funds, sales, closed assets and audit history, in Excel or PDF.", "Surtrail Reports page")}
+      {shot("item", "An asset’s page: every step, with who did it and when.", "Surtrail asset page with its audit trail")}
     </div>
   </section>
 
@@ -292,7 +294,7 @@ page("security/index.html", "Security, Audit Trail and Backups | Surtrail",
 
   <section class="wrap">
     <div class="shots2">
-      {shot("item", "Every item keeps its history: who entered, approved and closed it, and when.", "Surtrail item history")}
+      {shot("item", "Every asset keeps its audit trail: who entered, approved and closed it, and when.", "Surtrail item history")}
       {shot("reports", "Reports for meetings, budget season and auditors, in Excel or PDF.", "Surtrail reports page")}
     </div>
   </section>
@@ -310,7 +312,7 @@ IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Sur
 PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing a Surtrail asset tag, beside a roll of labels")
 def ipad(name, step, caption, alt):
     """A real screen of the iPad app with a sample item (new-site/img/)."""
-    return (f'<figure class="shot ipad"><img src="/img/{name}.jpg?v={VER}" width="1400" height="933" loading="lazy" alt="{alt}">'
+    return (f'<figure class="shot ipad"><img src="/img/{name}.jpg?v={VER}" width="1700" height="1242" loading="lazy" alt="{alt}">'
             f'<figcaption><b>{step}</b>{caption}</figcaption></figure>')
 
 
@@ -360,11 +362,11 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | S
     <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. These are screens from the iPad app we’re building now. Until it’s ready, <a href="/ipad/">add Surtrail to your iPad’s Home Screen</a> and scan from there.</p>
     <div class="shots2 ipads">
       {ipad("ipad-scan", "Scan the tag", "Point the camera at the tag. If it won’t scan, type the number.", "Surtrail iPad app scanning the QR tag on a truck door")}
-      {ipad("ipad-item", "See the item right away", "Its photos, where it is in the process, and what you can do next.", "Surtrail iPad app showing a pickup truck with its photo, stage and buttons")}
-      {ipad("ipad-add-photos", "Add an item: photos", "Take them on the spot, or pick them from the photo library.", "Surtrail iPad app, adding an item: a Take a photo button beside two photos of a truck")}
-      {ipad("ipad-add-details", "Add an item: what it is", "The VIN fills in the year, make and model. One step at a time.", "Surtrail iPad app, adding an item: category, VIN, year, make, model and tag")}
-      {ipad("ipad-check-in", "Check in what arrives", "Tick what was brought in, right in the yard.", "Surtrail iPad app, Receiving page with a truck ticked to check in")}
-      {ipad("ipad-close-out", "Record its disposal on the spot", "How it left and who got it. The net is worked out for you.", "Surtrail iPad app, recording the disposal of a truck sold at auction")}
+      {ipad("ipad-item", "See the asset right away", "Its photos, where it is in the process, and what you can do next.", "Surtrail iPad app showing a pickup truck with its photo, stage and buttons")}
+      {ipad("ipad-add-photos", "Add an asset: photos", "Take them on the spot, or pick them from the photo library.", "Surtrail iPad app, adding an item: a Take a photo button beside two photos of a truck")}
+      {ipad("ipad-add-details", "Add an asset: what it is", "The VIN fills in the year, make and model. One step at a time.", "Surtrail iPad app, adding an item: category, VIN, year, make, model and tag")}
+      {ipad("ipad-check-in", "Mark what arrives as received", "Select what was brought in, right in the yard.", "Surtrail iPad app, Receiving page with two assets selected")}
+      {ipad("ipad-release", "Release it to the purchaser", "Record how a sold asset left and who received it. The sale itself is recorded on a computer.", "Surtrail iPad app, Pickup page with two sold assets waiting to be released")}
     </div>
   </section>
 
