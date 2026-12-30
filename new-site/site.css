@@ -2,8 +2,8 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#081828;color:#E8EEF3;font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0A2239,#081828 70%)}
+body{margin:0;background:#091D31;color:#E8EEF3;font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#091D31}
 a{color:#7FE0B5}a:hover{color:#FFFFFF}
 h1,h2,h3{margin:0;letter-spacing:-0.01em}
 p{margin:0}
@@ -99,7 +99,7 @@ p{margin:0}
 
 /* Front-page animation */
 .tour{max-width:1040px;margin:0 auto}
-.tour video{display:block;width:100%;height:auto;border-radius:16px;background:#081828}
+.tour video{display:block;width:100%;height:auto;border-radius:16px;background:#091D31}
 .tour figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:#B4C4D3;text-align:center}
 /* Screenshots */
 .shot{margin:0}
@@ -281,18 +281,21 @@ button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 
 /* The forest look (Brian, Dec 30, 2026): same drawing style as the sign-in page and the commercial. Keep it simple:
    the big scene is only on the front page; other pages get one slim strip behind the menu and the tree line over the footer. */
-body{background:#081828}
+body{background:#091D31}
 body{overflow-x:clip}
+body:not(.home) .top::after{content:"";position:absolute;top:190px;left:50%;width:100vw;margin-left:-50vw;height:420px;z-index:-1;background:linear-gradient(#0C3B28,#0B3331 35%,#0A2636 68%,#091D31)}
 body:not(.home) .top{position:relative}
 body:not(.home) .top::before{content:"";position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1;height:190px;background:url(/img/strip-forest.svg) center bottom/auto 190px repeat-x}
 body:not(.home) .top{padding-bottom:124px}
 .treeline{height:130px;margin-top:40px;background:url(/img/tree-line.svg) center bottom/auto 130px repeat-x}
-.ground{background:#0A2239}
+.ground{background:#061523}
 .ground .foot{border-top:0;color:#9FB3C5}
 .ground .foot a{color:#D3DFE9}
 .home .top{position:absolute;left:0;right:0;z-index:2}
 .home .hero{max-width:none;padding:128px 24px 0;min-height:max(940px,64vw);background:#0C3F29 url(/img/hero-forest.svg) center bottom/cover no-repeat;position:relative}
-.home .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(10,34,57,0),#0A2239)}
+/* The forest fades into the blue (Brian, Dec 30): no blue over the trees. The road melts into the grass, and the green carries on down the page. */
+.home .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(rgba(16,76,51,0),#104C33)}
+.home .hero::after{content:"";position:absolute;left:0;right:0;top:100%;height:760px;z-index:-1;background:linear-gradient(#104C33,#0E4338 22%,#0C333B 50%,#0A2336 76%,#091D31)}
 .home .hero h1{color:#0A2239}
 .home .hero .lede{color:#1B3850;font-weight:500}
 .home .chip{color:#0A5C3B;border-color:#0A5C3B;background:rgba(255,255,255,.5)}
@@ -304,5 +307,6 @@ body:not(.home) .top{padding-bottom:124px}
   .treeline{height:90px;background-size:auto 90px}
   body:not(.home) .top::before{height:140px;background-size:auto 140px}
   body:not(.home) .top{padding-bottom:78px}
+  body:not(.home) .top::after{top:140px;height:340px}
 }
-@media print{.treeline,body:not(.home) .top::before{display:none!important}}
+@media print{.treeline,body:not(.home) .top::after,body:not(.home) .top::before{display:none!important}}
