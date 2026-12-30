@@ -636,15 +636,20 @@ page("contact/index.html", "Contact Surtrail | Surplus Property Software",
 
 # ---------- Privacy ----------
 page("privacy/index.html", "Privacy Policy | Surtrail",
-     "How Surtrail handles information on its public website.",
+     "How Surtrail handles information on its website, in the web app and in the iPad app.",
      "", """
   <section class="pagehead">
     <h1>Privacy, explained clearly.</h1>
-    <p class="lede">Effective December 22, 2026. This policy covers the public Surtrail website.</p>
+    <p class="lede">Effective December 30, 2026. This policy covers the Surtrail website, the Surtrail web app and the Surtrail iPad app.</p>
   </section>
 
   <section class="wrap legal">
-    <h2>Information you provide</h2>
+    <h2>The Surtrail web app and iPad app</h2>
+    <p>When your agency uses Surtrail, we keep what’s needed to run it: each person’s name, email address, role and departments, and the records your agency enters, such as asset details, photos, documents, approvals, signatures, sales and who picked an asset up. We also keep a history of who changed what, and technical records used for sign-in, security and fixing errors.</p>
+    <p>This information belongs to your agency. We use it only to provide Surtrail and to help when you ask for support. We don’t sell it, use it for advertising or track you across other apps and websites. Card payments go straight to Stripe, and we never see the full card number.</p>
+    <p>The iPad app uses the camera only when you scan a tag or take a photo of an asset. Photos you add are saved to your agency’s records. The app doesn’t use your location or contacts, and it has no ads.</p>
+    <p>Service providers host the app and its database, store photos, keep encrypted backups and deliver email for us. We delete an agency’s data from Surtrail 30 days after its account closes. Encrypted backup copies can be kept longer, and we use them only to recover from a problem. To have your own account removed or corrected, ask your agency’s Surplus Manager or email <a href="mailto:privacy@surtrail.com">privacy@surtrail.com</a>.</p>
+    <h2>Information you provide on this website or by email</h2>
     <p>When you email Surtrail, we receive the information you choose to send, such as your name, organization, email address and message. When you apply for a free year, the form sends us your name, email address, city or business name, and type of organization. When you fill in the surplus property disposal form, it sends us what you enter about yourself and the item, and we keep a copy.</p>
     <h2>How information is used</h2>
     <p>We use it to answer questions, arrange demos, choose organizations for the free year, follow up on forms you send us, understand product interest, and communicate about Surtrail. Please don’t send confidential records or account information by email.</p>
