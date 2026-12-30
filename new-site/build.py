@@ -436,7 +436,7 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
       <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
     </div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Surtrail.</p>
-    <p class="pay">Need to pay by purchase order or check? <a href="/contact/#po">Contact us</a>.</p>
+    <p class="pay">Need to pay by purchase order or check? <a href="/contact/#po">Contact us</a>. Need a signed agreement? Ours for government agencies is <a href="/contact/">available on request</a>.</p>
   </section>
 
   <section class="wrap split">
