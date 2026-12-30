@@ -6,13 +6,13 @@ ROOT='/home/claude/media/'
 CSS='''<style>@font-face{font-family:IT;src:url(file:///home/claude/t/node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2);font-weight:100 900}
 *{box-sizing:border-box;margin:0}html{--p:1}body{width:1920px;height:1080px;overflow:hidden;font-family:IT;color:#E8EEF3;background:#070C12;-webkit-font-smoothing:antialiased}
 body:before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 800px at 88% -8%,#14365a 0,transparent 70%),radial-gradient(1000px 760px at 4% 108%,#00442c 0,transparent 70%),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/56px 56px}
-.logo{font-weight:800;letter-spacing:-.045em;color:#fff}.logo i{color:#00B56C;font-style:normal}.logo sup{font-size:.3em;font-weight:600;letter-spacing:0;vertical-align:1.6em;margin-left:.15em;color:#c9d4dd}
+.logo{height:.98em;width:auto;display:block}
 </style>'''
-LOGO='<span class="logo">auctrail<i>.</i><sup>TM</sup></span>'
+LOGO='<img class="logo" src="file:///home/claude/auctrail-website/video-tools/logo-dark.svg">'
 class V:
     def __init__(s,num,title,steps,b,role='admin'):
         s.num,s.title,s.steps=num,title,steps; s.b=b; s.dir=f'{ROOT}cap/v{num:02d}/'; shutil.rmtree(s.dir,ignore_errors=True); os.makedirs(s.dir)
-        s.view=None; s.n=0; s.beats=[]; s.cur=[VW*.55,VH*.55]; s.step=0; s.ops=None; s.kind='app'; s.scale=1
+        s.view=None; s.n=0; s.beats=[]; s.cur=[VW*.55,VH*.55]; s.step=0; s.ops=None; s.kind='app'; s.scale=1; s.zoom=1.3
         s.cp=b.new_context(viewport={'width':W,'height':H}).new_page(); s.role(role) if role else None
     def role(s,r,**k):
         s.c=ctx(s.b,r,VW,VH,DPR,**k); s.p=s.c.new_page(); s.p.set_default_timeout(9000)
@@ -31,6 +31,11 @@ class V:
         s.p.wait_for_load_state('networkidle'); s.p.wait_for_timeout(ms)
     def into(s,l):
         """Scroll smoothly until the thing is comfortably in view."""
+        go=l.evaluate("""e=>{let p=e.parentElement;while(p&&p!==document.body&&p!==document.documentElement){const o=getComputedStyle(p).overflowY;if((o=='auto'||o=='scroll')&&p.scrollHeight>p.clientHeight+4&&p.tagName!='DIALOG'){const a=e.getBoundingClientRect(),b=p.getBoundingClientRect();if(a.top<b.top+40||a.bottom>b.bottom-8){window._sc=p;const f=p.scrollTop,t=Math.max(0,Math.min(p.scrollHeight-p.clientHeight,f+(a.top+a.bottom)/2-(b.top+b.bottom)/2));return [f,t]}return null}p=p.parentElement}return null}""")
+        if go and abs(go[1]-go[0])>3:
+            fr=[]; s.op('ring',None)
+            for i in range(1,13): t=i/12; k=t*t*(3-2*t); s.p.evaluate(f'_sc.scrollTop={go[0]+(go[1]-go[0])*k}'); fr.append(s.snap(q=88))
+            s.op('frames',fr,1.5/FPS)
         b=l.bounding_box(); y0=s.p.evaluate('scrollY'); mx=s.p.evaluate('document.documentElement.scrollHeight-innerHeight')
         if 60<b['y'] and (b['y']+b['height']<VH-90 or (b['height']>VH-190 and b['y']<300)): return
         s.scroll(min(mx,max(0,y0+b['y']-110 if b['height']>VH-190 else y0+b['y']+b['height']/2-VH*.45)))
@@ -43,7 +48,7 @@ class V:
         fr[-1]=s.snap(); s.op('frames',fr,1.5/FPS)
     def ring(s,sel,pad=6):
         l=s.loc(sel); s.into(l); r=s.rect(l,pad); s.op('ring',r)
-        if r[2]-r[0]<VW*.72 and r[3]-r[1]<VH*.7: s.cam(r,0,1.3)
+        if r[2]-r[0]<VW*.72 and r[3]-r[1]<VH*.7: s.cam(r,0,s.zoom)
         else: s.cam()
     def unring(s): s.op('ring',None)
     def cam(s,sel=None,pad=40,z=1.6):
@@ -70,8 +75,8 @@ class V:
     def pick(s,sel,label):
         """Drop-down: headless pictures don't show the system's own list, so an identical list is drawn for the picture."""
         l=s.loc(sel); s.move(l,.6); s.op('click')
-        pos=l.evaluate('''(e,label)=>{const r=e.getBoundingClientRect(),o=[...e.options].map(x=>x.text),k=Math.max(0,o.findIndex(t=>t.startsWith(label)));const n=Math.min(8,o.length),a=Math.max(0,Math.min(k-3,o.length-n));const up=r.bottom+n*34+12>innerHeight;const d=document.createElement('div');d.id='_dd';d.style.cssText=`position:fixed;left:${r.left}px;width:${r.width}px;${up?'bottom:'+(innerHeight-r.top+3)+'px':'top:'+(r.bottom+3)+'px'};background:#1b2632;border:1px solid #3b5166;border-radius:8px;padding:5px;z-index:9999;box-shadow:0 18px 44px #000a;font:500 14px var(--font-inter-tight),sans-serif;color:#e8eef3`;for(let i=a;i<a+n;i++){const q=document.createElement('div');q.textContent=o[i];q.style.cssText='height:34px;line-height:34px;padding:0 12px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';if(i==k)q.id='_dk';d.append(q)}(e.closest('dialog')||document.body).append(d);return k}''',label)
-        s.show(.1); t=s.p.locator('#_dk'); s.p.evaluate("document.getElementById('_dk').style.background='#2a5d8f'"); b=t.bounding_box(); s.op('move',b['x']+min(90,b['width']/2),b['y']+17); s.op('img',s.snap(),.08); s.op('click')
+        pos=l.evaluate('''(e,label)=>{const r=e.getBoundingClientRect(),o=[...e.options].map(x=>x.text),k=Math.max(0,o.findIndex(t=>t.startsWith(label)));const n=Math.min(8,o.length),a=Math.max(0,Math.min(k-3,o.length-n));const up=r.bottom+n*34+12>innerHeight;const d=document.createElement('div');d.id='_dd';d.style.cssText=`position:fixed;left:${r.left}px;width:${r.width}px;${up?'bottom:'+(innerHeight-r.top+3)+'px':'top:'+(r.bottom+3)+'px'};background:#fff;border:1px solid #c3ccd6;border-radius:8px;padding:5px;z-index:9999;box-shadow:0 16px 40px #0a22394d;font:500 14px var(--font-inter-tight),sans-serif;color:#1b2a3a`;for(let i=a;i<a+n;i++){const q=document.createElement('div');q.textContent=o[i];q.style.cssText='height:34px;line-height:34px;padding:0 12px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';if(i==k)q.id='_dk';d.append(q)}(e.closest('dialog')||document.body).append(d);return k}''',label)
+        s.show(.1); t=s.p.locator('#_dk'); s.p.evaluate("document.getElementById('_dk').style.cssText+=';background:#009A5C;color:#fff'"); b=t.bounding_box(); s.op('move',b['x']+min(90,b['width']/2),b['y']+17); s.op('img',s.snap(),.08); s.op('click')
         s.p.evaluate("document.getElementById('_dd').remove()"); l.select_option(index=pos); s.settle(250); s.show(.1)
     def files(s,sel,paths,wait=1800):
         s.loc(sel).set_input_files(paths); s.settle(wait); s.show()
@@ -104,13 +109,13 @@ class V:
         s.kind='card'; first=s.snap(s.cp); s.say('|'+text,lambda:(s.op('img',first,.3),rev(0)),*[(lambda i=i:rev(i)) for i in range(1,n+1)],gap=gap); s.kind='app'
     # ---- standard cards ----
     def intro(s,text,sub,on=None):
-        st=['Submitted','Pending','Approved','Received','Sold / Closed']; on=on or []
-        strip=''.join(f'<div style="flex:1;text-align:center;padding:20px 0;border-radius:99px;font-size:27px;font-weight:650;border:2px solid {"#00B56C" if i in on else "#27425a"};background:{"#009A5C" if i in on else "#0d1822"};color:{"#fff" if i in on else "#8FA0AE"}">{x}</div>'+('<div style="align-self:center;width:34px;height:3px;background:#27425a"></div>' if i<4 else '') for i,x in enumerate(st))
+        st=['Submitted','Pending','Approved','Disposal','Pickup','Sold/Closed']; on=on or []
+        strip=''.join(f'<div style="flex:1;text-align:center;padding:20px 0;border-radius:99px;font-size:27px;font-weight:650;border:2px solid {"#00B56C" if i in on else "#27425a"};background:{"#009A5C" if i in on else "#0d1822"};color:{"#fff" if i in on else "#8FA0AE"}">{x}</div>'+('<div style="align-self:center;width:34px;height:3px;background:#27425a"></div>' if i<5 else '') for i,x in enumerate(st))
         s.card(f'''<div style="position:absolute;left:150px;right:150px;top:150px"><div class=r0 style="font-size:64px">{LOGO}</div>
         <div class=r0 style="margin-top:120px;font-size:30px;font-weight:650;letter-spacing:.14em;color:#2FBF7F">TRAINING VIDEO {s.num}</div><div class=r0 style="font-size:112px;font-weight:750;letter-spacing:-.035em;line-height:1.04;margin-top:16px;color:#fff;max-width:1560px">{s.title}</div><div class=r0 style="font-size:38px;color:#A9B6C1;margin-top:26px;max-width:1400px;line-height:1.35">{sub}</div></div>
         <div class=r0 style="position:absolute;left:150px;right:150px;bottom:120px;display:flex;gap:14px">{strip}</div>''',text)
     def outro(s,text,points,nxt=None):
         li=''.join(f'<div class=r{i+1} style="display:flex;gap:26px;align-items:center;font-size:40px;font-weight:550;margin-top:30px"><span style="width:52px;height:52px;border-radius:50%;background:#009A5C;display:grid;place-items:center;flex:none"><svg width=28 height=28 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=3.4><path d="M4 13l5 5L20 6"/></svg></span>{x}</div>' for i,x in enumerate(points))
-        k=len(points)+1; n=f'<div style="font-size:26px;font-weight:650;letter-spacing:.14em;color:#2FBF7F">PROCEED TO VIDEO {s.num+1}</div><div style="font-size:56px;font-weight:700;margin-top:10px;color:#fff">{nxt}</div>' if nxt else f'<div style="font-size:56px;font-weight:700;color:#fff">Questions? support@auctrail.com</div><div style="font-size:32px;color:#A9B6C1;margin-top:10px">Or click your name in the menu for the help center.</div>'
+        k=len(points)+1; n=f'<div style="font-size:26px;font-weight:650;letter-spacing:.14em;color:#2FBF7F">PROCEED TO VIDEO {s.num+1}</div><div style="font-size:56px;font-weight:700;margin-top:10px;color:#fff">{nxt}</div>' if nxt else f'<div style="font-size:56px;font-weight:700;color:#fff">Questions? support@surtrail.com</div><div style="font-size:32px;color:#A9B6C1;margin-top:10px">Or click your name at the top right, then Help Center.</div>'
         s.card(f'<div style="position:absolute;left:150px;right:150px;top:110px"><div class=r0 style="font-size:52px">{LOGO}</div><div class=r0 style="margin-top:64px;font-size:68px;font-weight:750;letter-spacing:-.03em;color:#fff">What you learned</div>{li}</div><div class=r{k} style="position:absolute;left:150px;right:150px;bottom:96px;padding:36px 48px;border:2px solid #00B56C;border-radius:22px;background:#0c1f1a">{n}</div>',text,gap=2.4)
     def save(s): json.dump(dict(num=s.num,title=s.title,steps=s.steps,beats=s.beats),open(s.dir+'v.json','w')); print('saved',s.num,len(s.beats),'beats',s.n,'pictures')

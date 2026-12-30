@@ -6,7 +6,7 @@ def sql(q):
     if r.returncode: raise SystemExit(r.stderr)
     return r.stdout.strip()
 def sessions():
-    ids={r:sql(f"select id from users where role='{r}' order by created_at limit 1") for r in('admin','manager')}
+    ids={r:sql(f"select id from users where role='{r}' order by created_at limit 1") for r in('admin','manager')}; ids={r:i for r,i in ids.items() if i}
     for r in ids: sql(f"insert into sessions(token_hash,user_id,expires_at) values('{hashlib.sha256((r+'x'*30).encode()).hexdigest()}','{ids[r]}',now()+interval '9 day') on conflict do nothing")
     return ids
 def ctx(b,r=None,w=1536,h=864,s=1.25,**k):

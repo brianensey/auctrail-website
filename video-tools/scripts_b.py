@@ -1,0 +1,160 @@
+"""Videos 7 to 11 (v2 2.92.1)."""
+from kit import *
+import datetime
+row=lambda v,t:v.p.locator('main tr',has_text=t).first
+dlg=lambda v,s:v.p.locator('dialog '+s).first
+today=lambda:sql("select to_char(now() at time zone 'America/Chicago','YYYY-MM-DD')")
+def setdate(v,sel): v.move(v.p.locator(sel).first,.3); v.op('click'); v.p.locator(sel).first.fill(today()); v.show()
+def ticks(v): return [v.click(v.p.locator('main input[type=checkbox]').nth(i),wait=100) for i in range(v.p.locator('main input[type=checkbox]').count())]
+
+def v7(b):
+    v=V(7,'Receive Assets',['Assets on their way','Mark them received','Dispose in place','Retained by the department','Where they went'],b,'admin')
+    v.intro("Approved assets come to your surplus facility before they leave for good. In this video, you'll mark what arrives, and record what never needs to come in.",'Know what is really in your yard.',[2,3])
+    v.chapter(0)
+    v.say("|Click Receiving. |Pending Receipt lists every approved asset that hasn't arrived yet, with its department, and its current location.",lambda:(v.open('/'),v.click(nav(v,'Receiving'),'nav')),lambda:v.ring(sec(v,'Pending Receipt'),4),hint='Approved, but not here yet')
+    v.say("Working with one department? |Pick it here, |and the list shows only their assets.",lambda:v.ring('main select',8),lambda:(v.pick('main select','Public Works'),v.settle(900),v.show()),hint='Show one department')
+    v.chapter(1)
+    v.say("The truck and the office chairs just arrived. |Select them, |then click Mark Selected Received.",lambda:[v.click(row(v,t).locator('input[type=checkbox]'),wait=150) for t in('2014 Ford F-250','Steelcase')],lambda:v.click(btn(v,'Mark Selected Received'),wait=1800),hint='Select what arrived')
+    v.say("|They move to Disposal, |and Marcus gets an email that his assets were received.",lambda:v.ring(v.p.locator('main [role=status]').first,4),lambda:v.unring(),hint='The department is emailed')
+    v.chapter(2)
+    v.say("Some assets are too large to move, like this generator. |For those, click Not Receiving.",lambda:v.click(row(v,'Generac').get_by_role('button',name='is not receiving'),wait=600),hint='For an asset that won’t come in')
+    v.say("|Surtrail asks for the asset's status. |Choose Dispose In Place. It stays where it is, and it's sold from there.",lambda:v.ring(v.p.locator('dialog'),0),lambda:v.click(dlg(v,'label >> text=Dispose In Place'),wait=300),hint='It’s sold from where it is')
+    v.say("|Enter the justification, |and save.",lambda:v.type(dlg(v,'[name=why]'),'Too large to move. To be released to the purchaser at the water plant.',per=4),lambda:v.click(dlg(v,'button[type=submit]'),wait=1500),hint='The justification is required')
+    v.chapter(3)
+    v.say("Sometimes, a department decides to keep an approved asset. |Let's look at all departments again. |The Fire Department's replacement cutter is delayed, so click Not Receiving.",lambda:(v.pick('main select','All Departments'),v.settle(900),v.show()),lambda:v.click(row(v,'Hurst').get_by_role('button',name='is not receiving'),wait=600),hint='When a department keeps it')
+    v.say("|This time, choose Retained By Department. |Enter who authorized it, |and the justification. |Then save.",lambda:v.click(dlg(v,'label >> text=Retained By Department'),wait=300),lambda:v.type(dlg(v,'[name=who]'),'Chief Ron Avery',per=2),lambda:v.type(dlg(v,'[name=why]'),'The replacement cutter is delayed until spring.',per=3),lambda:v.click(dlg(v,'button[type=submit]'),wait=1500),hint='Who authorized it, and why')
+    v.say("|There's no sale, so it goes straight to Closed. Your name, the date and the time are recorded with it.",lambda:v.ring(v.p.locator('main [role=status]').first,4),hint='Straight to Closed')
+    v.chapter(4)
+    v.say("|Now open Disposal. The truck and the chairs are here, waiting for a disposal method. |And the generator is marked in yellow: Not At Surplus Facility, with its location. So nobody goes looking for it in the yard.",lambda:v.click(nav(v,'Disposal'),'nav'),lambda:v.ring(row(v,'Generac'),0),hint='Yellow means it’s somewhere else')
+    v.outro("Now your records match your yard. |Mark what arrives, |dispose of large assets in place, |and record who authorized a department to keep one. |Next, we'll dispose of them.",['Mark what arrives as received','Dispose of large assets in place','Record who authorized a department to keep one'],'Dispose Of An Asset')
+    v.save()
+
+def v8(b):
+    v=V(8,'Dispose Of An Asset',['Select a method','Record the sale','Transfer an asset','Several at once','The disposition record'],b,'admin')
+    v.intro("Every received asset needs a way out: an auction, a sealed bid, a transfer, and so on. In this video, you'll select the disposal method, and then record the disposition when it's complete.",'From the disposal method to the finished record.',[3])
+    v.chapter(0)
+    v.say("|Click Disposal. |The first list is Awaiting Disposal Method. TBD means nobody has decided yet. |The second list is In Process. Each one shows its method, and since when.",lambda:(v.open('/'),v.click(nav(v,'Disposal'),'nav')),lambda:v.ring(sec(v,'1. Awaiting')),lambda:v.ring(sec(v,'2. In Process')),hint='Two lists: undecided, and in process')
+    v.say("Find the truck, |and click Select Method. |There are seven to choose from. |This one is going to auction.",lambda:v.click(row(v,'2014 Ford F-250').get_by_role('button',name='Select Method'),wait=600),lambda:v.ring(dlg(v,'[role=group]'),4),lambda:v.click(v.p.locator('dialog').get_by_role('button',name='Auction',exact=True),wait=250),hint='Click Select Method')
+    v.say("|Pick the auction site, |and add the lot number, if you have it. |Then save. This is only the plan. The money comes later.",lambda:v.pick(dlg(v,'[name=where]'),'GovDeals'),lambda:v.type(dlg(v,'[name=lot]'),'2240',per=1),lambda:v.click(dlg(v,'button[type=submit]'),wait=1300),hint='The site and the lot number')
+    v.chapter(1)
+    v.say("The auction has ended, and the truck is sold. |On its line, click Record Sale. |The method, the site and the lot number are already filled in.",lambda:v.click(row(v,'2014 Ford F-250').locator('a',has_text='Record Sale'),'nav',wait=800),lambda:v.ring(sec(v,'Disposal Method'),2),hint='Click Record Sale')
+    v.say("|Enter the sale date, |and the recipient's first and last name.",lambda:setdate(v,'[name=disposedOn]'),lambda:v.type('[name=recipient]','Tom Harlan',per=1),hint='Sale date and recipient')
+    v.say("Next is Funding Allocation. |Enter the sale price, |and the selling fees. |Surtrail works out the net proceeds. |Then pick the fund to be credited.",lambda:v.type('[name=salePrice]','18450',per=1),lambda:v.type('[name=fees]','922.50',per=1),lambda:v.ring(v.p.locator('main .field',has_text='Net Proceeds').last,6),lambda:v.ring('[name=fund]',8),hint='Price, fees, net and fund')
+    v.say("Vehicles have a checklist. |Select each line as it's done. |Then click Save Disposition.",lambda:ticks(v),lambda:v.click(btn(v,'Save Disposition'),'nav',wait=1800),hint='Your own disposition checklist')
+    v.say("|The truck was sold, so it moves to Pickup, until it's released to the purchaser. Marcus gets an email that it's sold.",lambda:v.ring(v.p.locator('main [role=status]').first,4),hint='Sold assets go to Pickup')
+    v.chapter(2)
+    v.say("A transfer works the same way. |The Parks Department can use these battery backup units. |Click Select Method, and choose Transfer. |Then pick the receiving department.",lambda:v.ring(row(v,'APC Smart-UPS'),0),lambda:(v.click(row(v,'APC Smart-UPS').get_by_role('button',name='Select Method'),wait=600),v.click(v.p.locator('dialog').get_by_role('button',name='Transfer',exact=True),wait=250)),lambda:v.pick(dlg(v,'select'),'Parks'),hint='Give it to another department')
+    v.say("Is it going to another agency, like the county? |Choose Outside Agency at the bottom of the list, and type its name.",lambda:v.ring(dlg(v,'select'),8),hint='Outside Agency is at the bottom')
+    v.say("|Save the plan. |When it's been handed over, click Record Transfer. |Enter the date, |finish the checklist, |and save. There's no sale, so it goes straight to Closed.",lambda:v.click(dlg(v,'button[type=submit]'),wait=1300),lambda:v.click(row(v,'APC Smart-UPS').locator('a',has_text='Record Transfer'),'nav',wait=800),lambda:setdate(v,'[name=disposedOn]'),lambda:ticks(v),lambda:v.click(btn(v,'Save Disposition'),'nav',wait=1800),hint='Straight to Closed')
+    v.chapter(3)
+    v.say("Did one purchaser win several lots? |Select each one, |then click Record Disposition For Selected.",lambda:[v.click(row(v,t).locator('input[type=checkbox]'),wait=150) for t in('Western 8 ft','Toro Groundsmaster')],lambda:v.click(btn(v,'Record Disposition For Selected'),'nav',wait=900),hint='Select what sold together')
+    v.say("|Enter the date and the recipient once, |and a price and fees for each asset. |The total is added up for you. |Then save.",lambda:(setdate(v,'[name=disposedOn]'),v.type('[name=recipient]','Carl Jensen',per=2)),lambda:[v.type(v.p.locator('[name^=salePrice_]').nth(i),a,per=2) or v.type(v.p.locator('[name^=fees_]').nth(i),f,per=2) for i,(a,f) in enumerate([('1150','57.50'),('14800','740')])],lambda:v.ring('main tfoot tr',2),lambda:v.click(btn(v,'Save Disposition'),'nav',wait=1800),hint='One form for all of them')
+    v.chapter(4)
+    v.say("|Open the truck again, |and its disposition record is complete: the date, the recipient, the price, the fees, and the fund.",lambda:v.open('/assets/'+item('PW-01482')),lambda:v.ring(v.p.locator('main .card',has_text='Amend Disposition Record').first),hint='Date, recipient, price, fees and fund')
+    v.say("|Something typed wrong? Click Amend Disposition Record. You'll give a reason, and |both versions stay in the Audit Trail. |This is also where you attach the bill of sale, or the title.",lambda:v.ring(lnk(v,'Amend Disposition Record') if lnk(v,'Amend Disposition Record').count() else btn(v,'Amend Disposition Record'),6),lambda:v.ring(sec(v,'Audit Trail')),lambda:v.ring(sec(v,'Photos')),hint='Fix it, with a reason on record')
+    v.outro("The disposition is on record. You can now |select a disposal method, |record a sale, with the net proceeds worked out for you, |transfer an asset to another department or agency, |and record several at once. |Next, we'll release what was sold.",['Select a disposal method','Record a sale and its net proceeds','Transfer to a department or an outside agency','Record several at once'],'Record A Release')
+    v.save()
+
+def v9(b):
+    v=V(9,'Record A Release',['See what’s pending','Released to the purchaser','An agent or a carrier','Several at once','Purchaser default','Amend a release'],b,'admin')
+    name=lambda t:v.p.locator('main tr button',has_text=t).first; save=lambda:v.click(dlg(v,'button[type=submit]'),wait=1400)
+    v.intro("The truck is sold, but it's still in your yard. Pickup keeps track of every sold asset, until it's released, and records who took it.",'Know what’s sold, and what’s still in your yard.',[4,5])
+    v.chapter(0)
+    v.say("|Click Pickup. |Every sold asset is listed under Pending Release, with the longest wait at the top.",lambda:(v.open('/'),v.click(nav(v,'Pickup'),'nav')),lambda:v.ring(sec(v,'Pending Release')),hint='Click Pickup')
+    v.say("|You can see how it sold, the purchaser, where it is, |and the days pending. After ten days, the number is highlighted.",lambda:v.ring(row(v,'Chevrolet Tahoe'),0),lambda:v.ring(row(v,'Chevrolet Tahoe').locator('td').nth(5),0),hint='Purchaser, location and days pending')
+    v.chapter(1)
+    v.say("Tom Harlan is here for the truck. |Find it on the list, click Released, |and a short form opens.",lambda:v.click(row(v,'2014 Ford F-250').get_by_role('button',name='Released'),wait=500),lambda:v.ring(v.p.locator('dialog'),0),hint='Click Released')
+    v.say("|Released To Purchaser is already chosen, |and the date is today. |Add notes about what you checked, and what you handed over. |Then click Save Release.",lambda:v.ring(dlg(v,'[name=way]'),8),lambda:v.ring(dlg(v,'[name=on]'),8),lambda:v.type(dlg(v,'[name=notes]'),'ID checked, bill of sale signed, keys and title handed over',per=4),save,hint='How, when, and what you handed over')
+    v.say("|The truck moves to Recently Released. It's now closed, and its trail is complete.",lambda:v.ring(row(v,'2014 Ford F-250'),0),hint='Stage 6: Sold/Closed')
+    v.chapter(2)
+    v.say("Sometimes, the purchaser sends someone else. |Open the asset, |choose Released To Authorized Agent, |and enter the agent's name. It's required, so there's always a name on record. |Save the release.",lambda:v.click(name('Bobcat S650')),lambda:v.pick(dlg(v,'[name=way]'),'Released To Authorized Agent'),lambda:v.type(dlg(v,'[name=by]'),'Ben Halvorsen',per=1),save,hint='The agent’s name is required')
+    v.say("Is it being shipped? |Choose Released To Carrier. |Enter the carrier, |and the tracking number. |And if your own crew takes it, choose Delivered To Purchaser.",lambda:(v.click(name('traffic signal')),v.pick(dlg(v,'[name=way]'),'Released To Carrier')),lambda:v.type(dlg(v,'[name=by]'),'Estes Freight',per=1),lambda:v.type(dlg(v,'[name=tracking]'),'041-7785210',per=1),save,hint='Carrier and tracking number')
+    v.chapter(3)
+    v.say("Did one purchaser take several assets? |Select each one, |then click Record Release For Selected.",lambda:[v.click(row(v,t).locator('input[type=checkbox]'),wait=150) for t in('gun locker','file cabinets')],lambda:v.click(btn(v,'Record Release For Selected'),wait=600),hint='Select what left together')
+    v.say("|Both are on one form. |Fill it in once, |and save.",lambda:v.ring(dlg(v,'ul'),6),lambda:v.type(dlg(v,'[name=by]'),'Nora Kim, Lakeside Office Supply',per=3),save,hint='One form for all of them')
+    v.chapter(4)
+    lost=lambda:sec(v,'Purchaser Default')
+    v.say("Sometimes, the purchaser never comes. |This Tahoe has been waiting for sixteen days. |Click Purchaser Default.",lambda:v.ring(row(v,'Chevrolet Tahoe'),0),lambda:v.click(row(v,'Chevrolet Tahoe').get_by_role('button',name='Purchaser Default'),wait=600),hint='When nobody comes for it')
+    v.say("|Enter the reason. |If you kept part of the payment, enter the amount retained, |and the fund. If it was all refunded, leave the amount empty.",lambda:v.type(dlg(v,'[name=reason]'),'Contacted twice, no response. Removal deadline passed.',per=4),lambda:v.type(dlg(v,'[name=kept]'),'500',per=1),lambda:v.ring(dlg(v,'[name=fund]'),8),hint='The reason, and any amount retained')
+    v.say("Surtrail doesn't send refunds, so issue those where the purchaser paid. |Then click Move To Disposal.",save,hint='Refunds happen outside Surtrail')
+    v.say("|The Tahoe is back in Disposal, so you can sell it again. |The old sale comes out of your totals, but it stays in the Audit Trail.",lambda:v.ring(v.p.locator('main [role=status]').first,4),lambda:v.ring(lost()),hint='Ready to sell again')
+    v.say("Did the purchaser turn up after all? |Click Amend, |and until it's sold again, you can reinstate the sale.",lambda:v.click(lost().get_by_role('button',name='Amend'),wait=600),lambda:v.ring(v.p.locator('dialog button',has_text='Reinstate Sale'),8),hint='Reinstate the sale')
+    v.chapter(5)
+    v.say("|Need to correct a release? |Find it under Recently Released, and click Amend. |Change the details, |or choose Not Released Yet, to put it back on the list.",lambda:v.click(v.p.locator('dialog button',has_text='Cancel')),lambda:v.click(row(v,'2014 Ford F-250').get_by_role('button',name='Amend'),wait=600),lambda:v.ring(v.p.locator('dialog'),0),lambda:v.ring(v.p.locator('dialog button',has_text='Not Released Yet'),8),hint='Correct it, or put it back')
+    v.say("|Close the form, |and open the truck. |Its whole story is here: submitted, reviewed, approved, received, sold and released, each with a name and a date.",lambda:v.click(v.p.locator('dialog button',has_text='Cancel')),lambda:v.open('/assets/'+item('PW-01482')),lambda:v.ring(sec(v,'Audit Trail')),hint='The full trail, for good')
+    v.outro("Now you always know what's sold, and what's still in your yard. You can |see what's pending release, and for how long, |record who took it, and how, |handle a purchaser default, |and amend a release. |Next, spreadsheets, closed assets and reports.",['See what’s pending release, and for how long','Record who took it, and how','Handle a purchaser default','Amend a release'],'Import A Spreadsheet, Closed Assets And Reports')
+    v.save()
+
+ROWS=[dict(tag='PD-08201',name='2017 Dodge Charger Pursuit',cat='Vehicles',typ='Police vehicle',vin='2C3CDXAT5HH500114',cond='Fair',loc='Police impound lot, row B',cost=27650,why='Superseded',desc='Patrol unit 14. Equipment removed.'),dict(tag='PD-08203',name='Steel desk, 60 x 30',cat='Furniture',typ='Desk',cond='Good',loc='Police headquarters, room 118',cost=485,why='Superseded',desc='Gray with laminate top. Keys included.'),dict(tag='PD-08204',name='L-shaped office desk',cat='Furniture',typ='Desk',cond='Fair',loc='Police headquarters, room 118',cost=720,why='No longer needed',desc='One drawer sticks.')]
+def xlsx(v):
+    import openpyxl
+    r=v.c.request.get(B+'/api/import/template'); f=v.dir+'t.xlsx'; open(f,'wb').write(r.body()); wb=openpyxl.load_workbook(f); ws=wb['Assets']; hd=[str(c.value).lower() for c in ws[1]]
+    col=lambda w:next(i for i,h in enumerate(hd,1) if h.startswith(w))
+    m=dict(tag=col('asset tag'),name=col('asset identifier'),cat=col('category'),typ=col('type'),vin=col('serial'),cond=col('condition'),loc=col('current location'),cost=col('acquisition cost'),why=col('justification'),desc=col('description'),qty=col('quantity'))
+    for r in range(2,ws.max_row+1):
+        for c in range(1,len(hd)+1):
+            if ws.cell(r,c).value is not None: ws.cell(r,c).value=None
+    for i,r in enumerate(ROWS,2):
+        ws.cell(i,m['qty']).value=1
+        for k,x in r.items(): ws.cell(i,m[k]).value=x
+    wb.save(v.dir+'Police surplus.xlsx')
+def v10(b):
+    v=V(10,'Import A Spreadsheet, Closed Assets And Reports',['Get the template','Check and import','Closed assets','Run a report','Print it or export it'],b,'admin')
+    v.intro("If you already track surplus in Excel, you don't have to type it again. In this video, we'll import a spreadsheet, look at your closed assets, and turn your records into reports.",'Bring in what you have, then report on it.',[0,5])
+    xlsx(v); v.chapter(0)
+    v.say("|Click Intake, |then Import From Excel. |Start by downloading the template.",lambda:(v.open('/'),v.click(nav(v,'Intake'),'nav')),lambda:v.click(lnk(v,'Import From Excel'),'nav'),lambda:(v.move(v.p.locator('main a,main button',has_text='Download Excel Template').first),v.op('click')),hint='Intake, then Import From Excel')
+    th=''.join(f'<th style="text-align:left;padding:0 18px;height:62px;background:#0A2239;color:#fff;font-weight:650;border-right:1px solid #cfd6dd44;white-space:nowrap">{x}</th>' for x in('Asset Tag *','Asset Identifier *','Category *','Type','Condition *','Current Location *','Justification *'))
+    tr=''.join(f'<tr class=r{i+1}>'+''.join(f'<td style="padding:0 18px;height:66px;border:1px solid #d5dbe1;white-space:nowrap">{r[k]}{" <span style=color:#009A5C>&#9662;</span>" if k in("cat","typ","cond","loc","why") else ""}</td>' for k in('tag','name','cat','typ','cond','loc','why'))+'</tr>' for i,r in enumerate(ROWS))
+    v.card(H('One row for each asset','The drop-downs come from your own lists.')+f'<div class=r0 style="position:absolute;left:80px;right:80px;top:350px;background:#fff;border-radius:16px;overflow:hidden;color:#1f2a37;font-size:23px"><div style="background:#107c41;color:#fff;font-weight:650;padding:14px 22px;font-size:24px">Police surplus.xlsx (some columns shown)</div><table style="border-collapse:collapse;width:100%"><tr>{th}</tr>{tr}<tr><td colspan=7 style="height:120px"></td></tr></table></div><div class=r4 style="position:absolute;left:150px;bottom:110px;font-size:36px;color:#dfe7ee;display:flex;gap:18px;align-items:center">{ic("check",44)}Photos aren’t required for an import. Add them later.</div>',"Fill in one row for each asset. |The category, |the condition, and the location are drop-down menus, |made from your own lists. |Photos aren't required for an import. You can add them later.")
+    v.chapter(1)
+    v.say("When it's filled in, |choose the department, |pick your file, |and click Check File.",lambda:v.pick('main select','Police'),lambda:(v.move(v.p.locator('main input[type=file]').first,.2),v.op('click'),v.files('main input[type=file]',v.dir+'Police surplus.xlsx',600)),lambda:v.click(btn(v,'Check File'),wait=2500),hint='Department, file, Check File')
+    v.say("|Surtrail checks every row first. If something's wrong, it marks the row, and tells you what to fix. Nothing is imported until every row is ready.",lambda:v.ring(v.p.locator('main section,main .card',has=v.p.locator('h2',has_text='3. Check')).last),hint='Every row is checked first')
+    v.say("|These are all ready, so import them. |Each one starts as Submitted, with its own ticket number.",lambda:v.click(v.p.locator('main button',has_text=re.compile('^Import \\d')).first,wait=2500),lambda:v.unring(),hint='Each gets a ticket number')
+    v.chapter(2)
+    v.say("|Closed is the finished record: every asset that's gone, how it left, who received it, and the net proceeds.",lambda:v.click(nav(v,'Closed'),'nav'),hint='Click Closed')
+    v.say("|Choose a period, like this month, or last year. |The totals at the top follow it. |Nothing is cleared out at the end of the year. It's your permanent record.",lambda:v.ring(v.p.locator('main select:visible').first,8),lambda:v.ring(v.p.locator('main >> text=Assets Closed').first.locator('xpath=../..'),6),lambda:v.unring(),hint='Totals for any period')
+    v.chapter(3)
+    v.say("|Reports turns all of this into something you can hand to someone. |There are seven, across the top.",lambda:v.click(nav(v,'Reports'),'nav'),lambda:v.ring(v.p.locator('main a',has_text='Funds By Department').first.locator('xpath=..'),6),hint='Seven reports')
+    v.say("|Pick the period, the department, or the person. |Let's look at this year. This one is Funds By Department: the sale price, the selling fees, and the net proceeds for each.",lambda:v.ring(v.p.locator('main select:visible').first.locator('xpath=../..'),6),lambda:(v.pick('main select:visible >> nth=0','This Year'),v.settle(1300),v.show(),v.cam()),hint='Funds By Department')
+    v.say("|Assets Sold lists each sale, with the lot number, and the VIN or serial number. |Dispositions By Method counts every way that assets left. |And Audit History shows every change, to every asset.",lambda:v.click(v.p.locator('main a',has_text='Assets Sold').first,'nav',wait=900),lambda:v.click(v.p.locator('main a',has_text='Dispositions By Method').first,'nav',wait=900),lambda:v.click(v.p.locator('main a',has_text='Audit History').first,'nav',wait=900),hint='Assets Sold, By Method, Audit History')
+    v.chapter(4)
+    v.say("|Back on Assets Sold, |you can export it to Excel, |save it as a PDF, |or print it.",lambda:v.click(v.p.locator('main a',has_text='Assets Sold').first,'nav',wait=900),lambda:v.ring(v.p.locator('main a',has_text=re.compile('^\\s*Excel\\s*$')).first,6),lambda:v.ring(v.p.locator('main a',has_text='Save PDF').first,6),lambda:v.ring(v.p.locator('main a,main button',has_text=re.compile('^\\s*Print\\s*$')).last,6),hint='Excel, PDF or print')
+    v.say("|The printed copy is ready for a meeting, or an auditor, with your seal, the period, who prepared it, and the totals.",lambda:(v.op('cam',None),pdf(v,False)),hint='Your seal, the period, the totals')
+    v.outro("You've learned how to |import assets from Excel, |find any closed asset, |and run a report for any period. |Next, we'll go out to the yard, with tags, auction photos, and the iPad app.",['Import assets from Excel','Look back at closed assets','Run seven reports, on screen or on paper'],'Print Tags, Auction Photos And The iPad App')
+    v.save()
+
+def listing(v):
+    """The real Download Photos file, opened."""
+    import zipfile,io
+    r=v.c.request.get(B+'/api/items/'+item('PD-07104')+'/download'); z=zipfile.ZipFile(io.BytesIO(r.body())); names=z.namelist(); txt=[n for n in names if n.endswith('.txt')][0]; pics=[n for n in names if n not in(txt,)]
+    for i,n in enumerate(pics): open(f'{v.dir}z{i}.jpg','wb').write(z.read(n))
+    body=z.read(txt).decode('utf-8-sig').strip(); print(names); return r.headers.get('content-disposition',''),pics,txt,body
+def v11(b):
+    v=V(11,'Print Tags, Auction Photos And The iPad App',['Print tags','Photos for an auction listing','A look at the iPad app','Scan a tag','Add an asset in the yard','Receive and release'],b,'admin')
+    v.intro("Surplus doesn't sit at a desk. In this last video, we'll print tags, download photos for an auction listing, and take a first look at the Surtrail app for iPad.",'Tags, auction photos, and a first look at the iPad app.',[0,3,4])
+    v.chapter(0)
+    v.say("|Open Overview, |and choose a stage, like Disposal. |Then click Print Tags. You get one for every asset on the list.",lambda:(v.open('/'),v.click(nav(v,'Overview'),'nav')),lambda:v.click(v.p.locator('main a',has_text=re.compile('^Disposal$')).first,'nav'),lambda:(v.move(lnk(v,'Print Tags')),v.op('click'),v.p.goto(B+lnk(v,'Print Tags').get_attribute('href')),v.settle(700),v.show()),hint='Choose a stage, then Print Tags')
+    v.say("Pick your labels. |Letter sheets hold thirty tags. |Or use a Brother label roll, for one tag at a time.",lambda:v.ring(v.p.locator('a:visible,button:visible',has_text='Letter Sheets').first,6),lambda:v.ring(v.p.locator('a:visible,button:visible',has_text='Brother Label Roll').first,6),hint='Letter sheets or a Brother label roll')
+    v.say("Each tag has a |QR code, the tag number, and the ticket number. For just one asset, use Print Tag on its own page.",lambda:v.ring(v.p.locator('.tag').first.locator('xpath=../..'),4),hint='One tag for each asset')
+    v.chapter(1); head,pics,txt,body=listing(v)
+    v.say("Ready to list something for auction? |Open the asset, |and beside Photos and Documents, click Download Photos.",lambda:v.open('/assets/'+item('PD-07104')),lambda:(v.move(v.p.locator('main a',has_text='Download Photos').first),v.op('click'),v.ring(v.p.locator('main a',has_text='Download Photos').first,6)),hint='Click Download Photos')
+    esc=lambda s:s.replace('&','&amp;').replace('<','&lt;')
+    v.card(H('Everything for the listing','One ZIP file, named with the tag, the department and the asset.')+f'<div style="position:absolute;left:150px;right:150px;top:272px;display:flex;gap:36px"><div class=r1 style="{BOX}flex:1;padding:36px"><img src="z0.jpg" style="width:100%;height:430px;object-fit:cover;border-radius:12px"><div style="font-size:26px;margin-top:22px;color:#dfe7ee">{esc(pics[0])}</div></div><div class=r2 style="flex:1;background:#fff;color:#1f2a37;border-radius:24px;padding:34px 40px;font-size:21px;line-height:1.34;white-space:pre-wrap"><b style="color:#009A5C">{esc(txt)}</b>\n\n{esc(body)}</div></div><div class=r3 style="position:absolute;left:150px;bottom:52px;font-size:31px;color:#dfe7ee;display:flex;gap:18px;align-items:center">{ic("check",42)}The acquisition cost, the justification and the memo stay in Surtrail.</div>',"You get one ZIP file. |It has the photos, as JPEGs, numbered in order, |and a text file with the details, ready to paste into your listing. |The acquisition cost, and the memo, are left out, so bidders never see them.")
+    v.chapter(2)
+    v.say("|This is the Surtrail app for iPad. It's still being tested, so this is a first look. |You sign in with the same account, and |Home shows the same six stages.",lambda:pad(v,'home'),lambda:v.unring(),lambda:pring(v,155,255,1610,430),hint='In testing: a first look')
+    v.say("The |menu is on the left: Home, Overview, Scan, Intake, Receiving, Pickup and Closed. Approvals, disposal and reports stay on the computer.",lambda:pring(v,4,135,118,735,1.15),hint='Made for work in the yard')
+    v.chapter(3)
+    tag=v.dir+'tag.png'; tp=v.c.new_page(); sql("update items set ticket='26-00026' where tag='PW-01318'"); tp.goto(B+'/print/tags?ids='+item('PW-01318')); tp.wait_for_timeout(500); tp.locator('.tag').first.locator('xpath=../..').screenshot(path=tag)
+    cor=''.join(f'<i style="position:absolute;{a};width:110px;height:110px;border:10px solid #2FBF7F;{c}"></i>' for a,c in(('left:-60px;top:-60px','border-right:0;border-bottom:0;border-radius:26px 0 0 0'),('right:-60px;top:-60px','border-left:0;border-bottom:0;border-radius:0 26px 0 0'),('left:-60px;bottom:-60px','border-right:0;border-top:0;border-radius:0 0 0 26px'),('right:-60px;bottom:-60px','border-left:0;border-top:0;border-radius:0 0 26px 0')))
+    v.card(H('Scan a tag, open the asset','Tap Scan, and hold the iPad over the tag.')+f'<div class=r1 style="position:absolute;left:560px;top:440px;width:800px"><div style="position:relative">{cor}<img src="tag.png" style="width:100%;display:block;border-radius:10px;background:#fff;padding:14px"></div></div><div class=r2 style="position:absolute;left:0;right:0;bottom:104px;text-align:center;font-size:36px;color:#dfe7ee">There’s nothing to press. The asset opens by itself.</div>',"To open an asset, tap Scan, |and point the camera at its tag. |There's nothing to press. It opens by itself.")
+    v.say("|And here it is: the photo, the details, |its stage, |and what you can do next.",lambda:pad(v,'item-sold1'),lambda:pring(v,1010,385,1615,565),lambda:pring(v,1010,900,1615,1130),hint='The whole record, in your hand')
+    v.chapter(4)
+    v.say("To add an asset, |start with the photos. Take every side, the serial plate, and any damage. |Then tap Next.",lambda:pad(v,'new'),lambda:tap(v,820,1052),hint='Photos come first')
+    v.say("|Fill in the details. The VIN fills in the year, make and model here, too.",lambda:(pad(v,'new2'),pring(v,45,305,1590,560)),hint='The VIN works here, too')
+    v.say("|The last step shows everything on one page. |Tap Change to fix something, |or tap Submit Asset.",lambda:pad(v,'new4'),lambda:pring(v,1445,285,1590,985),lambda:tap(v,880,1052),hint='Check it, then submit')
+    v.say("|It has its ticket number, and |you can print its tag from here.",lambda:(pad(v,'done'),pring(v,70,680,780,870)),lambda:pring(v,850,515,1555,605),hint='Submitted from the yard')
+    v.chapter(5)
+    v.say("|Under Receiving, a Surplus Manager can mark assets received, as they come off the truck.",lambda:(pad(v,'recv'),pring(v,155,185,1605,710)),hint='Mark assets received')
+    v.say("|And under Pickup, |record the release, while the purchaser is standing there.",lambda:pad(v,'pickup'),lambda:pad(v,'pickup-one'),hint='Record a release on the spot')
+    v.outro("That's Surtrail, from the first photo, to the final release. |Print a tag for every asset, |download photos for your auction listings, |and watch for the iPad app. Thanks for watching.",['Print tags on sheets or a label roll','Download photos and details for a listing','The iPad app: scan, add, receive and release'],None)
+    v.save()
