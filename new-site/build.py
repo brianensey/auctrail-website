@@ -79,7 +79,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 {seo}
-<meta name="theme-color" content="#070C12">
+<meta name="theme-color" content="#7FBFD6">
 <meta name="google-site-verification" content="O4OH2WnlyhIwresO0TkXfWNyAHOzNuceaw2ZlAQ61A0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v={VER}">
@@ -87,7 +87,7 @@ def page(path, title, desc, active, body, ld=None, bar=""):
 </head>
 <body{' class="home"' if path == "index.html" else ''}>
 {DEV_BAR}{bar}  <header class="top">
-    <a class="logo" href="/" aria-label="Surtrail home"><img src="/img/surtrail-logo{'-navy' if path == "index.html" else ''}.svg?v={VER}" alt="Surtrail™" width="134" height="26"></a>
+    <a class="logo" href="/" aria-label="Surtrail home"><img src="/img/surtrail-logo-navy.svg?v={VER}" alt="Surtrail™" width="134" height="26"></a>
     <nav class="pills" id="mainnav" aria-label="Main">
       {links}
     </nav>
