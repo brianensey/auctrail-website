@@ -173,9 +173,9 @@ page("index.html", "Surplus Property Management Software for Government | Surtra
   </section>
 
   <section class="wrap">
-<!-- Front-page animation: real Surtrail screens of one truck, from Submitted to Sold (Dec 24, 2026). Silent. -->
+<!-- Front-page animation: real Surtrail screens of one truck, through all six stages (Dec 30, 2026, app 2.92.1). Silent. -->
 <figure class="tour">
-<video id="tour" autoplay muted loop playsinline preload="metadata" width="1280" height="808" poster="/img/front-page.jpg?v={VER}" aria-label="Animation of real Surtrail screens: a truck is submitted, reviewed, signed for by the Approval Officer, checked in and sold at auction"><source src="/img/front-page.mp4?v={VER}" type="video/mp4"></video>
+<video id="tour" autoplay muted loop playsinline preload="metadata" width="1600" height="1010" poster="/img/front-page.jpg?v={VER}" aria-label="Animation of real Surtrail screens: a truck is submitted, reviewed, signed for by the Approval Officer, received, sold at auction and released to the purchaser"><source src="/img/front-page.mp4?v={VER}" type="video/mp4"></video>
 <figcaption>One truck, from first entry to final sale. Real Surtrail screens with a sample city.</figcaption>
 </figure>
 <script>
