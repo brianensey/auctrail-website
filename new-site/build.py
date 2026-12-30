@@ -18,9 +18,9 @@ DEMO = "https://demo.surtrail.com"
 # Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
 SIGNUP = "https://app.surtrail.com/signup?plan="
 # Change to True when v2 and live Stripe payments are on at app.surtrail.com. Until then the buttons can't be used.
-# Closed again Dec 23, 2026 while the new flow is built (Brian). True opens the plan buttons and takes the bar off every page.
-# The live signup page is closed separately: Cloudflare redirect rule "Signup closed until launch" on app.surtrail.com/signup.
-SIGNUP_OPEN = False
+# Opened Dec 30, 2026 (Brian). False closes the plan buttons and puts the "Under development" bar on every page.
+# The live signup page is closed separately: router "surtrail-signup-closed" in customer.yaml on Customer, and a Cloudflare rule for app.auctrail.com/signup.
+SIGNUP_OPEN = True
 DEV_BAR = "" if SIGNUP_OPEN else """  <div class="devbar" role="status"><b>Under development</b> Surtrail isn’t open for new agencies yet. Features and prices may change before launch.</div>
 """
 
@@ -238,7 +238,7 @@ page("how-it-works/index.html", "Surplus Property Disposal: From Approval to Pic
         <li><b>Submitted</b> A department logs the item with photos, condition, location and why it’s surplus.</li>
         <li><b>Pending</b> The Surplus Manager reviews it and puts it on an approval memo.</li>
         <li><b>Approved</b> Your Approval Officer signs, digitally or on paper, and the memo stays attached to the item.</li>
-        <li><b>Received</b> The item is checked in at surplus, so you know what’s really in the yard.</li>
+        <li><b>Disposal</b> The item is received at surplus, and you choose how it leaves: auction, sealed bid, transfer, donation and more.</li>
         <li><b>Pickup</b> A sold item waits here until the buyer has it. Anything that isn’t sold skips this step.</li>
         <li><b>Sold/Closed</b> It’s gone, and the record shows how it left and what it brought in.</li>
       </ol>
@@ -417,7 +417,7 @@ def plan_button(name):
 
 cards = "\n".join(
     f'      <div class="plan{" best" if n == "Team" else ""}"><h3>{n}</h3><p class="price"><b>${pr}</b>/month</p>'
-    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>10 daily backups</li><li>iPad app</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
+    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>10 daily backups</li><li>Works on iPad (app coming soon)</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
     for n, pr, u, st, fo in PLANS
 )
 page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month | Surtrail",
@@ -432,7 +432,7 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
 {cards}
     <div class="plan wide">
       <div><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">Surtrail on a virtual private server (VPS) of your own.</p></div>
-      <ul class="two"><li>Unlimited users</li><li>4 cores</li><li>8 GB RAM</li><li>100 GB MaxIOPS high-performance storage</li><li>1000 Mbps internet and IPv4 included</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app</li><li>A server just for your agency</li><li>Every feature included</li></ul>
+      <ul class="two"><li>Unlimited users</li><li>4 cores</li><li>8 GB RAM</li><li>100 GB MaxIOPS high-performance storage</li><li>1000 Mbps internet and IPv4 included</li><li>Photo storage included</li><li>10 daily backups</li><li>Works on iPad (app coming soon)</li><li>A server just for your agency</li><li>Every feature included</li></ul>
       <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
     </div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Surtrail.</p>
@@ -455,7 +455,7 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
     <ul class="feats">
       <li>Item intake with photos, condition and location</li>
       <li>Permanent ticket numbers for every item</li>
-      <li>Every stage tracked: Submitted, Pending, Approved, Received, Pickup, Sold/Closed</li>
+      <li>Every stage tracked: Submitted, Pending, Approved, Disposal, Pickup, Sold/Closed</li>
       <li>Your own approval rule: memo for every item, only above a dollar amount, or internal approval</li>
       <li>Council-ready PDF approval memos: email, print or save</li>
       <li>QR asset tags that open the item record</li>
