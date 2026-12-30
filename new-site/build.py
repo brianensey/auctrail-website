@@ -85,22 +85,23 @@ def page(path, title, desc, active, body, ld=None, bar=""):
 <link rel="stylesheet" href="/site.css?v={VER}">
 {ANALYTICS}
 </head>
-<body>
+<body{' class="home"' if path == "index.html" else ''}>
 {DEV_BAR}{bar}  <header class="top">
-    <a class="logo" href="/" aria-label="Surtrail home"><img src="/img/surtrail-logo.svg?v={VER}" alt="Surtrail™" width="134" height="26"></a>
+    <a class="logo" href="/" aria-label="Surtrail home"><img src="/img/surtrail-logo{'-navy' if path == "index.html" else ''}.svg?v={VER}" alt="Surtrail™" width="134" height="26"></a>
     <nav class="pills" id="mainnav" aria-label="Main">
       {links}
     </nav>
     <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
   </header>
 {body}
-  <footer class="foot">
+  <div class="treeline" aria-hidden="true"></div>
+  <div class="ground"><footer class="foot">
     <a class="logo small" href="/"><img src="/img/surtrail-logo.svg?v={VER}" alt="Surtrail™" width="134" height="26"></a>
     <nav aria-label="Footer">
       <a href="/">Product</a><a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/hardware/">Hardware</a><a href="/pricing/">Pricing</a><a href="/surplus-property-disposal-form/">Free form</a><a href="/guides/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
     </nav>
     <span>© 2026 Auctrail LLC. Surtrail is a product of Auctrail LLC</span>
-  </footer>
+  </footer></div>
 <script>
   (function () {{
     var b = document.querySelector(".menu"), h = document.querySelector(".top");
@@ -159,6 +160,7 @@ page("index.html", "Surplus Property Management Software for Government | Surtra
       <a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a>
       <a class="btn btn-dark" href="/how-it-works/">See how it works</a>
     </div>
+    <img class="herologo" src="/img/surtrail-logo-large.svg?v={VER}" alt="" width="460" height="84">
   </section>
 
   <section class="wrap offerwrap">

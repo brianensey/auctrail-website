@@ -283,3 +283,25 @@ button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .step p+p{margin-top:8px}
 @media(max-width:760px){.step{grid-template-columns:1fr}}
 .logo sup{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:.34em;letter-spacing:0;line-height:0;vertical-align:baseline;position:relative;top:-1.25em;margin-left:.15em;color:inherit;opacity:.8}
+
+
+/* The forest road, same drawing style as the sign-in page and the commercial */
+.treeline{height:150px;margin-top:40px;background:url(/img/tree-line.svg) center bottom/auto 150px repeat-x}
+.ground{background:#0B3022}
+.ground .foot{border-top:0;color:#9DB8AB}
+.ground .foot a{color:#CFE3D8}
+.home{background:#07150F}
+.home::before{background:linear-gradient(#0A2C1F,#07150F 70%)}
+.home .top{position:absolute;left:0;right:0;z-index:2}
+.home .hero{max-width:none;padding:128px 24px 0;min-height:max(960px,64vw);background:#0C3F29 url(/img/hero-forest.svg) center bottom/cover no-repeat;position:relative}
+.home .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(10,44,31,0),#0A2C1F)}
+.home .hero h1{color:#0A2239}
+.home .hero .lede{color:#21405A;font-weight:500}
+.home .chip{color:#0A5C3B;border-color:#0A5C3B;background:rgba(255,255,255,.5);font-weight:500}
+.home .btn-dark{background:#0A2239;border-color:#0A2239}
+.herologo{position:absolute;left:50%;bottom:23%;width:min(460px,64vw);height:auto;transform:translateX(-45%);filter:drop-shadow(0 2px 14px rgba(4,28,20,.7))}
+.home .card,.home .next a{background:#0D2A1F;border-color:#1F4A38}
+.home .card p,.home .next p,.home .sub,.home figcaption{color:#B3C8BD}
+.home .offer{background:linear-gradient(120deg,#115238,#0D2A1F 75%)}
+.home .shot img{border-color:#1F4A38}
+@media(max-width:640px){.home .hero{padding:96px 16px 0;min-height:860px}.treeline{height:100px;background-size:auto 100px}}
