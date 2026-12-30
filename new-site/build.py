@@ -351,7 +351,7 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | S
         <li>Labels up to 2.4 inches wide, cut for you as they print.</li>
         <li>Best for items kept indoors. For anything left outside, see <a href="#outdoor">labels for sun and rain</a>.</li>
       </ul>
-      <p class="small">Tags print on the Brother label roll (62 × 29 mm, DK-1209), or on letter-size sheets of 30 labels (Avery 5160 size) from a regular printer.</p>
+      <p class="small">Tags print on the Brother label roll (62 × 29 mm, DK-1209) or its larger one (62 × 100 mm, DK-1202), or on letter-size sheets of 30 labels (Avery 5160 size) from a regular printer.</p>
     </div>
   </section>
 
@@ -372,7 +372,7 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | S
     <h2>Labels for sun and rain</h2>
     <p class="sub">Pick the label by where the item sits. If a tag ever fades, you can reprint it from the item’s page.</p>
     <div class="where">
-      <div class="card"><p class="mono green">Indoors</p><h3>Brother DK-1209 paper labels</h3><p>2.4 × 1.1 inches, for the QL-820NWBc. Good for offices, storerooms and shops. Paper labels fade in sunlight and don’t hold up in rain.</p></div>
+      <div class="card"><p class="mono green">Indoors</p><h3>Brother DK-1209 paper labels</h3><p>2.4 × 1.1 inches, for the QL-820NWBc. Good for offices, storerooms and shops. Paper labels fade in sunlight and don’t hold up in rain.</p><p>Want a tag that’s easier to see, like on the side of a box? The larger DK-1202 label, 2.4 × 3.9 inches, fits the same printer.</p></div>
       <div class="card"><p class="mono green">Vehicles</p><h3>The same label, out of the weather</h3><p>Put it inside the cab or the door frame, where sun and rain can’t reach it. No extra hardware needed.</p></div>
       <div class="card"><p class="mono green">Left outside</p><h3>Brother TZe laminated tape</h3><p>Made to resist water, scuffs and fading from the sun. Choose the extra-strength adhesive, like TZeS261, for painted metal and rough surfaces.</p><p class="small">Needs a different printer, the Brother PT-P950NW. Surtrail doesn’t have a tag size for this tape yet. <a href="/contact/">Tell us</a> if you need it.</p></div>
     </div>
@@ -977,7 +977,7 @@ page("guides/oklahoma-surplus-property/index.html", "Oklahoma Surplus Property R
     <ul class="sources">
       <li><a href="https://extension.okstate.edu/programs/county-government-training-program/purchasing-handbook-for-oklahoma-counties/chapter-fourteen/chapter-fourteen-disposing-of-surplus-property">OSU County Training Program: Disposing of Surplus Property</a></li>
       <li><a href="https://extension.okstate.edu/programs/county-government-training-program/purchasing-handbook-for-oklahoma-counties/chapter-fourteen/chapter-fourteen-resolution-of-disposition">OSU County Training Program: Resolution of Disposition</a></li>
-      <li><a href="https://www.sai.ok.gov/Search%20FormsPubs/database/397A%20(2).pdf">State Auditor and Inspector: Form 397A, Declaration of Surplus</a></li>
+      <li><a href="https://extension.okstate.edu/programs/county-government-training-program/purchasing-handbook-for-oklahoma-counties/chapter-three/chapter-three-declaration-of-surplus-form-397a">OSU County Training Program: Form 397A, Declaration of Surplus</a></li>
       <li><a href="https://law.justia.com/codes/oklahoma/title-19/section-19-421-2/">19 O.S. § 421.2</a></li>
       <li><a href="https://www.oml.org/surplus-property-faq">Oklahoma Municipal League: Surplus Property FAQ</a></li>
       <li><a href="https://law.justia.com/codes/oklahoma/2022/title-11/section-11-10-116/">11 O.S. § 10-116</a></li>
