@@ -310,3 +310,6 @@ body:not(.home) .top{padding-bottom:124px}
   body:not(.home) .top::after{top:140px;height:340px}
 }
 @media print{.treeline,body:not(.home) .top::after,body:not(.home) .top::before{display:none!important}}
+
+@media(min-width:1100px){.plans{grid-template-columns:repeat(5,1fr);gap:12px}.plan{padding:20px 16px}.plan .price b{font-size:30px}.plan h3{font-size:18px}}
+.plan .small{font-size:13px;line-height:1.4;color:#B4C4D3;margin:10px 0 0}
