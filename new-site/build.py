@@ -435,19 +435,13 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
   <section class="wrap plans">
 {cards}
     <div class="plan"><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">A server of your own. We set it up for you.</p><ul><li>Unlimited users</li><li>100 GB Storage</li><li>1000 Mbps Connection</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app coming soon</li><li>Private Server</li><li>Every feature included</li></ul><a class="btn btn-dark" href="/contact/">Contact us</a></div>
+    <div class="addons">
+      <div><h2>Add-ons</h2><p>Grow without changing plans.</p></div>
+      <div class="card"><h3>Extra user · $5/month</h3><p>On the Department plan, beyond its 10 users.</p></div>
+      <div class="card"><h3>25 GB storage pack · $5/month</h3><p>More room for photos, on any plan. Add as many as you need.</p></div>
+    </div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Surtrail.</p>
     <p class="pay">Need to pay by purchase order or check? <a href="/contact/#po">Contact us</a>. Need a signed agreement? Ours for government agencies is <a href="/contact/">available on request</a>.</p>
-  </section>
-
-  <section class="wrap split">
-    <div>
-      <h2>Add-ons</h2>
-      <p class="sub">Grow without changing plans.</p>
-    </div>
-    <div class="cards">
-      <div class="card"><h3>25 GB storage pack · $5/month</h3><p>More room for photos, on any plan. Add as many as you need.</p></div>
-      <div class="card"><h3>Extra user · $5/month</h3><p>On the Department plan, beyond its 10 users.</p></div>
-    </div>
   </section>
 
   <section class="wrap">
