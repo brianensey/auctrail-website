@@ -434,11 +434,7 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
 
   <section class="wrap plans">
 {cards}
-    <div class="plan wide">
-      <div><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">Surtrail on a virtual private server (VPS) of your own.</p></div>
-      <ul class="two"><li>Unlimited users</li><li>4 cores</li><li>8 GB RAM</li><li>100 GB MaxIOPS high-performance storage</li><li>1000 Mbps internet and IPv4 included</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app coming soon</li><li>A server just for your agency</li><li>Every feature included</li></ul>
-      <div class="go"><a class="btn btn-dark" href="/contact/">Contact us</a><p class="small">We set up each server for you, so this one starts with an email.</p></div>
-    </div>
+    <div class="plan"><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">A server of your own. We set it up for you.</p><ul><li>Unlimited users</li><li>100 GB Storage</li><li>1000 Mbps Connection</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app coming soon</li><li>Private Server</li><li>Every feature included</li></ul><a class="btn btn-dark" href="/contact/">Contact us</a></div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Surtrail.</p>
     <p class="pay">Need to pay by purchase order or check? <a href="/contact/#po">Contact us</a>. Need a signed agreement? Ours for government agencies is <a href="/contact/">available on request</a>.</p>
   </section>

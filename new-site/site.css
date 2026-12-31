@@ -125,13 +125,9 @@ p{margin:0}
 .plan .btn{margin-top:auto;text-align:center}
 .plan ul{margin-bottom:22px}
 .btn-off{background:transparent;color:#B4C4D3;border:1px dashed #3B6489;cursor:default}
-.plan.wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 40px;align-items:center}
-.plan.wide ul{margin:0;padding:0;border:0}
-.plan.wide .for{min-height:0}
-.plan.wide ul.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px}
-@media(min-width:1000px){.plan.wide{grid-template-columns:1fr 2fr 1fr}}
-.plan.wide .go{display:flex;flex-direction:column;gap:12px}
-.plan.wide .small{font-size:14px;line-height:1.5;color:#B4C4D3}
+.plan li{padding-left:24px;text-indent:-24px}
+@media(min-width:761px) and (max-width:1099px){.plans{grid-template-columns:repeat(6,1fr)}.plan{grid-column:span 2}.plan:nth-child(4),.plan:nth-child(5){grid-column:span 3}}
+@media(min-width:1100px){.plans{grid-template-columns:repeat(5,1fr);gap:14px}.plan{padding:24px 18px}.plan .btn{padding-left:4px;padding-right:4px;font-size:15px;white-space:nowrap}.plan .for{min-height:72px}}
 .pay{grid-column:1/-1;margin-top:6px;text-align:center;font-size:15px;color:#B4C4D3}
 .feats{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 32px;color:#CBD7E2;line-height:1.5}
 
@@ -246,7 +242,6 @@ button.btn-dark{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .highlight{padding:16px 20px;border:1px solid #009A5C;border-left:4px solid #009A5C;border-radius:10px;background:rgba(0,154,92,.12);color:#E8EEF3;font-size:17px;line-height:1.5}
 .highlight b{display:inline-block;margin-right:10px;padding:2px 10px;border-radius:999px;background:#009A5C;color:#FFFFFF;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .hwnote+.hw{padding-top:24px}
-.plan.wide li{padding-left:24px;text-indent:-24px}
 
 /* Guides (Dec 20, 2026) */
 .legal ul,.legal ol{margin:10px 0 0 22px;color:#CBD7E2;line-height:1.7}
