@@ -168,7 +168,7 @@ page("index.html", "Surplus Property Management Software for Government | Surtra
       <div>
         <p class="mono green">Two spots</p>
         <h2>Get Surtrail free for a year.</h2>
-        <p>We’re choosing two organizations to use the Basic plan free for 12 months. All we ask is your honest feedback along the way.</p>
+        <p>We’re choosing two organizations to use Surtrail free for 12 months. All we ask is your honest feedback along the way.</p>
       </div>
       <a class="btn btn-green" href="/free-year/">Apply for a free year</a>
     </div>
@@ -551,11 +551,11 @@ def form_script(action, done):
 # The form goes to the auctrail-website-email Worker (workers/website-email), which puts it in Chatwoot, inbox "Free year applications".
 ORG_TYPES = ["City or town", "County", "School or college", "Police, fire or public safety", "State or other government", "Nonprofit", "Business", "Something else"]
 page("free-year/index.html", "Free Surplus Property Software for a Year: Apply | Surtrail",
-     "Surtrail is choosing two organizations to use the Basic plan free for 12 months in return for feedback. Apply in a minute.",
+     "Surtrail is choosing two organizations to use Surtrail free for 12 months in return for feedback. Apply in a minute.",
      "", """
   <section class="pagehead">
     <h1>Use Surtrail free for a year.</h1>
-    <p class="lede">We’re choosing two organizations to use the Basic plan free for 12 months. In return, you tell us what works and what doesn’t.</p>
+    <p class="lede">We’re choosing two organizations to use Surtrail free for 12 months. In return, you tell us what works and what doesn’t.</p>
   </section>
 
   <section class="wrap split apply">
@@ -574,10 +574,10 @@ page("free-year/index.html", "Free Surplus Property Software for a Year: Apply |
       <noscript><p class="formnote">This form needs JavaScript. You can email <a href="mailto:beta@surtrail.com">beta@surtrail.com</a> instead.</p></noscript>
     </form>
     <div class="cards">
-      <div class="card"><h3>What you get</h3><p>The <a href="/pricing/">Basic plan</a> for 12 months: 2 users, 10 GB of photo storage, 10 daily backups and every feature. It’s normally $39 a month.</p></div>
+      <div class="card"><h3>What you get</h3><p>12 months for 1 Surplus Manager and 1 Department Manager, with 5 GB of photo storage, 10 daily backups and every feature. That’s normally <a href="/pricing/">$30 a month</a>. Need more users or space? You pay only for what you add.</p></div>
       <div class="card"><h3>What we ask</h3><p>Use it for your real surplus property, and give us your feedback as you go.</p></div>
       <div class="card"><h3>How we choose</h3><p>We read every application and pick the two that are the best match for Surtrail. It isn’t a drawing, and it isn’t first come, first served.</p></div>
-      <div class="card"><h3>If you’re chosen</h3><p>We’ll email you a code. Sign up for Basic, enter the code, and your first 12 months are free. No card needed. Two weeks before the year is up, we’ll email you to add a card if you want to keep going at $39 a month.</p></div>
+      <div class="card"><h3>If you’re chosen</h3><p>We’ll email you a code. Sign up with one Department Manager, enter the code, and your first 12 months are free. No card needed unless you add more. Two weeks before the year is up, we’ll email you to add a card if you want to keep going at $30 a month.</p></div>
       <div class="card"><h3>Questions?</h3><p>Email <a href="mailto:beta@surtrail.com">beta@surtrail.com</a>.</p></div>
     </div>
   </section>
@@ -670,7 +670,7 @@ page("contact/index.html", "Contact Surtrail | Surplus Property Software",
 
   <section class="wrap contact">
     <div class="card"><h3>Questions</h3><p>Email <a href="mailto:info@surtrail.com">info@surtrail.com</a> and say a little about your agency.</p><p>Or look around first: the <a href="{DEMO}" target="_blank" rel="noopener">live demo</a> opens with a sample city already filled in.</p><p><a class="btn btn-green" href="{DEMO}" target="_blank" rel="noopener">Try the demo</a></p></div>
-    <div class="card" id="po"><h3>Purchase orders and checks</h3><p>Need to pay by purchase order or check? Email <a href="mailto:info@surtrail.com">info@surtrail.com</a> with your agency’s name and the plan you want. We’ll send a quote for your PO, then an invoice you can pay by check or bank transfer.</p><p>Need our W-9? Ask and we’ll email it with your quote.</p></div>
+    <div class="card" id="po"><h3>Purchase orders and checks</h3><p>Need to pay by purchase order or check? Email <a href="mailto:info@surtrail.com">info@surtrail.com</a> with your agency’s name and the users and storage you want. We’ll send a quote for your PO, then an invoice you can pay by check or bank transfer.</p><p>Need our W-9? Ask and we’ll email it with your quote.</p></div>
     <div class="card"><h3>Mailing address</h3><p>For physical mail, invoices, mail-in payments and legal notices only:</p><p>Auctrail LLC (Surtrail)<br>P.O. Box 1111<br>Choctaw, OK 73020</p></div>
     <div class="card"><h3>Office</h3><p>We’re a fully remote company and don’t host visitors or walk-ins at this address. Please reach out by email.</p></div>
   </section>
