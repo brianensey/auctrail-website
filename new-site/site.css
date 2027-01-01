@@ -310,3 +310,41 @@ body:not(.home) .top{padding-bottom:124px}
   body:not(.home) .top::after{top:140px;height:340px}
 }
 @media print{.treeline,body:not(.home) .top::after,body:not(.home) .top::before{display:none!important}}
+
+/* Pricing: pick what you need (Brian, Dec 31, 2026) */
+.plans{display:block}
+.picker{display:grid;grid-template-columns:1.7fr 1fr;border:1px solid #009A5C;border-radius:14px;overflow:hidden;background:#0F2B45}
+.picks{padding:10px 30px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}
+.pick+.pick{border-top:1px solid #1D4060}
+.pick h3{font-size:19px;margin-bottom:4px}
+.pick p{color:#B4C4D3;line-height:1.5}
+.pick .each{margin-top:4px}
+.pick .each b,.pick .amount b{color:#FFFFFF}
+.pick .amount{white-space:nowrap}
+.pick .amount b{font-size:26px}
+.stepper{display:flex;align-items:center;flex:none;border:1px solid #2F5A7D;border-radius:10px;background:#091D31}
+.stepper button{width:48px;height:48px;border:0;background:none;color:#FFFFFF;font:600 24px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;border-radius:10px;touch-action:manipulation}
+.stepper button:hover:not(:disabled){background:#173F60}
+.stepper button:disabled{color:#4F6B84;cursor:default}
+.stepper button:focus-visible{outline:2px solid #7FE0B5;outline-offset:-2px}
+.stepper output{min-width:66px;text-align:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.total{display:flex;flex-direction:column;padding:30px;background:#12334F;border-left:1px solid #24496B}
+.total h2{font-size:22px;margin-bottom:14px}
+.total ul{list-style:none;margin:0;padding:0}
+.total li{display:flex;justify-content:space-between;gap:16px;padding:5px 0;color:#CBD7E2;line-height:1.45}
+.total li b{color:#FFFFFF;font-variant-numeric:tabular-nums}
+.total .price{margin-top:auto;padding-top:20px}
+.total .price b{font-size:52px;line-height:1.05}
+.total .year{margin:4px 0 20px;color:#CBD7E2;font-size:17px}
+.total .year b{color:#FFFFFF}
+.total .btn{text-align:center}
+.total .small{margin-top:12px;text-align:center;font-size:14px;color:#B4C4D3}
+.vps{display:grid;grid-template-columns:1fr 1.9fr auto;gap:32px;align-items:center;margin:16px 0 26px;padding:26px 30px;background:#0F2B45;border:1px solid #24496B;border-radius:14px}
+.vps h3{font-size:20px;margin-bottom:6px}
+.vps p{color:#B4C4D3;line-height:1.5}
+.vps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;color:#CBD7E2}
+.vps li::before{content:"\2713";color:#009A5C;font-weight:700;margin-right:10px}
+.vps .btn{text-align:center;white-space:nowrap}
+@media(max-width:900px){.picker{grid-template-columns:1fr}.total{border-left:0;border-top:1px solid #24496B}.vps{grid-template-columns:1fr;gap:20px}}
+@media(max-width:640px){.picks{padding:6px 20px}.pick{gap:14px;padding:18px 0}.pick h3{font-size:17px}.pick p{font-size:15px}.stepper button{width:44px;height:44px}.stepper output{min-width:54px;font-size:16px}.total{padding:24px 20px}.vps{padding:22px 20px}.vps ul{grid-template-columns:1fr}}

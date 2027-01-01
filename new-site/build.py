@@ -15,8 +15,8 @@ shutil.copyfile(os.path.join(HERE, "site.css"), os.path.join(OUT, "site.css"))
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
 VER = time.strftime("%Y%m%d%H%M", time.gmtime())  # new on every build, so browsers always fetch the latest styles and pictures
 DEMO = "https://demo.surtrail.com"
-# Where the plan buttons go: the app's sign-up, with the plan picked. It ends in Stripe's card form.
-SIGNUP = "https://app.surtrail.com/signup?plan="
+# Where the pricing button goes: the app's sign-up, with what was picked (?departments=9&storage=2). It ends in Stripe's card form.
+SIGNUP = "https://app.surtrail.com/signup"
 # Change to True when v2 and live Stripe payments are on at app.surtrail.com. Until then the buttons can't be used.
 # Opened Dec 30, 2026 (Brian). False closes the plan buttons and puts the "Under development" bar on every page.
 # The live signup page is closed separately: router "surtrail-signup-closed" in customer.yaml on Customer, and a Cloudflare rule for app.auctrail.com/signup.
@@ -407,38 +407,84 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | S
 {CTA}""", bar=IPAD_BAR)
 
 # ---------- Pricing ----------
-PLANS = [
-    ("Starter", "19", "1 user", "5 GB photo storage", "A one-person surplus office."),
-    ("Basic", "39", "2 users", "10 GB photo storage", "A small office with a backup."),
-    ("Team", "79", "3 users", "25 GB photo storage", "Several people logging items."),
-    ("Department", "149", "10 users", "50 GB photo storage", "Larger agencies. Add users at $5 a month each."),
+# One plan, and the buyer adds what they need (Brian, Dec 31, 2026). The app's signup must use the same numbers.
+# key (also the name in the signup link), label, what it is, dollars a month for each, most you can pick, unit
+START = 25
+PICKS = [
+    ("departments", "Department Managers", "Add assets and see only their own departments.", 5, 99, "each"),
+    ("managers", "Extra Surplus Managers", "Run everything and see every department. One is included.", 10, 20, "each"),
+    ("storage", "Extra photo storage", "Sold in 25 GB blocks. 5 GB is included.", 10, 20, "per 25 GB"),
 ]
-def plan_button(name):
-    if SIGNUP_OPEN:
-        return f'<a class="btn {"btn-green" if name == "Team" else "btn-dark"}" href="{SIGNUP}{name.lower()}">Choose {name}</a>'
-    return '<span class="btn btn-off">Available at launch</span>'
+pick_rows = "\n".join(
+    f'''        <div class="pick" data-key="{k}" data-price="{pr}" data-max="{mx}">
+          <div><h3 id="pick-{k}">{n}</h3><p>{d}</p><p class="each"><b>${pr}</b>/month {u}</p></div>
+          <div class="stepper" role="group" aria-labelledby="pick-{k}"><button type="button" data-step="-1" aria-label="Fewer: {n}" disabled>&minus;</button><output>{"0 GB" if k == "storage" else "0"}</output><button type="button" data-step="1" aria-label="More: {n}">+</button></div>
+        </div>''' for k, n, d, pr, mx, u in PICKS)
+pick_button = (f'<a class="btn btn-green" id="pick-go" href="{SIGNUP}">Get started</a>' if SIGNUP_OPEN
+               else '<span class="btn btn-off">Available at launch</span>')
+PICK_SCRIPT = """<script>
+  (function () {
+    var box = document.getElementById("picker"), rows = [].slice.call(box.querySelectorAll(".pick[data-key]")), go = document.getElementById("pick-go");
+    var n = {}, base = go && go.getAttribute("href");
+    function money(v) { return "$" + v.toLocaleString("en-US"); }
+    function draw() {
+      var total = START_PRICE, lines = "", q = [];
+      rows.forEach(function (r) {
+        var k = r.dataset.key, c = n[k] || 0, cost = c * r.dataset.price, b = r.querySelectorAll("button");
+        r.querySelector("output").textContent = k === "storage" ? c * 25 + " GB" : c;
+        b[0].disabled = c === 0; b[1].disabled = c >= +r.dataset.max;
+        total += cost;
+        if (c) {
+          var what = k === "storage" ? c * 25 + " GB more storage" : c + " " + (k === "managers" ? "extra Surplus Manager" : "Department Manager") + (c > 1 ? "s" : "");
+          lines += "<li><span>" + what + "</span><b>" + money(cost) + "</b></li>";
+          q.push(k + "=" + c);
+        }
+      });
+      document.getElementById("pick-lines").innerHTML = lines;
+      document.getElementById("pick-month").textContent = money(total);
+      document.getElementById("pick-year").textContent = money(total * 12);
+      if (go) go.href = base + (q.length ? "?" + q.join("&") : "");
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-step]"); if (!b) return;
+      var r = b.closest(".pick"), k = r.dataset.key;
+      n[k] = Math.min(+r.dataset.max, Math.max(0, (n[k] || 0) + +b.dataset.step));
+      draw();
+    });
+    draw();
+  })();
+</script>""".replace("START_PRICE", str(START))
 
-
-cards = "\n".join(
-    f'      <div class="plan{" best" if n == "Team" else ""}"><h3>{n}</h3><p class="price"><b>${pr}</b>/month</p>'
-    f'<p class="for">{fo}</p><ul><li>{u}</li><li>{st}</li><li>10 daily backups</li><li>iPad app coming soon</li><li>Every feature included</li></ul>{plan_button(n)}</div>'
-    for n, pr, u, st, fo in PLANS
-)
-page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month | Surtrail",
-     "Published prices for public agencies: $19, $39, $79 or $149 a month, or a dedicated VPS for $299. Every plan includes every feature.",
+page("pricing/index.html", f"Surplus Property Software Pricing from ${START} a Month | Surtrail",
+     f"Published prices for public agencies. Start at ${START} a month and add only the users and space you need. Every feature is included.",
      "Pricing", f"""
   <section class="pagehead">
-    <h1>Simple monthly pricing. Every feature on every plan.</h1>
-    <p class="lede">Plans differ only in how many people sign in and how much room you get. Billed monthly, cancel anytime.</p>
+    <h1>Start at ${START} a month. Add only the users and space you need.</h1>
+    <p class="lede">Every feature is included, whatever size you are. Billed monthly, cancel anytime.</p>
   </section>
 
   <section class="wrap plans">
-{cards}
-    <div class="plan"><h3>Dedicated VPS</h3><p class="price"><b>$299</b>/month</p><p class="for">A server of your own. We set it up for you.</p><ul><li>Unlimited users</li><li>100 GB Storage</li><li>1000 Mbps Connection</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app coming soon</li><li>Private Server</li><li>Every feature included</li></ul><a class="btn btn-dark" href="/contact/">Contact us</a></div>
-    <div class="addons">
-      <div><h2>Add-ons</h2><p>Grow without changing plans.</p></div>
-      <div class="card"><h3>Extra user · $5/month</h3><p>On the Department plan, beyond its 10 users.</p></div>
-      <div class="card"><h3>25 GB storage pack · $5/month</h3><p>More room for photos, on any plan. Add as many as you need.</p></div>
+    <div class="picker" id="picker">
+      <div class="picks">
+        <div class="pick start">
+          <div><h3>To start</h3><p>1 Surplus Manager, 5 GB of photo storage and every feature.</p></div>
+          <p class="amount"><b>${START}</b>/month</p>
+        </div>
+{pick_rows}
+      </div>
+      <div class="total">
+        <h2>Your price</h2>
+        <ul><li><span>To start</span><b>${START}</b></li></ul><ul id="pick-lines" aria-live="off"></ul>
+        <p class="price" aria-live="polite"><b id="pick-month">${START}</b>/month</p>
+        <p class="year"><b id="pick-year">${START * 12}</b> a year, for your budget</p>
+        {pick_button}
+        <p class="small">Change it anytime in Settings.</p>
+      </div>
+    </div>
+    <div class="vps">
+      <div><h3>Dedicated VPS</h3><p>A server of your own. We set it up for you.</p><p class="price"><b>$299</b>/month</p></div>
+      <ul><li>Unlimited users</li><li>100 GB Storage</li><li>1000 Mbps Connection</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app coming soon</li><li>Private Server</li><li>Every feature included</li></ul>
+      <a class="btn btn-dark" href="/contact/">Contact us</a>
     </div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Surtrail.</p>
     <p class="pay">Need to pay by purchase order or check? <a href="/contact/#po">Contact us</a>. Need a signed agreement? Ours for government agencies is <a href="/contact/">available on request</a>.</p>
@@ -459,10 +505,12 @@ page("pricing/index.html", "Surplus Property Software Pricing from $19 a Month |
       <li>Pickup records: who took each sold item, and when</li>
       <li>Reports and a full audit trail of every step</li>
       <li>Excel import of your current spreadsheet</li>
-      <li>Encrypted nightly backups, stored off-site</li>
+      <li>Encrypted nightly backups, stored off-site. The last 10 days are kept</li>
+      <li>iPad app coming soon</li>
       <li>Email support</li>
     </ul>
   </section>
+{PICK_SCRIPT}
 {{CTA}}""".replace("{CTA}", CTA))
 
 # ---------- Forms ----------
