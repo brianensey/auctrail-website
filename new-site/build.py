@@ -302,14 +302,18 @@ page("security/index.html", "Security, Audit Trail and Backups | Surtrail",
   </section>
 {CTA}""")
 
+# The iPad app is in the App Store (Jan 2, 2027). The badge is Apple's own file, black, unchanged: don't recolor, crop or redraw it.
+APP_STORE = "https://apps.apple.com/app/surtrail/id6853465234"
+IPAD_NEEDS = "iPadOS 18.6 or later"
+BADGE = (f'<a class="appstore" href="{APP_STORE}" target="_blank" rel="noopener">'
+         f'<img src="/img/app-store-badge.svg?v={VER}" width="180" height="60" alt="Download on the App Store"></a>')
+
 # ---------- Hardware ----------
 def art(name, alt):
     """A picture made for this site (new-site/img/). Not a photo of the real product."""
     return f'<img class="hw-art" src="/img/{name}.jpg?v={VER}" width="1200" height="900" alt="{alt}">'
 
 
-IPAD_BAR = """  <div class="devbar" role="status"><b>iPad app in development</b> Our Apple iPad app is on its way. You can use Surtrail on an iPad today, scanning included. <a href="/ipad/">See how to add it to your iPad</a>.</div>
-"""
 IPAD_ART = art("hardware-ipad", "Illustration of a tablet showing an item in Surtrail right after its tag was scanned")
 PRINTER_ART = art("hardware-label-printer", "Illustration of a desktop label printer printing a Surtrail asset tag, beside a roll of labels")
 def ipad(name, step, caption, alt):
@@ -337,12 +341,12 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | S
       <h2>Apple iPad</h2>
       <p>Take photos, log items and scan tags where the property is.</p>
       <ul class="ticks">
-        <li>Any iPad that still gets updates from Apple. The standard model is plenty.</li>
+        <li>Any iPad with {IPAD_NEEDS}. The standard model is plenty.</li>
         <li>The built-in camera takes the photos and reads the tags. No separate scanner.</li>
-        <li>Add Surtrail to the Home Screen and it opens full screen, like an app.</li>
+        <li>The Surtrail iPad app is free in the <a href="{APP_STORE}" target="_blank" rel="noopener">App Store</a>.</li>
         <li>Surtrail needs an internet connection, so choose a cellular iPad if your yard has no Wi-Fi.</li>
       </ul>
-      <p class="small">An iPhone works too.</p>
+      <p class="small">An iPhone works too, <a href="/ipad/#home-screen">from its Home Screen</a>. The app is only for iPad.</p>
     </div>
     <div class="card">
       {PRINTER_ART}
@@ -361,7 +365,9 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | S
 
   <section class="wrap" id="ipad-app">
     <h2>Surtrail on the iPad</h2>
-    <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. These are screens from the iPad app we’re building now. Until it’s ready, <a href="/ipad/">add Surtrail to your iPad’s Home Screen</a> and scan from there.</p>
+    <p class="sub">Log an item where it sits, and scan its tag later to pull it back up. The app is free to download. Sign in with your Surtrail account.</p>
+    {BADGE}
+    <p class="needs">Requires {IPAD_NEEDS}. Older iPad? <a href="/ipad/#home-screen">Use Surtrail from the Home Screen</a>.</p>
     <div class="shots2 ipads">
       {ipad("ipad-scan", "Scan the tag", "Point the camera at the tag. If it won’t scan, type the number.", "Surtrail iPad app scanning the QR tag on a truck door")}
       {ipad("ipad-item", "See the asset right away", "Its photos, where it is in the process, and what you can do next.", "Surtrail iPad app showing a pickup truck with its photo, stage and buttons")}
@@ -402,9 +408,9 @@ page("hardware/index.html", "Asset Tag Printer and iPad for Surplus Property | S
       <div><h3>We already have Android tablets.</h3><p>We don’t test or support Surtrail on Android. Use a computer, an iPad or an iPhone instead.</p></div>
       <div><h3>Where do we buy them?</h3><p>From the store or vendor your agency already uses. Surtrail doesn’t sell hardware.</p></div>
     </div>
-    <p class="tm">Product pictures are illustrations; the actual products look different. The iPad screens show a sample item. Apple, iPad, iPhone, Mac and AirPrint are trademarks of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Surtrail isn’t affiliated with or endorsed by these companies.</p>
+    <p class="tm">Product pictures are illustrations; the actual products look different. The iPad screens show a sample item. Apple, the Apple logo, iPad, iPadOS, iPhone, Mac and AirPrint are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Brother is a trademark of Brother Industries, Ltd. Android is a trademark of Google LLC. Windows is a trademark of Microsoft. Surtrail isn’t affiliated with or endorsed by these companies.</p>
   </section>
-{CTA}""", bar=IPAD_BAR)
+{CTA}""")
 
 # ---------- Pricing ----------
 # One plan, and the buyer adds what they need (Brian, Dec 31, 2026). The app's signup must use the same numbers.
@@ -483,7 +489,7 @@ page("pricing/index.html", f"Surplus Property Software Pricing from ${START} a M
     </div>
     <div class="vps">
       <div><h3>Dedicated VPS</h3><p>A server of your own. We set it up for you.</p><p class="price"><b>$299</b>/month</p></div>
-      <ul><li>Unlimited users</li><li>100 GB Storage</li><li>1000 Mbps Connection</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app coming soon</li><li>Private Server</li><li>Every feature included</li></ul>
+      <ul><li>Unlimited users</li><li>100 GB Storage</li><li>1000 Mbps Connection</li><li>Photo storage included</li><li>10 daily backups</li><li>iPad app</li><li>Private Server</li><li>Every feature included</li></ul>
       <a class="btn btn-dark" href="/contact/">Contact us</a>
     </div>
     <p class="pay">Card payments are handled by Stripe. Your card number never reaches Surtrail.</p>
@@ -506,7 +512,7 @@ page("pricing/index.html", f"Surplus Property Software Pricing from ${START} a M
       <li>Reports and a full audit trail of every step</li>
       <li>Excel import of your current spreadsheet</li>
       <li>Encrypted nightly backups, stored off-site. The last 10 days are kept</li>
-      <li>iPad app coming soon</li>
+      <li>iPad app</li>
       <li>Email support</li>
     </ul>
   </section>
@@ -1050,14 +1056,14 @@ page("guides/index.html", "Surplus Property Guides for Public Agencies | Surtrai
       <div class="card"><h3><a href="/guides/how-to-declare-surplus-property/">How to declare surplus property</a></h3><p>The six usual steps from listing an item to closing its record, and the mistakes that cause audit trouble.</p></div>
       <div class="card"><h3><a href="/guides/surplus-resolution-template/">Sample surplus resolution</a></h3><p>A fill-in-the-blanks resolution for a council, commission or school board, ready to print.</p></div>
       <div class="card"><h3><a href="/guides/oklahoma-surplus-property/">Oklahoma surplus property rules</a></h3><p>Counties (Forms 397A and 397), cities and towns, school districts and state agencies, with sources.</p></div>
-      <div class="card"><h3><a href="/ipad/">Use Surtrail on an iPad</a></h3><p>Add Surtrail to your iPad’s Home Screen in four taps and scan tags with the camera.</p></div>
+      <div class="card"><h3><a href="/ipad/">Use Surtrail on an iPad</a></h3><p>Get the free iPad app from the App Store, or use Surtrail from the Home Screen on an older iPad or an iPhone.</p></div>
       <div class="card"><h3><a href="/surplus-property-disposal-form/">Free disposal form</a></h3><p>Fill in a surplus property disposal form online, then print it or save it as a PDF for approval.</p></div>
     </div>
   </section>
 """)
 
 # ---------- iPad how-to (Dec 20, 2026) ----------
-# Until the App Store app is out, the website app on the Home Screen is how agencies scan on an iPad.
+# The App Store app comes first (Jan 2, 2027). The Home Screen steps stay for iPads older than iPadOS 18.6 and for iPhones.
 IPAD_STEPS = [
     ("Open Surtrail in Safari", "On the iPad, open <b>app.surtrail.com</b> in Safari and sign in. Then tap the <b>Share</b> button at the top (the square with an arrow)."),
     ("Tap Add to Home Screen", "Scroll the Share menu if you need to, and tap <b>Add to Home Screen</b>."),
@@ -1070,28 +1076,43 @@ ipad_steps = "\n".join(
       <div><p class="mono green">Step {n}</p><h3>{t}</h3><p>{d}</p></div></div>'''
     for n, (t, d) in enumerate(IPAD_STEPS, 1))
 IPAD_FAQ = [
-    ("Why don't I see Scan?", "Scan only shows when Surtrail is opened from its Home Screen icon, not in a normal Safari tab. Close Safari and open Surtrail from the icon."),
-    ("Is this the iPad app?", "Not yet. Our Apple iPad app is in development. Until it's in the App Store, the Home Screen version gives you the same Surtrail with scanning."),
-    ("Does it work on an iPhone?", "Yes. The steps are the same on an iPhone."),
+    ("What do I need to sign in?", "The same sign-in you use for Surtrail on the web. The app is free to download, and it’s included with every Surtrail account."),
+    ("Which iPads can run the app?", f"Any iPad with {IPAD_NEEDS}. To check yours, open Settings, then General, then About."),
+    ("Does the app do everything the website does?", "No. The app is for work away from the desk: adding assets, scanning tags, receiving and pickup. Reviews, approval memos and recording a sale are done in Surtrail on a computer."),
+    ("Is there an iPhone app?", "No, the app is only for iPad. On an iPhone, <a href=\"#home-screen\">add Surtrail to the Home Screen</a>. The steps are the same."),
+    ("I added Surtrail to my Home Screen. Why don’t I see Scan?", "Scan only shows when Surtrail is opened from its Home Screen icon, not in a normal Safari tab. Close Safari and open Surtrail from the icon."),
     ("Which printer makes the tags?", "Tags print on letter-size label sheets from any printer, or on a Brother label printer. See our <a href=\"/hardware/\">recommended hardware</a>."),
 ]
-IPAD_DESC = "How to add Surtrail to your iPad's Home Screen in four taps and scan surplus property tags with the camera, while our App Store app is in development."
-page("ipad/index.html", "Use Surtrail on an iPad, Scanning Included | Surtrail", IPAD_DESC, "", f"""
+IPAD_DESC = f"Get the free Surtrail iPad app from the App Store and scan surplus property tags with the camera. Requires {IPAD_NEEDS}. Steps for older iPads and iPhones too."
+page("ipad/index.html", "Surtrail iPad App for Surplus Property | Surtrail", IPAD_DESC, "", f"""
   <section class="pagehead">
-    <h1>Use Surtrail on your iPad today.</h1>
-    <p class="lede">Our Apple iPad app is in development. Until it’s in the App Store, add Surtrail to your iPad’s Home Screen. It opens full screen like an app, and you can scan tags with the camera.</p>
+    <h1>Surtrail is on the App Store.</h1>
+    <p class="lede">Take photos, add assets and scan tags where the property is. The iPad app is free to download. Sign in with your Surtrail account.</p>
+    {BADGE}
+    <p class="needs">Requires {IPAD_NEEDS}.</p>
   </section>
 
   <section class="wrap">
+    <div class="shots2 ipads" style="margin-top:0">
+      {ipad("ipad-scan", "Scan the tag", "Point the camera at the tag. If it won’t scan, type the number.", "Surtrail iPad app scanning the QR tag on a truck door")}
+      {ipad("ipad-item", "See the asset right away", "Its photos, where it is in the process, and what you can do next.", "Surtrail iPad app showing a pickup truck with its photo, stage and buttons")}
+    </div>
+    <p class="needs"><a href="/hardware/#ipad-app">See more of the iPad app</a></p>
+  </section>
+
+  <section class="wrap" id="home-screen">
+    <h2>Older iPad, or an iPhone?</h2>
+    <p class="sub" style="margin-bottom:36px">Add Surtrail to the Home Screen instead. It opens full screen like an app, and you can scan tags with the camera.</p>
     <div class="steps">
 {ipad_steps}
     </div>
-    <p class="note" style="text-align:left">Pictures are simplified drawings. Your iPad’s screens may look a little different.</p>
+    <p class="note" style="text-align:left">Pictures are simplified drawings. Your screens may look a little different.</p>
   </section>
 
   <section class="wrap legal">
     <h2>Common questions</h2>
 {faq_html(IPAD_FAQ)}
+    <p class="tm">The iPad screens show a sample item. Apple, the Apple logo, iPad, iPadOS and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
   </section>
 {CTA}""", ld=None)
 

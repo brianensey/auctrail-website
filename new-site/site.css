@@ -348,3 +348,10 @@ body:not(.home) .top{padding-bottom:124px}
 .vps .btn{text-align:center;white-space:nowrap}
 @media(max-width:900px){.picker{grid-template-columns:1fr}.total{border-left:0;border-top:1px solid #24496B}.vps{grid-template-columns:1fr;gap:20px}}
 @media(max-width:640px){.picks{padding:6px 20px}.pick{gap:14px;padding:18px 0}.pick h3{font-size:17px}.pick p{font-size:15px}.stepper button{width:44px;height:44px}.stepper output{min-width:54px;font-size:16px}.total{padding:24px 20px}.vps{padding:22px 20px}.vps ul{grid-template-columns:1fr}}
+
+/* App Store badge (Jan 2, 2027): Apple's file as it is, with clear space around it */
+.appstore{display:inline-block;margin:28px 0 0;border-radius:10px}
+.appstore img{display:block;width:180px;height:auto}
+.appstore:focus-visible{outline:2px solid #7FE0B5;outline-offset:4px}
+.needs{margin-top:16px;font-size:15px;line-height:1.5;color:#B4C4D3}
+.needs a,.hw .small a{color:#7FE0B5;text-decoration:underline;text-underline-offset:3px}
