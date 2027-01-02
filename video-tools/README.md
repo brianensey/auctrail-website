@@ -26,3 +26,6 @@ After `seed.py`: `python3 hero.py`, `python3 ren.py 99`, `./hero_web.sh /path/to
 
 ## Website pictures (Dec 30, 2026)
 After `seed.py`: `python3 web_shots.py OUTDIR` takes all 11 app pictures for new-site/img (2160x1350, dark look). iPad pictures: shots/land-*.png on layout-check-result in auctrail-ipad, rows 642 to 2149.
+
+## Video 11 changed without recording it again (Jan 2, 2027)
+The iPad app came out, so two spoken lines and one caption changed. `patch11/make.py` rebuilds the whole soundtrack from the .srt (voice and music come out the same as before) and `patch11/pic.py` swaps the caption in the finished 4K file. Same idea works for any small wording change. Needs old.mp4 and old.srt in /home/claude/v11.
